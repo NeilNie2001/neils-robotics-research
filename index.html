@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="version" content="1.5.3">
+<meta name="author" content="Neil">
+<meta name="theme-color" content="#f5f7f6">
+<title>Neil的机器人研究仓库</title><link rel="icon" href="assets/atlas.svg" type="image/svg+xml"><link rel="stylesheet" href="atlas.css">
+<script src="evidence.js" defer></script><script src="unitree-data.js" defer></script><script src="x2-data.js" defer></script><script src="s2-data.js" defer></script><script src="x30-data.js" defer></script><script src="model-notes.js" defer></script><script src="locale-en.js" defer></script><script src="depth-data.js" defer></script><script src="depth-layout.js" defer></script><script src="part-figures.js" defer></script><script src="capability-data.js" defer></script><script src="capabilities.js" defer></script><script src="depth.js" defer></script><script src="reading-state.js" defer></script><script src="atlas.js" defer></script><script src="language.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-in"><a class="brand" href="#/g1/02"><img width="33" height="33" alt="" src="assets/atlas.svg"><strong>Neil的机器人研究仓库</strong></a><span class="author-version"><span class="byline">作者：Neil</span><small></small></span><div class="locale-tools"><nav aria-label="主导航"><button data-act="browse" class="nav-current">部件浏览</button><button data-act="sources">资料索引</button><button data-act="guide">阅读说明</button></nav><div id="language-choice" class="language-controls" role="group" aria-label="Language" data-no-l10n><span>Language</span><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">English</button></div></div></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>机器人供应链图谱</h1><p>从整机上的一个部件，查到它的供应商和同行方案。</p></div><div id="families" class="seg" role="group" aria-label="机器人形态"></div></section>
+<div class="models"><span class="muted">选择机型</span><div id="models" role="group" aria-label="机型"></div></div>
+<p id="notice" role="status" hidden></p>
+<div class="desk"><section class="plate"><header class="plate-head"><div><div id="make" class="maker"></div><h2 id="modelname"></h2><p id="variant"></p></div><a id="photo" class="quiet-link" target="_blank" rel="noopener noreferrer">整机官方页</a></header>
+<div id="board-frame"><section id="depth-view" hidden></section><div id="board" class="board" aria-label="机器人部件位置图"></div></div>
+<div class="legend"><span><i></i>当前部件</span><span><i></i>可查详情</span><span>虚线表示功能区域</span><button class="zoom" data-act="zoom" aria-pressed="false">放大图上编号</button></div>
+<div id="compact"></div><div class="plate-foot"><span id="coverage"></span><button data-act="division">查看自研与外购分工</button></div>
+</section>
+<aside class="side" aria-label="部件详情与同行"><section class="detail" id="detail"></section><section class="peerbox"><div class="sect-head"><h2>同行同一部件</h2><span id="peerpart"></span></div><div id="peers"></div></section></aside></div>
+<footer><button data-act="gaps">本机证据边界</button><button data-act="share">复制当前视图链接</button><span id="feedback" role="status"></span></footer>
+</main>
+<dialog id="dlg" aria-labelledby="dialog-title"><div class="dialog-in"><header><h2 id="dialog-title"></h2><div class="language-controls" role="group" aria-label="Language" data-no-l10n><span>Language</span><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">English</button></div><button class="close" aria-label="关闭" data-act="close">×</button></header><div id="dialog-body"></div></div></dialog>
+<noscript>请启用 JavaScript 以查看部件图和同行对照。</noscript>
+</body></html>
