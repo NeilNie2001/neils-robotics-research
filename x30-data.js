@@ -63,6 +63,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -91,6 +92,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -119,6 +121,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -175,6 +178,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -205,6 +209,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -233,6 +238,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -261,6 +267,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -289,6 +296,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -317,6 +325,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -345,6 +354,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -373,6 +383,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -401,6 +412,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -429,6 +441,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -486,6 +499,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -514,6 +528,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -542,6 +557,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",
@@ -570,6 +586,7 @@ Object.assign(window.ATLAS_DATA.records.x30, {
     "items": [
       {
         "name": "供应商查证范围",
+        "recordType": "supplierEvidence",
         "company": "外部供应商未具名",
         "ticker": "",
         "scope": "机型资料",

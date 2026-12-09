@@ -1,47 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 430" role="img" aria-label="宇树 Go2 四足机器人斜前方外观示意">
   <defs>
     <linearGradient id="shell" x1=".12" x2=".86" y1="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#fff"/><stop offset=".46" stop-color="#f2f5f4"/><stop offset=".75" stop-color="#dae2e3"/><stop offset="1" stop-color="#b8c5c9"/>
+      <stop stop-color="#fdffff"/><stop offset=".46" stop-color="#f9fbfc"/><stop offset=".75" stop-color="#f2f4f5"/><stop offset="1" stop-color="#e8eaeb"/>
     </linearGradient>
     <linearGradient id="alloy" x1="0" y1="0" x2="1" y2=".88">
-      <stop stop-color="#fbfdfd"/><stop offset=".25" stop-color="#e6edee"/><stop offset=".6" stop-color="#c5d1d3"/><stop offset=".83" stop-color="#d8e0e0"/><stop offset="1" stop-color="#9daeb1"/>
+      <stop stop-color="#fcfeff"/><stop offset=".25" stop-color="#f6f8f9"/><stop offset=".6" stop-color="#eceeef"/><stop offset=".83" stop-color="#f1f3f4"/><stop offset="1" stop-color="#e0e2e3"/>
     </linearGradient>
     <linearGradient id="front" x1="0" y1=".1" x2="1" y2=".9">
-      <stop stop-color="#e4eaeb"/><stop offset=".6" stop-color="#f6f8f8"/><stop offset="1" stop-color="#b5c4c7"/>
+      <stop stop-color="#f5f7f8"/><stop offset=".6" stop-color="#fafcfd"/><stop offset="1" stop-color="#e7e9ea"/>
     </linearGradient>
     <linearGradient id="dark" x1="0" y1=".15" x2="1" y2=".7">
-      <stop stop-color="#536268"/><stop offset=".33" stop-color="#26353b"/><stop offset=".66" stop-color="#405057"/><stop offset="1" stop-color="#17282f"/>
+      <stop stop-color="#4a4c4d"/><stop offset=".33" stop-color="#383a3b"/><stop offset=".66" stop-color="#434546"/><stop offset="1" stop-color="#333536"/>
     </linearGradient>
     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#59727b"/><stop offset=".3" stop-color="#172b32"/><stop offset=".72" stop-color="#0f2026"/><stop offset="1" stop-color="#39555d"/>
+      <stop stop-color="#4f5152"/><stop offset=".3" stop-color="#333536"/><stop offset=".72" stop-color="#2f3132"/><stop offset="1" stop-color="#434546"/>
     </linearGradient>
     <radialGradient id="hub" cx=".32" cy=".18" r=".86">
-      <stop stop-color="#f9fbfa"/><stop offset=".58" stop-color="#e1e7e8"/><stop offset="1" stop-color="#b6c3c7"/>
+      <stop stop-color="#fbfdfe"/><stop offset=".58" stop-color="#f4f6f7"/><stop offset="1" stop-color="#e7e9ea"/>
     </radialGradient>
     <g id="screw">
-      <ellipse rx="1.8" ry="2.15" fill="#c1cbcd" stroke="#4b585d" stroke-width=".73"/>
+      <ellipse rx="1.8" ry="2.15" fill="#c1cbcd" stroke="#4b585d" stroke-width="0.55"/>
       <path d="m-.74 .39 .13-1.05 .88-.32 .67.7-.17 1.03-.89.3Z" fill="#536066" stroke="none"/>
     </g>
     <g id="leg" stroke="#39474d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
       <!-- The distal casting curves forward from the rear-facing knee. -->
       <path d="M68 114c6-1 14 3 14 10 0 9-11 17-21 26-18 15-36 35-43 50l-5 15c-2 5-10 8-16 4l-3-5c3-11 6-21 12-31 12-23 28-40 46-55Z" fill="url(#alloy)"/>
       <path d="M66 130c-19 19-38 40-50 64 2-11 7-23 17-36 10-13 19-22 33-28Z" fill="#b2c1c5" stroke="none"/>
-      <path d="M13 183c8-12 16-23 26-33m-40 58c4 2 10 3 15 2" fill="none" stroke="#829399" stroke-width=".85"/>
+      <path d="M13 183c8-12 16-23 26-33m-40 58c4 2 10 3 15 2" fill="none" stroke="#829399" stroke-width="0.64"/>
       <path d="M-3 206c4 1 9 3 16 2l1 6c0 6-4 11-9 13-5 2-12 0-14-4-2-4 1-9 3-14Z" fill="url(#dark)"/>
-      <path d="m-6 218 5-2 5 2 6-2m-12 7 4-2 4 1" fill="none" stroke="#839196" stroke-width=".85"/>
+      <path d="m-6 218 5-2 5 2 6-2m-12 7 4-2 4 1" fill="none" stroke="#839196" stroke-width="0.64"/>
       <!-- Cast upper leg and the exposed ankle of the knee bearing. -->
       <path d="M-12-13C-3-22 15-19 25-6c8 13 12 30 20 47l29 62c6 13 9 21 2 27-3 3-12 4-16-2-1-17-9-35-18-49C29 58 10 39-3 26c-9-9-16-25-9-39Z" fill="url(#shell)"/>
       <path d="M12 26c16 15 30 35 44 60 5 9 9 17 12 28-4-20-13-41-23-58-11-18-22-31-32-39Z" fill="#c7d2d4" stroke="none"/>
-      <path d="M68 109c5-4 9-3 11 0 1 3 2 7 1 14l-5 8-8-1 2-4Z" fill="#9ba9ad" stroke="#74858b" stroke-width=".8"/>
-      <ellipse cx="72.5" cy="124" rx="5" ry="6.2" fill="#e1e7e8" stroke-width="1.1" transform="rotate(-15 72.5 124)"/>
-      <ellipse cx="72.5" cy="124" rx="2.3" ry="3.2" fill="#5a686f" stroke-width=".7"/>
-      <path d="m20 19 2 1m26 51 2 3" fill="none" stroke="#f9fbfb" stroke-width="1.1"/>
+      <path d="M68 109c5-4 9-3 11 0 1 3 2 7 1 14l-5 8-8-1 2-4Z" fill="#9ba9ad" stroke="#74858b" stroke-width="0.60"/>
+      <ellipse cx="72.5" cy="124" rx="5" ry="6.2" fill="#e1e7e8" stroke-width="0.83" transform="rotate(-15 72.5 124)"/>
+      <ellipse cx="72.5" cy="124" rx="2.3" ry="3.2" fill="#5a686f" stroke-width="0.52"/>
+      <path d="m20 19 2 1m26 51 2 3" fill="none" stroke="#f9fbfb" stroke-width="0.83"/>
       <!-- Motor reducer shell; only externally visible covers are represented. -->
       <path d="M-29-29c8-7 21-11 29-7 14 5 25 16 27 30 3 16-6 31-20 34-10 2-25 0-35-8-10-7-13-20-12-30 1-8 4-14 11-19Z" fill="url(#alloy)"/>
-      <path d="M-25-32C-36-19-36-2-28 12c4 7 11 11 18 14m-17-52c-7 10-8 27-2 36" fill="none" stroke="#78878d" stroke-width="1"/>
+      <path d="M-25-32C-36-19-36-2-28 12c4 7 11 11 18 14m-17-52c-7 10-8 27-2 36" fill="none" stroke="#78878d" stroke-width="0.75"/>
       <path d="M-8-29c9-4 20 0 25 5 9 8 13 22 12 32-7 8-15 12-25 16-6 1-11-1-14-5-7-9-18-10-19-19C-31-11-21-24-8-29Z" fill="url(#hub)" stroke-width="1.25"/>
-      <path d="M-22-12c6-9 13-14 20-15 8-1 13 1 19 6" fill="none" stroke="#fff" stroke-width="1.6"/>
-      <path d="M-29 1c4 2 9 4 13 9m28 12 7-4" fill="none" stroke="#87999d" stroke-width=".8"/>
+      <path d="M-22-12c6-9 13-14 20-15 8-1 13 1 19 6" fill="none" stroke="#fff" stroke-width="2.02"/>
+      <path d="M-29 1c4 2 9 4 13 9m28 12 7-4" fill="none" stroke="#87999d" stroke-width="0.60"/>
       <use xlink:href="#screw" x="-30" y="-17"/><use xlink:href="#screw" x="-21" y="15"/>
       <use xlink:href="#screw" x="16" y="29"/>
     </g>
@@ -50,46 +50,46 @@
     <g transform="translate(291 97) scale(.83 .83)"><use xlink:href="#leg"/></g>
     <g transform="translate(78 146) scale(.87 .87)"><use xlink:href="#leg"/></g>
     <!-- Undertray, bump pads and aft joint shaft. -->
-    <path d="M95 140 320 69q24-5 46 7l40 18-13 39-218 71-41 2-33-17Z" fill="url(#dark)" stroke-width="2.2"/>
+    <path d="M95 140 320 69q24-5 46 7l40 18-13 39-218 71-41 2-33-17Z" fill="url(#dark)" stroke-width="2.77"/>
     <path d="m157 187 22 8-3 11-17 3-6-5Zm165-48 19-5 1 9-13 6-7-3Z" fill="#48575d" stroke-width="1.15"/>
-    <path d="m176 189 209-66m-187 59 25-8m72-22 51-16" fill="none" stroke="#7c8a8d" stroke-width="1"/>
-    <path d="M338 66c9-14 21-20 34-17l25 11c16 6 22 22 19 41l-19 24-37 5-23-18Z" fill="url(#alloy)" stroke-width="1.75"/>
-    <path d="M353 62q13-15 25-12m-25 19c15-21 30-19 43-10" fill="none" stroke="#849398" stroke-width="1"/>
+    <path d="m176 189 209-66m-187 59 25-8m72-22 51-16" fill="none" stroke="#7c8a8d" stroke-width="0.75"/>
+    <path d="M338 66c9-14 21-20 34-17l25 11c16 6 22 22 19 41l-19 24-37 5-23-18Z" fill="url(#alloy)" stroke-width="2.21"/>
+    <path d="M353 62q13-15 25-12m-25 19c15-21 30-19 43-10" fill="none" stroke="#849398" stroke-width="0.75"/>
     <!-- Long side panel, split removable battery door and longitudinal top rails. -->
-    <path d="M104 108c36-19 75-32 116-38l96-27c23-6 51-3 66 4l17 17-2 49-18 14-159 52-50 13-40-13Z" fill="url(#shell)" stroke-width="2.05"/>
+    <path d="M104 108c36-19 75-32 116-38l96-27c23-6 51-3 66 4l17 17-2 49-18 14-159 52-50 13-40-13Z" fill="url(#shell)" stroke-width="2.58"/>
     <path d="M175 132c50-20 115-41 181-59 10-3 18-4 24-3l-2 49-13 9-184 61-11 1Z" fill="url(#alloy)" stroke-width="1.15"/>
-    <path d="M177 139c49-19 113-40 178-59m-169 96 171-54" fill="none" stroke="#fff" stroke-width="1.8"/>
-    <path d="M221 132q0-5 4-6l93-30q5-2 7 1l2 35-102 34Z" fill="#d0dcde" stroke="#56696e" stroke-width="1.2"/>
-    <path d="m226 130 92-29 2 9-90 28" fill="none" stroke="#e7eded" stroke-width=".8"/>
-    <g transform="translate(240 145) skewY(-17)"><rect x="-6" y="-10" width="13" height="15" rx="3.5" fill="url(#dark)" stroke-width=".9"/><rect x="-4.2" y="-8" width="9.6" height="11.5" rx="2" fill="#53646a" stroke="#8d9da1" stroke-width=".7"/></g>
-    <g transform="translate(300 126) skewY(-17)"><rect x="-6" y="-10" width="13" height="15" rx="3.5" fill="url(#dark)" stroke-width=".9"/><rect x="-4.2" y="-8" width="9.6" height="11.5" rx="2" fill="#53646a" stroke="#8d9da1" stroke-width=".7"/></g>
+    <path d="M177 139c49-19 113-40 178-59m-169 96 171-54" fill="none" stroke="#fff" stroke-width="2.27"/>
+    <path d="M221 132q0-5 4-6l93-30q5-2 7 1l2 35-102 34Z" fill="#d0dcde" stroke="#56696e" stroke-width="1.20"/>
+    <path d="m226 130 92-29 2 9-90 28" fill="none" stroke="#e7eded" stroke-width="0.60"/>
+    <g transform="translate(240 145) skewY(-17)"><rect x="-6" y="-10" width="13" height="15" rx="3.5" fill="url(#dark)" stroke-width="0.68"/><rect x="-4.2" y="-8" width="9.6" height="11.5" rx="2" fill="#53646a" stroke="#8d9da1" stroke-width="0.52"/></g>
+    <g transform="translate(300 126) skewY(-17)"><rect x="-6" y="-10" width="13" height="15" rx="3.5" fill="url(#dark)" stroke-width="0.68"/><rect x="-4.2" y="-8" width="9.6" height="11.5" rx="2" fill="#53646a" stroke="#8d9da1" stroke-width="0.52"/></g>
     <g fill="#508887" stroke="none"><circle cx="268" cy="130" r="1"/><circle cx="268" cy="134" r="1"/><circle cx="268" cy="138" r="1"/><circle cx="268" cy="142" r="1"/></g>
-    <path d="m225 90 105-31 12 2-106 33Z" fill="#52626a" stroke-width=".9"/>
-    <path d="m235 92 93-27m-110 37 113-34" fill="none" stroke="#c0cbcd" stroke-width=".8"/>
-    <path d="m205 95 97-28 9 1-97 30Z" fill="#d4dee0" stroke="#7c8f94" stroke-width=".7"/>
+    <path d="m225 90 105-31 12 2-106 33Z" fill="#52626a" stroke-width="0.68"/>
+    <path d="m235 92 93-27m-110 37 113-34" fill="none" stroke="#c0cbcd" stroke-width="0.60"/>
+    <path d="m205 95 97-28 9 1-97 30Z" fill="#d4dee0" stroke="#7c8f94" stroke-width="0.52"/>
     <!-- Arched front fairing over the hip. -->
-    <path d="M38 126c2-14 11-24 25-33 19-11 40-18 67-22l33-4c23-2 41 5 60 16l13 10-14 7c-18 7-31 12-39 23-9-9-16-14-29-14-27 0-45 21-44 51l5 22-22 12-35-10-17-21Z" fill="url(#front)" stroke-width="2.15"/>
-    <path d="M38 126c20-14 48-22 76-24 34-3 59 2 69 21-15-11-31-10-44-3-16 9-23 24-23 47l2 14-25 11-38-12Z" fill="url(#alloy)" stroke="#6b7a80" stroke-width="1.05"/>
+    <path d="M38 126c2-14 11-24 25-33 19-11 40-18 67-22l33-4c23-2 41 5 60 16l13 10-14 7c-18 7-31 12-39 23-9-9-16-14-29-14-27 0-45 21-44 51l5 22-22 12-35-10-17-21Z" fill="url(#front)" stroke-width="2.71"/>
+    <path d="M38 126c20-14 48-22 76-24 34-3 59 2 69 21-15-11-31-10-44-3-16 9-23 24-23 47l2 14-25 11-38-12Z" fill="url(#alloy)" stroke="#6b7a80" stroke-width="0.79"/>
     <path d="M107 170c-1-17 3-33 12-43m-6 47c-2-17 2-31 10-42" fill="none" stroke="#536269" stroke-width="1.45"/>
-    <path d="M64 95c17-9 41-15 63-17m15 0c30-2 47 2 62 8" fill="none" stroke="#fff" stroke-width="2"/>
-    <ellipse cx="112" cy="83.5" rx="12.8" ry="4.4" transform="rotate(-10 112 83.5)" fill="#b7c5c9" stroke="#8c989b" stroke-width=".8"/>
-    <ellipse cx="111.5" cy="81.6" rx="12.3" ry="4" transform="rotate(-10 111.5 81.6)" fill="#e6eded" stroke="#97a6a9" stroke-width=".7"/>
-    <path d="m125 119-5 9m2-6-5 10m2-5-5 10" fill="none" stroke="#77898e" stroke-width="1.3"/>
+    <path d="M64 95c17-9 41-15 63-17m15 0c30-2 47 2 62 8" fill="none" stroke="#fff" stroke-width="2.52"/>
+    <ellipse cx="112" cy="83.5" rx="12.8" ry="4.4" transform="rotate(-10 112 83.5)" fill="#b7c5c9" stroke="#8c989b" stroke-width="0.60"/>
+    <ellipse cx="111.5" cy="81.6" rx="12.3" ry="4" transform="rotate(-10 111.5 81.6)" fill="#e6eded" stroke="#97a6a9" stroke-width="0.52"/>
+    <path d="m125 119-5 9m2-6-5 10m2-5-5 10" fill="none" stroke="#77898e" stroke-width="1.30"/>
     <!-- The black vertical optical panel and exposed protective hoop for the lidar. -->
-    <path d="M39 124c1-5 7-9 15-11 9-2 16 0 18 4l7 52-4 15-24-2c-7-2-11-6-12-14Z" fill="url(#glass)" stroke="#3c4a50" stroke-width="1.35"/>
-    <ellipse cx="54.8" cy="128" rx="7.6" ry="8.1" transform="rotate(-20 54.8 128)" fill="#53666c" stroke="#94a4a6" stroke-width=".9"/>
-    <ellipse cx="54.8" cy="128" rx="5.4" ry="6.1" fill="#15282c" stroke="#83989b" stroke-width=".9"/>
+    <path class="atlas-optical-window" d="M39 124c1-5 7-9 15-11 9-2 16 0 18 4l7 52-4 15-24-2c-7-2-11-6-12-14Z" fill="url(#glass)" stroke="#3c4a50" stroke-width="1.35"/>
+    <ellipse cx="54.8" cy="128" rx="7.6" ry="8.1" transform="rotate(-20 54.8 128)" fill="#53666c" stroke="#94a4a6" stroke-width="0.68"/>
+    <ellipse cx="54.8" cy="128" rx="5.4" ry="6.1" fill="#15282c" stroke="#83989b" stroke-width="0.68"/>
     <ellipse cx="55" cy="128.4" rx="2.3" ry="3" fill="#234a51" stroke="none"/><circle cx="53.7" cy="126.6" r="1.35" fill="#cce4e4" stroke="none"/>
-    <ellipse cx="58.7" cy="151.4" rx="7.4" ry="7.9" fill="#d3dcdc" stroke="#859297" stroke-width="1.2"/>
-    <ellipse cx="58.8" cy="151.8" rx="4.7" ry="5.4" fill="#78898d" stroke-width=".7"/>
+    <ellipse cx="58.7" cy="151.4" rx="7.4" ry="7.9" fill="#d3dcdc" stroke="#859297" stroke-width="1.20"/>
+    <ellipse cx="58.8" cy="151.8" rx="4.7" ry="5.4" fill="#78898d" stroke-width="0.52"/>
     <path d="m56.2 152 3.4-3m-1.4 5.1 3.3-3.1" stroke="#e0e9e9" stroke-width="1.25"/>
     <path d="M41 173c8 8 25 8 40 5l13-5 2 8c-15 10-35 14-50 8l-6-7Z" fill="url(#alloy)" stroke-width="1.45"/>
-    <path d="M47 185c8 4 26 6 43 0l-3 13c-2 11-10 17-21 17-14 0-20-7-20-18Z" fill="url(#dark)" stroke-width="1.8"/>
-    <path d="M46 187c3 12 4 20 13 24m4-22c1 10 4 16 7 21m11-23c0 8-1 13-5 19" fill="none" stroke="#acb9b9" stroke-width="1.05"/>
-    <path d="M50 191c-1 8 1 16 6 21 8 6 20 4 27-4 4-5 6-12 6-21" fill="none" stroke="#36474d" stroke-width="3.15"/>
+    <path d="M47 185c8 4 26 6 43 0l-3 13c-2 11-10 17-21 17-14 0-20-7-20-18Z" fill="url(#dark)" stroke-width="2.27"/>
+    <path d="M46 187c3 12 4 20 13 24m4-22c1 10 4 16 7 21m11-23c0 8-1 13-5 19" fill="none" stroke="#acb9b9" stroke-width="0.79"/>
+    <path d="M50 191c-1 8 1 16 6 21 8 6 20 4 27-4 4-5 6-12 6-21" fill="none" stroke="#36474d" stroke-width="3.97"/>
     <path d="M64 204q6 2 10-1" fill="none" stroke="#81a4a9" stroke-width="1.35"/>
     <use xlink:href="#screw" x="98" y="175"/><use xlink:href="#screw" x="202" y="177"/><use xlink:href="#screw" x="341" y="133"/>
     <g transform="translate(385 108) scale(.98 .98)"><use xlink:href="#leg"/></g>
     <g transform="translate(166 171) scale(1.04 1.04)"><use xlink:href="#leg"/></g>
   </g>
-</svg>
+<g id="optics"/><style>svg:has(#optics:target) .atlas-optical-window{fill:#426d83;stroke:#34769a;stroke-width:2.6}</style></svg>

@@ -166,13 +166,13 @@
       "checked": "2026-12-07"
     },
     "X2_AMASS": {
-      "title": "XT30UPB-F · 艾迈斯原厂规格书",
-      "publisher": "常州市艾迈斯电子有限公司（分销商托管原厂文件）",
-      "type": "原厂规格书",
+      "title": "XT30UPB-F · 立创产品目录",
+      "publisher": "立创商城（LCSC）",
+      "type": "产品目录",
       "date": "",
-      "locator": "文件署名、型号、PCB 板端直流电源座和触点材质",
-      "url": "https://www.unikeyic.com/media/datasheet/49/4f/242c/49/40b10a20d75324c9c172294ed5756506.pdf#page=2",
-      "checked": "2026-12-07"
+      "locator": "立创商品 C108769。规格和照片对应目录后缀 F30.G.Y。",
+      "url": "https://www.lcsc.com/product-detail/Lithium-Ion-Model-Connectors_Changzhou-Amass-Elec-XT30UPB-F_C108769.html",
+      "checked": "2026-12-08"
     },
     "X2_MOLEX": {
       "title": "Molex 公司负责人谈科氏收购与私有化",

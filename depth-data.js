@@ -296,7 +296,7 @@ Object.assign(window.ATLAS_EN,{
 depthAdditions.push(...[
   {
     "model": "g1",
-    "parent": "dex3",
+    "parent": "p13",
     "id": "finger-drive",
     "title": "手指驱动电机",
     "detail": "宇树负责 Dex3-1 整手。公司披露自研手可采购定制电机；哪个电机厂供应这款手仍缺料号和订单对应。",
@@ -307,7 +307,7 @@ depthAdditions.push(...[
   },
   {
     "model": "g1",
-    "parent": "dex3",
+    "parent": "p13",
     "id": "finger-link",
     "title": "手指传动件",
     "detail": "宇树公司披露灵巧手采购包括直线传动套件；该类采购和 Dex3-1 的具体手指、零件供应商仍未对应。",
@@ -502,10 +502,16 @@ depthAdditions.push(...[
 // First-party alternatives for the same documented claims.
 for(const [id,url] of Object.entries({
   "NVI": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
-  "HIR": "https://www.hesaitech.com/cn/news/1454",
+  "HIR": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402719.pdf#page=2",
   "UT_CG": "https://www.prnewswire.com/news-releases/cognex-completes-acquisition-of-realsense-302954823.html",
   "UT_QUAL": "https://investor.qualcomm.com/files/content_files/QCOM-09-27-26-10-K_Final-v2-IR.pdf#page=1",
   "X2_MOLEX": "https://www.kochinc.com/career-opportunities/molex",
-  "DS_ICS": "https://www.invensense.tdk.com/en-us/products/6-axis/icm-40609-d",
+  "DS_ICS": "https://product.tdk.com/en/search/sensor/mortion-inertial/imu/info?part_no=ICM-40609-D",
   "DS_TDK": "https://www.jpx.co.jp/english/listing/co/vk0khi000000tvub-att/HP-2026.10%28e%29.pdf#page=104"
 }))window.ATLAS_DATA.sources[id].alternate=url;
+
+depthAdditions.push({"model": "g1", "id": "revo2", "parent": "p13", "title": "强脑 Revo 2 五指手", "company": "强脑科技（BrainCo）", "ticker": "独立上市代码未核实", "detail": "中邮第 9 页列有 Revo 2 Basic 及触觉配置，第 10 页展示手型。宇树的强脑采购记录未披露对应的订单和实装批次。", "scope": "研报所列 EDU 选配", "refs": ["CPG1P9", "CPG1P10", "UT_HAND"]});
+Object.assign(window.ATLAS_EN,{"强脑 Revo 2 五指手": "BrainCo Revo 2 five-finger hand", "G1 EDU（强脑 Revo 2）": "G1 EDU (BrainCo Revo 2)", "强脑科技（BrainCo）": "BrainCo", "中邮第 9 页列有 Revo 2 Basic 及触觉配置，第 10 页展示手型。宇树的强脑采购记录未披露对应的订单和实装批次。": "Page 9 lists Revo 2 Basic and tactile configurations. Page 10 illustrates the hand. Unitree’s procurement disclosure does not identify the corresponding orders or installed batches.", "研报所列 EDU 选配": "EDU option in the report", "G1 基础版无主动手。中邮列出的 EDU 手型包括宇树 Dex3-1 三指手、因时五指手和强脑 Revo 2 五指手。": "The base G1 has no active hand. EDU options listed in the report include Unitree Dex3-1, an Inspire five-finger hand and BrainCo Revo 2.", "中邮配置表列有因时和强脑手型。宇树也披露向两家公司采购整手，采购表未将订单对应至单台 G1。睿尔曼目前仅有公司采购证据。": "The report lists Inspire and BrainCo hand options. Unitree names both firms as complete-hand suppliers without mapping an order to an individual G1. RealMan is documented at procurement level only.", "EDU · 强脑 Revo 2": "EDU · BrainCo Revo 2", "五指 · 6 个主动轴": "Five fingers · six active axes", "最大抓取 3 kg · 最大抓力 80 N": "Maximum grasped mass 3 kg · maximum grasp force 80 N", "中邮所列手型参数。测试物体和受力方向待核。": "Hand specifications quoted by the report. Test object and force direction are unverified.", "厂商模型渲染 · 手型参考": "Manufacturer model rendering · family reference", "厂商模型文件": "Manufacturer model file", "宇树模型库的因时 DFQ 右手，用于辨认手型。具体交付料号待核。": "Inspire DFQ right hand from Unitree’s model library. The delivered SKU is unverified.", "强脑官方 Revo 2 右手模型，用于辨认手型。": "Revo 2 right-hand model from BrainCo, shown for family identification."});
+
+Object.assign(window.ATLAS_EN,{"正面上方箭头标出佰维内存。两颗各 4 GB，合计 8 GB。":"The upper callout marks BIWIN memory. Two 4 GB packages provide 8 GB in total."});
+Object.assign(window.ATLAS_EN,{"中邮第 9 页列出旗舰 C、D 均可配两只因时五指手。C 无触觉，D 带触觉。宇树的采购披露未将订单对应到具体批次。": "Page 9 lists two Inspire hands for each of the flagship C and D configurations. C has no tactile sensing and D has it. The procurement disclosure does not identify the delivery batch.", "报告列出的旗舰 C、D 配因时五指手，宇树负责腕部集成。": "The report lists Inspire five-finger hands for flagship C and D. Unitree integrates them at the wrist."});

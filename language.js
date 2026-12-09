@@ -66,7 +66,7 @@
     try{history.replaceState(state,'',u.href)}catch{history.replaceState(state,'')}
   }
   function display(next){
-    language=next;mark();update(document.documentElement);
+    language=next;mark();update(document.documentElement);EvidenceReading.refreshShare();
   }
   for(const choice of choices)choice.addEventListener('click',e=>{
     const next=e.target.closest('[data-lang]')?.dataset.lang;
