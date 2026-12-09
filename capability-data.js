@@ -2,10 +2,10 @@
 const capabilityParts = {
   "10": {fields: ["单次整机续航","电池包","补能方式或充电器"], models: {
     g1: [
-      {"config":"基础 / EDU · 产品页","values":["约2 h","9 Ah · 13串","快拆"],"sources":["G1","UT_GPK","G1BMAN"],"notes":["官网未给负载与速度，列充电器54 V / 5 A。宇树组包并开发BMS。","另一份电池手册镜像列46.8 V、421.2 Wh，配54.6 V / 5.5 A充电器，充电约1.5 h；按该手册配套理解。"],"node":"c10-129g9kk","editions":["G1 基础版","G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）"]}
+      {"config":"基础 / EDU · 产品页","values":["约2 h","9 Ah · 13串","快拆"],"sources":["G1","UT_GPK","G1BMAN"],"notes":["官网未给负载与速度，列充电器54 V / 5 A。宇树组包并开发BMS。","另一份电池手册镜像列46.8 V、421.2 Wh，配54.6 V / 5.5 A充电器，充电约1.5 h；按该手册配套理解。"],"node":"c10-129g9kk","editions":["G1 基础版","G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）","G1 EDU（强脑 Revo 2）"]}
     ],
     x2: [
-      {"config":"旗舰焕新版","values":["约2 h @ 0.5 m/s","开发手册约421 Wh / 产品册约500 Wh¹","充电≤1.5 h²"],"sources":["XT","X2_BROCHURE","XJ"],"notes":["连续行走。¹ 开发手册约421 Wh，产品册约500 Wh，包号尚未对应。² 开发手册配54.6 V / 10 A充电器。"],"node":"c10-67tg93"}
+      {"config":"旗舰焕新版","values":["约2 h @ 0.5 m/s","开发手册约421 Wh / 产品册约500 Wh¹","充电≤1.5 h²"],"sources":["XT","X2_BROCHURE"],"notes":["连续行走。¹ 开发手册约421 Wh，产品册约500 Wh，包号尚未对应。² 开发手册配54.6 V / 10 A充电器。"],"node":"c10-67tg93"}
     ],
     s2: [
       {"config":"V1.0 手册","values":["2.5 h · 综合续航","48 V · 系统电压","54 V / 8 A 充电"],"sources":["S2BATMAN","S2_V1PC"],"notes":["手册未给负载、速度或与工业双电池的包号对应关系。"]},
@@ -22,7 +22,7 @@ const capabilityParts = {
   }},
   "11": {fields: ["已知的电芯或监测能力","单体性能"], models: {
     g1: [
-      {"config":"G1 电池包","values":["外购电芯","料号、容量待核"],"sources":["UT_CEL","UT_AZ"],"notes":["公司客户关系无法对应这块电池。13串和9 Ah均为整包指标。"],"editions":["G1 基础版","G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）"]}
+      {"config":"G1 电池包","values":["外购电芯","料号、容量待核"],"sources":["UT_CEL","UT_AZ"],"notes":["公司客户关系无法对应这块电池。13串和9 Ah均为整包指标。"],"editions":["G1 基础版","G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）","G1 EDU（强脑 Revo 2）"]}
     ],
     x2: [
       {"config":"电池管理资料","values":["过压、欠压、单体压差","料号、寿命待核"],"sources":["X2_PMU","X2_DIAG"],"notes":["诊断资料证明监控功能。单体容量和循环寿命需电芯料号。"]}
@@ -59,7 +59,8 @@ const capabilityParts = {
     g1: [
       {"config":"基础版 / EDU 无手配置","values":["无主动灵巧手","—"],"sources":["G1"],"notes":["主动手属于另列的EDU配置。"],"editions":["G1 基础版","G1 EDU（无手）"]},
       {"config":"EDU · Dex3-1","values":["三指 · 7个主动自由度","最大抓持500 g"],"sources":["UT_DEX","G1"],"notes":["三指自由度为3+2+2。抓持条件为常温、规定掌面方向、直径5 cm硬圆物。手体约710 g；指尖重复定位±2 mm。"],"node":"dex3","editions":["G1 EDU（Dex3-1）"]},
-      {"config":"EDU · 因时手","values":["五指手选件","实装手号待核"],"sources":["UT_GOPT"],"notes":["具体料号尚未对应样机，抓持力和速度待核。"],"node":"c13-1y3x0nj","editions":["G1 EDU（因时手）"]}
+      {"config":"EDU · 因时手","values":["五指 · 6 个主动轴（报告手型）","具体手号待核；被动指尖载荷 8 kg"],"sources":["UT_GOPT","CPG1P10"],"notes":["具体料号尚未对应样机，抓持力和速度待核。"],"node":"c13-1y3x0nj","editions":["G1 EDU（因时手）"]},
+      {"config": "EDU · 强脑 Revo 2", "values": ["五指 · 6 个主动轴", "最大抓取 3 kg · 最大抓力 80 N"], "sources": ["CPG1P9", "CPG1P10"], "notes": ["中邮所列手型参数。测试物体和受力方向待核。"], "node": "revo2", "editions": ["G1 EDU（强脑 Revo 2）"]}
     ],
     x2: [
       {"config":"OmniHand 灵动款 / 触觉款 · 型号规格","values":["每手10主动 / 16总自由度","五指稳定抓握2 kg¹"],"sources":["X2_HANDSPEC","HANDPDF","X2_END"],"notes":["¹ 智元6月23日版规格书列混合力控下五指稳定抓握2 kg，另列整手负载5 kg。指尖重复定位0.3 mm，最小张开、闭合各0.5 s。具体X2交付手的硬件修订待核。","较早的X2开发手册v0.8.2列最大抓取负载0.5 kg、最大静载1 kg、指尖力典型5 N、重复定位0.5 mm、开合典型0.7 s。两份资料的测量对象和条件不同。","触觉版量程0–20 N、分辨率0.1 N。OmniPicker是另款夹爪。"],"node":"c13-xaupgs"}
@@ -76,7 +77,7 @@ const capabilityParts = {
   }},
   "14": {fields: ["传动或轴承","减速比或回差"], models: {
     g1: [
-      {"config":"小腿拆机样本","values":["两级行星减速","实装齿比待核"],"sources":["G1J"],"notes":["输出端见交叉滚子轴承。齿比、回差、额定载荷和寿命须按该轴位核对。"],"node":"c14-wawk3l"}
+      {"config":"小腿拆机样本","values":["两级行星减速","约 20.58∶1 · 小腿驱踝样机"],"sources":["G1J","CPG1P22"],"notes":["报告按该样机两级齿数给出减速比。回差、额定载荷和寿命待核。"],"node":"c14-wawk3l","editions":["G1 基础版"]}
     ],
     x2: [
       {"config":"旗舰焕新版","values":["交叉滚子轴承","膝轴齿比待核"],"sources":["XJ","GEAR25"],"notes":["公司级采购可追踪。膝轴承寿命与具体供应商还缺轴位证据。"]}
@@ -94,7 +95,7 @@ const capabilityParts = {
   "15": {fields: ["所测位置","额定扭矩","峰值或最大扭矩"], models: {
     g1: [
       {"config":"基础版","values":["膝关节输出","未披露","90 N·m · 最大"],"sources":["G1"],"notes":["数值在减速传动后的膝轴测定口径；持续时长和裸电机连续扭矩待核。","国信证券招股书梳理（2026年8月22日，第9页）另列模组瞬时140 N·m，缺G1膝轴及配置对应。该值仅作口径核对。"],"editions":["G1 基础版"]},
-      {"config":"EDU","values":["膝关节输出","未披露","120 N·m · 最大"],"sources":["G1"],"notes":["对应EDU膝关节。其他部位的关节模组需单独取值。"],"editions":["G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）"]}
+      {"config":"EDU","values":["膝关节输出","未披露","120 N·m · 最大"],"sources":["G1"],"notes":["对应EDU膝关节。其他部位的关节模组需单独取值。"],"editions":["G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）","G1 EDU（强脑 Revo 2）"]}
     ],
     x2: [
       {"config":"旗舰焕新版 · PowerFlow","values":["膝关节输出","未披露","120 N·m · 峰值"],"sources":["XJ"],"notes":["低惯量内转子永磁同步电机驱动关节。峰值持续时间、温升及裸电机额定扭矩待核。"]}
@@ -112,7 +113,7 @@ const capabilityParts = {
   }},
   "16": {fields: ["位置反馈","角度精度或分辨率","状态上报频率"], models: {
     g1: [
-      {"config":"关节","values":["双编码器","准确度待核","接口频率待核"],"sources":["G1","UT_GDR"],"notes":["两路反馈有助于观察传动两端。实际分辨率和误差需编码器料号与标定。"],"node":"c16-zrvavb","editions":["G1 基础版","G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）"]}
+      {"config":"关节","values":["双编码器","准确度待核","接口频率待核"],"sources":["G1","UT_GDR"],"notes":["两路反馈有助于观察传动两端。实际分辨率和误差需编码器料号与标定。"],"node":"c16-zrvavb","editions":["G1 基础版","G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）","G1 EDU（强脑 Revo 2）"]}
     ],
     x2: [
       {"config":"旗舰焕新版","values":["双编码器","准确度待核","接口频率待核"],"sources":["XJ","X2_DIAG"],"notes":["故障表区分两路读角。位数、真实角度误差及回差需同轴测量。"],"node":"c16-zrvavb"}
@@ -129,7 +130,7 @@ const capabilityParts = {
   }},
   "17": {fields: ["驱动功能","电流或热信息"], models: {
     g1: [
-      {"config":"膝部拆机","values":["关节本地驱动板","额定电流待核"],"sources":["UT_GDR"],"notes":["板上功率器件丝印尚未确认，持续电流需板级条件。"],"node":"c17-15hmyob"}
+      {"config":"小关节拆机","values":["关节本地驱动板","额定电流待核"],"sources":["UT_GDR"],"notes":["板上功率器件丝印尚未确认，持续电流需板级条件。"],"node":"c17-15hmyob"}
     ],
     x2: [
       {"config":"开发手册","values":["位置、速度、力矩命令","相电流与过温监测"],"sources":["X2_JOINT","X2_DIAG"],"notes":["诊断区分驱动器、绕组及控制芯片告警。额定电流仍待实物或板级规格。"],"node":"c17-4fhn1m"}
@@ -147,7 +148,7 @@ const capabilityParts = {
   "18": {fields: ["整机重量与尺寸","自由度或活动范围","负载及测量部位"], models: {
     g1: [
       {"config":"基础版","values":["约35 kg · 高1.32 m","23个关节自由度","单臂最大约2 kg，随姿态变化"],"sources":["G1"],"notes":["厂商列手臂最大负载约2 kg，随伸展姿态变化。膝活动范围0–165°适用于关节总成。","瑞银（2026年8月28日，第7页）列身高127 cm；表中站立高度采用宇树当前规格。两个数值的测量姿态未对齐。"],"editions":["G1 基础版"]},
-      {"config":"EDU","values":["按末端配置","23–43个关节自由度","单臂最大约3 kg，随姿态变化"],"sources":["G1"],"notes":["手臂最大负载约3 kg，随姿态变化。整臂负载与手指抓持重量分开。"],"editions":["G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）"]}
+      {"config":"EDU","values":["按末端配置","23–43个关节自由度","单臂最大约3 kg，随姿态变化"],"sources":["G1"],"notes":["手臂最大负载约3 kg，随姿态变化。整臂负载与手指抓持重量分开。"],"editions":["G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）","G1 EDU（强脑 Revo 2）"]}
     ],
     x2: [
       {"config":"旗舰焕新版","values":["约39 kg","31主动自由度 · 单臂展558 mm","单臂最大3 kg¹"],"sources":["XT"],"notes":["¹ 特定姿态，不含末端；全空间≤1 kg，单臂展558 mm。旧旗舰30个主动自由度，人人造版29个。"]}
@@ -168,7 +169,7 @@ const capabilityParts = {
   "19": {fields: ["散热方式或防护","工况或证据范围"], models: {
     g1: [
       {"config":"拆机样本","values":["局部风冷、膝部导热","持续负载温升待测"],"sources":["G1","UT_GHEAT"],"notes":["膝部传热结构和腰部风扇分别处理局部热量。缺环境温度与持续负载的同步测量。"],"node":"c19-wue45l"},
-      {"config":"基础与 EDU · 原厂冷却方式","values":["局部风冷","散热功率待测"],"sources":["G1"],"notes":["原厂对两版均列局部风冷。膝部导热结构仍按已拆样机核对。"],"editions":["G1 基础版","G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）"]}
+      {"config":"基础与 EDU · 原厂冷却方式","values":["局部风冷","散热功率待测"],"sources":["G1"],"notes":["原厂对两版均列局部风冷。膝部导热结构仍按已拆样机核对。"],"editions":["G1 基础版","G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）","G1 EDU（强脑 Revo 2）"]}
     ],
     x2: [
       {"config":"旗舰焕新版","values":["大腿风扇故障监测","整机环境−10至40 ℃"],"sources":["XT","X2_DIAG"],"notes":["温度范围针对整机。风扇风量和关节持续温升待测。"],"node":"c19-cvrty1"}
@@ -204,7 +205,7 @@ const capabilityParts = {
     g1: [
       {"config":"MID-360 · 基础版样机","values":["40 m @ 100 klx","360°"],"sources":["LIV"],"notes":["80%反射率时为70 m。垂直−7°至+52°，近盲区0.1 m。","10 m处测距精密度（1σ）≤2 cm，条件为25 ℃、80%反射率。典型10 Hz，首回波200,000点/s。"],"node":"mid360","editions":["G1 基础版"]},
       {"config":"JT128 · 春晚演出配置","values":["40 m · 全通道","360°"],"sources":["JTM","JT"],"notes":["标称量程上限60 m；128通道，典型准确度±3 cm，典型重复性2 cm。","产品页写超半球189°；手册按激光通道投影写95°（−4.4°至90.5°）。装机遮挡另计。","10/20 Hz；单/双回波分别为1,152,000/2,304,000点/s。"],"node":"c01-dn2dro","editions":["春晚演出用机"]},
-      {"config":"EDU · 原厂配置","values":["配备三维雷达，型号待核","视场待型号确认"],"sources":["G1"],"notes":["官网确认 EDU 配备三维雷达。基础版拆出的 MID-360 及演出用 JT128 各有独立证据。"],"editions":["G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）"]}
+      {"config":"EDU · 原厂配置","values":["配备三维雷达，型号待核","视场待型号确认"],"sources":["G1"],"notes":["官网确认 EDU 配备三维雷达。基础版拆出的 MID-360 及演出用 JT128 各有独立证据。"],"editions":["G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）","G1 EDU（强脑 Revo 2）"]}
     ],
     x2: [
       {"config":"E1R · 旗舰焕新版胸前","values":["30 m @ 100 klx","120°"],"sources":["E1","E1MAN","XS"],"notes":["垂直视场90°。最远75 m适用另一目标条件；人人造版未配同套感知硬件。","手册列盲区0.1 m，测距精密度±5 cm（1σ）；条件为10–30 m、50%漫反射靶。"],"node":"c01-vwwm2l"}
@@ -224,7 +225,7 @@ const capabilityParts = {
   "02": {fields: ["相机与用途","推荐深度距离"], models: {
     g1: [
       {"config":"基础版拆机","values":["RealSense D435i · RGB-D","0.3–3 m"],"sources":["DS_RS","UT_GSEN"],"notes":["深度视场87°×58°；厂商标称在2 m处深度准确度<2%。最高1280×720与最高90 fps为分别公布的上限。","RGB支持1920×1080 @ 30 fps。D430提供双目图像，D4计算深度，内置六轴IMU测量相机运动。"],"node":"d435i","editions":["G1 基础版"]},
-      {"config":"EDU · 原厂配置","values":["深度相机，型号待核","距离待型号确认"],"sources":["G1"],"notes":["官网确认 EDU 有深度相机。基础版样机的 D435i 测距范围保留在该型号行。"],"editions":["G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）"]}
+      {"config":"EDU · 原厂配置","values":["深度相机，型号待核","距离待型号确认"],"sources":["G1"],"notes":["官网确认 EDU 有深度相机。基础版样机的 D435i 测距范围保留在该型号行。"],"editions":["G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）","G1 EDU（强脑 Revo 2）"]}
     ],
     x2: [
       {"config":"旗舰焕新版 · 前向深度","values":["Gemini 335 · RGB-D","0.26–3 m"],"sources":["XS","X2_ORBBEC"],"notes":["基线50 mm；1280×800 @ 30 fps。2 m、指定分辨率及中央90%×90% ROI下，空间精度RMSE≤1.5%。另列的最高帧率需按模式读取。","智元另列最高60 fps，未将其与最高深度分辨率配对。1280×800、2 m处的深度视场为90°×65°（±3°）。"],"node":"gemini335"},
@@ -245,9 +246,9 @@ const capabilityParts = {
   }},
   "03": {fields: ["处理器或板卡","内存或算力"], models: {
     g1: [
-      {"config":"基础版样机","values":["RK3588","NPU ≤6 TOPS"],"sources":["RKC","UT_GBRD"],"notes":["八核CPU；样机有8 GB运行内存。应用帧率取决于模型、数值精度及功耗。"],"node":"c03-rxo8sg","editions":["G1 基础版"]},
-      {"config":"EDU 扩展位","values":["Jetson Orin","板型待核"],"sources":["G1"],"notes":["选装算力与基础板分开；该台扩展板型号和功耗模式待确认。"],"node":"c03-1kfstux","editions":["G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）"]},
-      {"config":"基础与 EDU · 原厂基础算力","values":["八核高性能 CPU","原厂表未列内存"],"sources":["G1"],"notes":["此行指基础计算平台。具体样机识别出的 RK3588 和 EDU 可选 Orin 分列。"],"editions":["G1 基础版","G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）"]}
+      {"config":"基础版样机","values":["RK3588S","NPU 6 TOPS"],"sources":["UT_GBRD"],"notes":["八核CPU；样机有8 GB运行内存。应用帧率取决于模型、数值精度及功耗。"],"node":"c03-rxo8sg","editions":["G1 基础版"]},
+      {"config":"EDU 扩展位","values":["Jetson Orin","板型待核"],"sources":["G1"],"notes":["中邮列举的 EDU 开发主机 PC2 配 Orin NX 16 GB、100 TOPS；具体交付板及功耗模式待核。"],"node":"c03-1kfstux","editions":["G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）","G1 EDU（强脑 Revo 2）"]},
+      {"config":"基础与 EDU · 原厂基础算力","values":["八核高性能 CPU","原厂表未列内存"],"sources":["G1"],"notes":["此行指基础计算平台。中邮样机的 RK3588S 与 EDU 可选 Orin 分列。"],"editions":["G1 基础版","G1 EDU（无手）","G1 EDU（因时手）","G1 EDU（Dex3-1）","G1 EDU（强脑 Revo 2）"]}
     ],
     x2: [
       {"config":"旗舰开发电脑 PC2","values":["Orin NX","16 GB · 157 TOPS¹"],"sources":["XC","XT"],"notes":["¹ 开发资料标称上限；数值精度和功耗模式未配齐。PC1运控、PC3交互独立。基础处理器资料对RK3588/S后缀写法有别。"],"node":"c03-bgx6gk"}
@@ -730,6 +731,11 @@ Object.assign(window.ATLAS_DATA.sources, {
 // The manufacturer also maintains a model comparison with the D435i measurement conditions.
 window.ATLAS_DATA.sources.DS_RS.alternate = 'https://www.realsenseai.com/compare-depth-cameras/';
 const capabilityEnglish = {
+  "中邮列举的 EDU 开发主机 PC2 配 Orin NX 16 GB、100 TOPS；具体交付板及功耗模式待核。": "The EDU PC2 described by China Post uses Orin NX 16 GB, rated at 100 TOPS. The delivered board and power mode require verification.",
+  "具体手号待核；被动指尖载荷 8 kg": "Exact SKU unverified; passive fingertip load 8 kg",
+  "五指 · 6 个主动轴（报告手型）": "Five fingers · six active axes (reported hand)",
+  "报告按该样机两级齿数给出减速比。回差、额定载荷和寿命待核。": "The report derives the reduction from the two stages on this sample. Backlash, rated load and service life remain unverified.",
+  "约 20.58∶1 · 小腿驱踝样机": "Approx. 20.58:1 · sampled lower-leg ankle drive",
   "OmniHand 灵动款 / 触觉款 · 型号规格": "OmniHand standard / tactile · model specification",
   "五指稳定抓握2 kg¹": "Stable five-finger grasp 2 kg¹",
   "¹ 智元6月23日版规格书列混合力控下五指稳定抓握2 kg，另列整手负载5 kg。指尖重复定位0.3 mm，最小张开、闭合各0.5 s。具体X2交付手的硬件修订待核。": "¹ AGIBOT’s June 23 specification gives 2 kg stable five-finger grasp under hybrid force control and a separate 5 kg whole-hand load. Fingertip repeat positioning is 0.3 mm; minimum opening and closing times are 0.5 s each. The revision delivered on an individual X2 remains unconfirmed.",
@@ -1060,7 +1066,7 @@ const capabilityEnglish = {
   "原始编码器位数、角度误差及机械回差未披露。": "Native encoder bit depth, angular error and mechanical backlash are unspecified.",
   "驱动功能": "Drive capability",
   "电流或热信息": "Electrical or thermal evidence",
-  "膝部拆机": "Knee teardown",
+  "小关节拆机": "Small-joint teardown",
   "关节本地驱动板": "Local joint drive board",
   "额定电流待核": "Rated current unknown",
   "板上功率器件丝印尚未确认，持续电流需板级条件。": "Power device markings are unconfirmed. Continuous current requires board-level conditions.",

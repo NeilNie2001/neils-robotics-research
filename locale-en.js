@@ -1809,3 +1809,149 @@ Object.assign(window.ATLAS_EN, {
   '已打开整机目录，请重新选择部件。':'The model directory is open. Select a component.',
   '当前部位没有这项配置，已显示全部证据。':'This configuration is unavailable for this part. Showing all evidence.'
 });
+
+Object.assign(window.ATLAS_EN, {
+  "同型号芯片照片": "Same-model chip photo",
+  "同型号实物照片": "Same-model hardware photo",
+  "原厂产品图": "Manufacturer product image",
+  "原厂外形图": "Manufacturer outline drawing",
+  "原厂三维模型绘制": "Rendering of the manufacturer’s 3D model",
+  "去除桌面背景": "Tabletop background removed",
+  "型号与外观资料": "Model reference",
+  "查看拆机局部": "View teardown images",
+  "原厂产品页": "Manufacturer product page",
+  "查看配置依据": "Configuration source",
+  "G1 基础版拆机样本识别到此型号。": "Identified in a base-model G1 teardown.",
+  "原厂列为 Go2 外挂选件。": "Listed by Unitree as an optional external accessory for Go2.",
+  "宾大 X30 Pro 研究样机装有四颗；图中展示一颗。": "Penn’s X30 Pro research unit carries four. One sensor is pictured.",
+  "图示 RK3588；X2 还列有 RK3588S，两种料号分开核对。": "The image shows RK3588. X2 also lists RK3588S, a separate part number.",
+  "图示芯片外观；本体运控主机的整板另行核证。": "Chip appearance. The locomotion computer board is identified separately.",
+  "图示芯片外观；本体感知主机的整板另行核证。": "Chip appearance. The perception computer board is identified separately.",
+  "图示芯片外观，适用范围为选配导航主机。": "Chip appearance for the optional navigation computer.",
+  "Go2 机头原厂雷达。": "Standard LiDAR at the front of Go2.",
+  "X2 胸前雷达，外形取自原厂尺寸图。": "Chest-mounted X2 LiDAR, from the manufacturer’s dimensional drawing.",
+  "X2 前方深度相机。原厂模型由 335 与 336 共用。": "Front depth camera on X2. Models 335 and 336 share the manufacturer’s geometry.",
+  "S2 教育版腰前及体后配置。图示来自 ROS 装配模型。": "Waist-front and rear cameras in the S2 education configuration. Shown from the ROS assembly model."
+});
+
+Object.assign(window.ATLAS_EN, {
+  "RK3588S · 主处理器": "RK3588S · main processor",
+  "中邮拆解第 27 页正文列为 RK3588S，图表 20 的箭头简写为“3588”。报告列八核 CPU 和 6 TOPS NPU，具体应用帧率取决于模型和工况。": "Page 27 of the teardown identifies the sample processor as RK3588S. Figure 20 abbreviates it to “3588”. The report lists eight CPU cores and a 6 TOPS NPU. Application frame rate depends on the model and conditions.",
+  "中邮第 27 页列出两颗佰维 BMW2CX32H2A-32G-X，每颗 4 GB，合计 8 GB。它们在程序运行时临时保存数据。图表 20 标出其中一颗的位置。": "Page 27 identifies two BIWIN BMW2CX32H2A-32G-X packages with 4 GB each, giving 8 GB of working memory. Figure 20 points to one of the two.",
+  "中邮第 27 页列明一颗江波龙 FORESEE FEMDNN064G-58AAA，容量 64 GB，用于断电存储。图表 20 标示板上位置。": "Page 27 lists one 64 GB Longsys FORESEE FEMDNN064G-58AAA for persistent storage. Figure 20 marks its position on the board.",
+  "中邮样机主板列有 RK3588S 和两颗佰维内存，合计 8 GB。G1 EDU 可选 Orin 扩展算力。": "The teardown lists an RK3588S and two BIWIN memory packages totaling 8 GB on the sampled board. Orin is an optional G1 EDU expansion.",
+  "拆解正文列为 FORESEE FEMDNN064G-58AAA，容量 64 GB。": "The teardown text lists a 64 GB FORESEE FEMDNN064G-58AAA.",
+  "中邮样机背部主板的主处理器列为 RK3588S，独立运控板的料号和板厂仍待核。": "The teardown lists RK3588S on the sampled rear mainboard. The part number and maker of a separate motion-control board remain unverified.",
+  "G1 基础版拆解 · 主板照片与料号": "G1 base teardown · mainboard photographs and part numbers",
+  "第 27 页正文列料号，图表 20 标示板上位置": "Page 27 gives part numbers in the text and board locations in Figure 20",
+  "此行指基础计算平台。中邮样机的 RK3588S 与 EDU 可选 Orin 分列。": "Base computing platform. The RK3588S from the teardown and the optional EDU Orin have separate records.",
+  "看中邮拆机原照 · 第 27 页图表 20": "Open the teardown photograph · p. 27, Fig. 20",
+  "原厂规格书": "Manufacturer datasheet",
+  "主板位置示意": "Mainboard location diagram",
+  "依据中邮图表 20 重绘。高亮标出报告箭头所指的器件，尺寸为示意。": "Redrawn from China Post Securities, Figure 20. The highlight follows the device marked by the report. Dimensions are illustrative.",
+  "图像与线稿来源": "Image and drawing sources",
+  "整机技术线稿": "Robot technical drawing",
+  "参考整机官方页，由本站绘制。引线标示功能区域。": "Drawn for this atlas using the official model page as a reference. Leader lines mark functional areas.",
+  "中邮证券 · 图表 20": "China Post Securities · Fig. 20",
+  "G1 主板位置示意": "G1 mainboard location diagram",
+  "中邮拆解第 27 页 · 图表 20": "China Post Securities teardown · p. 27, Fig. 20",
+  "主板位置示意 · 图中高亮器件": "Mainboard diagram · highlighted device",
+  "外部实验平台，局部裁切": "External test platform, cropped",
+  "未注明发布日期": "Publication date unspecified"
+});
+
+Object.assign(window.ATLAS_EN, {
+  "中邮证券研究所": "China Post Securities Research",
+  "第 27 页左图。上方两支箭头分别指向佰维内存和江波龙闪存，下方箭头指向处理器。完整料号见该页正文。": "Left photograph on p. 27. The upper arrows identify BIWIN RAM and Longsys flash. The lower arrow marks the processor. Full part numbers are in the report text.",
+  "小腿小关节的两级行星减速器。": "Two-stage planetary reducer in the sampled lower-leg joint.",
+  "拆下的交叉滚子轴承和环上标记。": "Removed cross-roller bearing and markings on its ring.",
+  "小关节电机的定子、转子和轮毂。": "Stator, rotor and hub of the small-joint motor.",
+  "报告拆开的是小腿小关节。此图可核查该样本的驱动板，膝关节的板号仍待核。": "The teardown shows a small lower-leg joint. This photograph identifies its driver board. The knee board part number remains unverified.",
+  "快拆电池包和电池仓。BMS 芯片在图中不可辨。": "Quick-release pack and battery bay. The BMS chip is not visible.",
+  "报告标出的基础版主控散热组件。": "Base-model processor cooling assembly, marked in the report.",
+  "报告展示的膝部散热件。腰部风扇另见第 41 页。": "Knee cooling hardware. The waist fan is shown separately on p. 41.",
+  "样机内的通信线束及电源接口，保留原图标注。": "Communication harness and power connectors in the sampled unit, with original callouts.",
+  "报告的手臂与腿部结构件拆解图。": "Arm and leg structural parts from the teardown.",
+  "图中列出小关节的编码器磁环，仅能据此定位磁环。": "The exploded view identifies encoder rings in the small joint. The sensing IC is not identified.",
+  "禾赛同型号产品图。装机证据限于春晚演出配置。": "Manufacturer image of the JT128. Installation evidence is specific to the gala configuration.",
+  "宇树产品页中的手部外形，适用于选装 Dex3-1。": "Manufacturer view of the optional Dex3-1 hand.",
+  "同型号深度模组产品图。": "Manufacturer image of the depth module.",
+  "D4 芯片的原厂封装图。": "Original package drawing of the D4 chip.",
+  "充电头网": "ChargerLAB",
+  "该次 Go2 拆机样本的实物照片。": "Hardware from the sampled Go2 teardown.",
+  "样机标准包铭牌。图中未展示长续航包或内部 BMS。": "Label on the standard pack in this sample. The long-range pack and internal BMS are not shown.",
+  "并列展示同一拆机中两颗器件的原始特写，顺序与标题一致。": "Two original close-ups from the same teardown, in title order.",
+  "规格书的同型号模组照片。X2 的载板另行核实。": "Photo of the same module from its datasheet. The X2 carrier board is a separate identification.",
+  "原极科技同型号产品图。": "Manufacturer image of the same IMU model.",
+  "智元手册标出的传感器视场和方向。单颗相机外形待核。": "Sensor fields of view and orientations from the manual. Individual camera housings are unverified.",
+  "同系列产品外观。图片未区分标准与触觉配置。": "Product-family appearance. The pictured variant is not identified as standard or tactile.",
+  "立创的同系列母座产品图，后缀 F30.G.Y 仅对应图示商品。": "Distributor image of the same socket family. The F30.G.Y suffix identifies this pictured product only.",
+  "厂家标注的工业版头部相机位置。": "Industrial-model head cameras, as marked by the manufacturer.",
+  "厂家标注的背部数据接口和快充口。内部配线和电路板未露出。": "Rear data and fast-charge ports labeled by the manufacturer. Internal wiring and boards are not visible.",
+  "规格书封面所示板卡外观。AIO-3588Q 的装机识别来自宾大 X30 Pro 样机记录。": "Board shown on the datasheet cover. The AIO-3588Q identification comes from the UPenn X30 Pro sample.",
+  "宇树 Go2 附件目录里的 D1 机械臂；属于选配。": "D1 arm in the Unitree Go2 accessory brochure. Optional equipment.",
+  "拆开输出法兰后露出的行星齿轮组。": "Planetary gear train visible after removal of the output flange.",
+  "Go2 关节电机拆开后的绕组和转子。": "Exposed stator windings and rotor in the sampled Go2 joint.",
+  "驱动板两面。左图板中心为轴端磁编码器读数位置，器件供应商仍待核。": "Both sides of the driver board. The center on the left faces the shaft encoder magnet. The IC vendor is unverified.",
+  "拆机样本的关节外部接线。端子外形可见，协议需另查。": "External wiring of the sampled actuator. Connector appearance alone does not establish the protocol.",
+  "腿壳打开后的关节与支撑结构。": "Joints and support structure inside the opened leg.",
+  "Go2 选配计算模组的外壳。目录列出 Orin Nano 8 GB 和 Orin NX 16 GB 两种配置。": "Enclosure of the optional Go2 computer. The brochure lists Orin Nano 8 GB and Orin NX 16 GB configurations.",
+  "工业版背部上下排列的两处电池仓。图为安装位置，自动换电流程见整机资料。": "Location of the two stacked rear battery bays on the industrial model. See the robot documentation for the battery swap sequence.",
+  "艾为原厂资料中的应用电路。图中标明芯片及引脚。": "Application circuit from Awinic showing the device and its pins.",
+  "原厂电路图": "Manufacturer circuit diagram",
+  "实物照片": "Hardware photo",
+  "样机拆解原图": "Original teardown image",
+  "同型号产品图": "Same-model product image",
+  "系列产品图": "Product-family image",
+  "原厂位置图": "Manufacturer location diagram",
+  "原厂器件图": "Manufacturer component drawing",
+  "图像出处": "Image source"
+});
+
+Object.assign(window.ATLAS_EN, {"XT30UPB-F · 立创产品目录": "XT30UPB-F · LCSC product listing", "立创商城（LCSC）": "LCSC", "立创商品 C108769。规格和照片对应目录后缀 F30.G.Y。": "LCSC item C108769. Photo and specifications refer to catalog suffix F30.G.Y.", "产品目录": "Product catalog"});
+
+Object.assign(window.ATLAS_EN, {"小腿小关节电机驱动板": "Lower-leg small-joint motor driver board", "G1 小关节拆解 · 电机驱动板": "G1 small-joint teardown · motor driver board", "小关节拆机": "Small-joint teardown"});
+
+Object.assign(window.ATLAS_EN, {
+  "图为 MID-360 雷达外观。905 nm 是该型号的发射波长，内部发射器在图中不可见。": "Exterior of the MID-360 lidar. Its emission wavelength is 905 nm. The internal emitter is not visible.",
+  "图为 L2 雷达外观。扫描机构位于内部；接口协议见右侧资料。": "Exterior of the L2 lidar. The scanner is inside the housing. Interface details appear in the research panel.",
+  "图为 Dex3-1 手部外观，供定位。采购披露到公司层面，样机内部件及供方待核。": "Dex3-1 hand exterior for orientation. Procurement is documented at company level. The internal part and its supplier in this sample remain unverified.",
+  "图为拆解样机的小关节驱动板。照片仅定位板件，板上控制和功率器件的料号待核。": "Small-joint driver board in the teardown sample. The photo locates the board. Controller and power-device part numbers remain unverified.",
+  "图为 Go2 样机关节板两面。照片显示板件，控制、功率和测角芯片的具体料号待核。": "Both sides of the sampled Go2 joint board. Individual controller, power-device and encoder IC part numbers remain unverified.",
+  "图为 G1 小关节拆解中的编码器磁环。读角芯片的具体型号待核。": "Encoder ring in the G1 small-joint teardown. The readout IC model remains unverified.",
+  "图为 G1 拆解样机的快拆电池包，内部监控芯片在图中不可辨。": "Quick-release pack from the G1 teardown sample. The internal monitor IC cannot be identified in this image.",
+  "图为 Go2 拆解样机的标准电池包。其他容量另核，包内监控芯片在图中不可辨。": "Standard battery pack from the Go2 teardown. Other capacities require separate evidence. The monitor IC is not visible.",
+  "图为所属组件外观。当前子件的照片暂不可用。": "Parent assembly exterior. The component photo is temporarily unavailable.",
+  "选配附件": "Optional accessory"
+});
+
+Object.assign(window.ATLAS_EN,{
+  "步科披露的是电机在优必选人形机器人产品线的应用。S2 的轴位、减速器供方及减速器性能须分别核实。": "Kinco identifies motor use in UBTECH’s humanoid line. The S2 axis, reducer supplier and reducer performance each require separate evidence.",
+  "本机综合四问（跨配置）": "Model-wide research questions (across editions)",
+  "复制以下内容，接在同版本 HTML 文件名之后打开。": "Copy this suffix and append it to the filename of the same HTML edition.",
+  "发布时售价": "Launch price",
+  "宇树招股书 · 第 213 页": "Unitree prospectus · PDF p. 213",
+  "2025 灵动款与灵动触觉款规格书 · 第 1 页": "2025 standard and tactile hand specifications · p. 1",
+  "HRS 展示的是 2025 标准灵动款外观。触觉款规格另见智元原厂表；具体交付手型以装机资料为准。": "HRS illustrates the standard 2025 hand. AGIBOT lists the tactile variant separately. Identifying the delivered hand requires installation records."
+});
+
+Object.assign(window.ATLAS_EN,{'当前配置':'Selected edition','机型综合资料 · 分项适用范围见原文':'Model-wide evidence · see the scope of each finding'});
+
+Object.assign(window.ATLAS_EN,{
+  "旗舰焕新版与 EDU 电池资料": "Battery documentation for the refreshed flagship and EDU",
+  "当前配置缺少可对应的容量资料。": "No pack capacity has been verified for the selected edition.",
+  "电池包号、制造方与交付批次仍待铭牌或订单确认。": "Pack part number, manufacturer and delivery lot still require a label or order.",
+  "AimDK 的 EDU 参数为 421 Wh、约 33 kg，0.5 m/s 连续行走约 2 h。": "AimDK lists 421 Wh and about 33 kg for EDU, with about two hours of continuous walking at 0.5 m/s.",
+  "2026 年 10 月产品册 EDU 栏列 500 Wh、35 kg、约 2 h，未注明行走速度。": "The EDU column of the October 2026 brochure lists 500 Wh, 35 kg and about two hours. It does not specify walking speed.",
+  "AimDK 的旗舰焕新版参数为约 421 Wh、39 kg，0.5 m/s 连续行走约 2 h。": "For the refreshed flagship, AimDK lists about 421 Wh and 39 kg, with about two hours of continuous walking at 0.5 m/s.",
+  "2026 年 10 月产品册旗舰焕新版栏列 500 Wh、39 kg。": "The refreshed flagship column of the October 2026 brochure lists 500 Wh and 39 kg.",
+  "核查范围": "Materials reviewed",
+  "上述资料用于核对机型或样机范围，本项的具体装机与分工仍待核。": "These sources document the model or sample. Fitment and manufacturing roles for this item remain unverified.",
+  "G1 接口可读取本体惯性信息。基础版 IMU 的具体芯片和该模组的制造分工仍待核。": "The G1 interface reports body inertial data. The base IMU chip and module manufacturing roles remain unconfirmed.",
+  "工序与本条资料共用出处": "Sources for both the process and this entry",
+  "本条资料出处": "Sources for this entry"
+});
+
+window.ATLAS_EN['整机接口资料']='Robot interface documentation';
+
+Object.assign(window.ATLAS_EN,{'机型与电源接口背景资料':'Robot and power-interface background','以下来源说明整机及电源接口。容量依据见上方各版本的规格资料。':'These sources describe the robot and power interface. Capacity figures are sourced in the edition-specific specifications above.'});

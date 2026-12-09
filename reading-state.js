@@ -44,20 +44,40 @@ const EvidenceReading = (() => {
   document.addEventListener('click',save,true);
   window.addEventListener('pagehide',save);
   window.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(save,160)},{passive:true});
-  document.addEventListener('click',async e=>{
-    const button=e.target.closest('[data-copy-evidence]');
-    if(!button)return;
+  function shareValue(evidenceHash){
     const url=new URL(location.href);
-    url.hash=button.dataset.copyEvidence;
+    if(evidenceHash)url.hash=evidenceHash;
     url.searchParams.set('lang',document.documentElement.lang==='en'?'en':'zh');
-    if(url.protocol!=='file:' && navigator.clipboard){
-      try{await navigator.clipboard.writeText(url.href);button.parentElement.querySelector('[role=status]').textContent='证据链接已复制';return}catch{}
+    const [path,query]=url.hash.split('?');
+    const params=new URLSearchParams(query);
+    const map=el('bom-tools').querySelector('[data-map-mode][aria-pressed="true"]');
+    if(current.m==='g1' && map)params.set('map',map.dataset.mapMode);
+    url.hash=hashFor(path,params);
+    return url.protocol==='file:' ? url.search+url.hash : url.href;
+  }
+  function refreshShare(){
+    const input=el('dialog-body').querySelector('input[data-share-hash]');
+    if(input)input.value=shareValue(input.dataset.shareHash);
+  }
+  async function share(button){
+    const evidenceHash=button?.dataset.copyEvidence || '';
+    const local=location.protocol==='file:';
+    const value=shareValue(evidenceHash);
+    const title=button?'本条证据链接':'当前视图链接';
+    if(!local && navigator.clipboard){
+      try{
+        await navigator.clipboard.writeText(value);
+        (button?.parentElement.querySelector('[role=status]')||el('feedback')).textContent=button?'证据链接已复制':'链接已复制';return;
+      }catch{}
     }
-    const local=url.protocol==='file:';
-    const hint=local?'在同一版本网页的网址末尾使用此部件定位。':'复制下方链接';
-    modal('本条证据链接','<p>'+hint+'</p><input readonly style="width:100%" aria-label="本条证据链接" value="'+esc(local?url.hash:url.href)+'">');
+    const hint=local?'复制以下内容，接在同版本 HTML 文件名之后打开。':'复制下方链接';
+    modal(title,'<p>'+esc(hint)+'</p><input data-share-hash="'+esc(evidenceHash)+'" readonly style="width:100%" aria-label="'+esc(title)+'" value="'+esc(value)+'">');
     const input=el('dialog-body').querySelector('input');input.focus();input.select();
+  }
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('[data-copy-evidence]');
+    if(button)share(button);
   });
   function syncAddress(){if(view===identity())renderedHash=location.hash}
-  return {restore,syncAddress};
+  return {restore,syncAddress,share,refreshShare};
 })();

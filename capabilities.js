@@ -2,7 +2,12 @@
 const CapabilityAtlas = (() => {
   function rows(m, p, cfg) {
     const all = capabilityParts[p]?.models[m] || [];
-    return cfg ? all.filter(row => row.editions?.includes(cfg)) : all;
+    if (!cfg) return all;
+    const views=editionCapabilityViews[m]?.[p];
+    return all.filter(row=>row.editions?.includes(cfg)).map(row=>{
+      const view=views?.[row.config]?.[cfg];
+      return view ? {...row,...view} : row;
+    });
   }
 
   function factRows(m, n, cfg) {
@@ -43,12 +48,21 @@ const CapabilityAtlas = (() => {
       note(row.notes[0]) + more + '<div class="refs cap-refs"><strong>规格出处</strong>' + sourceLinks(row.sources) + '</div></section>';
   }
 
+  function contextBlock(m,p,prefix='') {
+    const ref=capabilityContext[m]?.[p];
+    if(!ref)return '';
+    return '<section class="cap-reference"><h4>'+esc(prefix+ref.title)+'</h4>'+
+      ref.notes.map(note=>'<p>'+esc(note)+'</p>').join('')+
+      '<div class="refs">'+sourceLinks(ref.sources)+'</div></section>';
+  }
+
   function part(m,p,cfg) {
     const list = rows(m,p,cfg);
-    if (!list.length) return '<p class="cap-gap">此配置的性能仍待核实。</p>';
+    const supplement = G1ResearchSpecs.details(m,'p'+p,cfg);
+    if (!list.length && !supplement) return '<p class="cap-gap">此配置的性能仍待核实。</p>';
     const fields = capabilityParts[p].fields;
     return '<details class="cap-disclosure" data-cap-open="specs"><summary>查看能力与依据</summary>' +
-      list.map((row,i) => sheet(row,fields,'part-'+i)).join('') + '</details>';
+      (list.length ? list.map((row,i) => sheet(row,fields,'part-'+i)).join('') : '<p class="cap-gap">此配置缺少独立测量值，相关资料见下。</p>') + supplement + (!cfg?contextBlock(m,p):'') + '</details>';
   }
 
   function overview(m,p,cfg) {
@@ -65,9 +79,10 @@ const CapabilityAtlas = (() => {
 
   function detail(m,n,cfg) {
     const list = factRows(m,n,cfg);
-    if (!list.length) return '';
+    const supplement = G1ResearchSpecs.details(m,n.id,cfg);
+    if (!list.length && !supplement) return '';
     return '<section class="cap-detail"><h3>该型号的能力</h3>' +
-      list.map((row,i) => sheet(row,row.fields,'object-'+i)).join('') + '</section>';
+      list.map((row,i) => sheet(row,row.fields,'object-'+i)).join('') + supplement + (!cfg && m==='x2' && ['c03-bgx6gk','c04-1nvy1mg'].includes(n.id)?contextBlock(m,n.p):'') + '</section>';
   }
 
   function comparison(m,p,cfg,nodeId) {
@@ -85,6 +100,10 @@ const CapabilityAtlas = (() => {
           row.notes.map(note => '<p>' + esc(note) + '</p>').join('') +
           '<div class="refs">' + sourceLinks(row.sources) + '</div></section>');
       }
+      if ((!cfg || k!==m) && !nodeId) {
+        const ref=contextBlock(k,p,model[k].name+' · ');
+        if(ref)conditions.push(ref);
+      }
       const name = k === m ? '<strong>' + esc(model[k].name) + '</strong>' :
         '<button type="button" class="peer cap-peer" data-model="' + esc(k) + '">' + esc(model[k].name) + ' ↗</button>';
       if (!list.length) return '<tbody><tr><th scope="row">' + name +
@@ -95,8 +114,8 @@ const CapabilityAtlas = (() => {
           '</span><span>' + esc(value) + '</span></td>').join('') + '</tr>').join('') + '</tbody>';
     });
     const evidence = robots.map(k => '<p><strong>' + esc(model[k].name) + '</strong> · ' +
-      esc(db.records[k][p].summary) + '</p>').join('');
-    return '<table class="cap-table">' + header + groups.join('') + '</table>' +
+      esc(k===m&&cfg?editionSummary(variantFor(db.records[k][p],cfg)):db.records[k][p].summary) + '</p>').join('');
+    return '<table class="cap-table">' + header + groups.join('') + '</table>' + G1ResearchSpecs.comparison(m,p,cfg) +
       '<details class="cap-fit" data-cap-open="compare"><summary>查看条件及出处</summary>' + conditions.join('') + '</details>' +
       '<details class="cap-fit" data-cap-open="fit"><summary>机型与部件证据</summary>' + evidence + '</details>';
   }
@@ -111,6 +130,7 @@ const CapabilityAtlas = (() => {
 
   const sourceIds = [...new Set([
     ...Object.values(capabilityParts).flatMap(p => Object.values(p.models).flat().flatMap(r => r.sources)),
+    ...G1ResearchSpecs.sourceIds,
     ...Object.values(capabilityChildren).flatMap(children => Object.values(children).flatMap(r => r.sources))
   ])];
   return {part,overview,detail,short,comparison,peerHint,sourceIds};

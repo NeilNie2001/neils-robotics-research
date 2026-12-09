@@ -5,7 +5,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const idsFor=m=>Object.keys(parts).filter(id=>model[m].family==='quad'||!id.startsWith('Q')).sort();
 const model={
  g1:{name:'宇树 G1',maker:'UNITREE',family:'human',scope:'基础版拆机 · EDU 及演出配置另列',photo:'https://www.unitree.com/g1/'},
- x2:{name:'智元灵犀 X2',maker:'AGIBOT',family:'human',scope:'旗舰焕新版',photo:'https://www.agibot.com.cn/products/X2'},
+ x2:{name:'智元灵犀 X2',maker:'AGIBOT',family:'human',scope:'Ultra · 旗舰焕新版 · EDU',photo:'https://www.agibot.com.cn/products/X2'},
  s2:{name:'优必选 Walker S2',maker:'UBTECH',family:'human',scope:'工业版 · EDU 资料另列',photo:'https://www.ubtrobot.com/cn/humanoid/products/walker-s2'},
  go2:{name:'宇树 Go2',maker:'UNITREE',family:'quad',scope:'标准本体 · 拆机版本未明，EDU 单列',photo:'https://www.unitree.com/go2/'},
  x30:{name:'绝影 X30',maker:'DEEP ROBOTICS',family:'quad',scope:'云深处工业四足 · 本体与选配主机分列',photo:'https://www.deeprobotics.cn/products/detail/6.html'}
@@ -33,10 +33,6 @@ function setDivisionConfig(value){
 }
 let current={m:'g1',p:'01',entry:null},lastTrigger=null;
 function safeUrl(url){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?u.href:''}catch{return ''}}
-function alternateSource(source){
- const url=safeUrl(source.alternate);
- return url?' <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">备用出处</a>':'';
-}
 function partName(m,p){return p==='13'&&model[m].family==='quad'?'手（标准机不适用）':parts[p]}
 function setZoom(expanded){
  el('board-frame').classList.toggle('enlarged',expanded);
@@ -44,14 +40,56 @@ function setZoom(expanded){
  button.setAttribute('aria-pressed',String(expanded));
  button.textContent=expanded?'收起大图':'放大图上编号';
 }
-function sourceLinks(ids){return [...new Set(ids||[])].map(k=>{const s=db.sources[k];const u=s&&safeUrl(s.url);return u?'<a title="'+esc([s.publisher,s.locator].filter(Boolean).join(' · '))+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a>'+alternateSource(s):''}).join('')}
+// A page anchor is a separate destination. Sources at the same anchor can support different claims.
+function sourceGroups(ids){
+  const byUrl=new Map();
+  for(const key of new Set(ids||[])){
+    const source=db.sources[key];
+    if(!source || !safeUrl(source.url))continue;
+    if(!byUrl.has(source.url))byUrl.set(source.url,[]);
+    byUrl.get(source.url).push(source);
+  }
+  return [...byUrl.values()];
+}
+function sourceAnchor(url,text,hint=''){
+  return '<a href="'+esc(safeUrl(url))+'" target="_blank" rel="noopener noreferrer"'+
+    (hint?' title="'+esc(hint)+'"':'')+'>'+esc(text)+'</a>';
+}
+function supplementaryLinks(group){
+  const links=new Map();
+  for(const source of group){
+    for(const page of [source.relatedPage,{url:source.alternate,label:'备用出处'}]){
+      if(!page || !safeUrl(page.url) || page.url===group[0].url)continue;
+      if(!links.has(page.url))links.set(page.url,new Set());
+      links.get(page.url).add(page.label);
+    }
+  }
+  return [...links].map(([url,labels])=>' '+sourceAnchor(url,[...labels].join(' · '))).join('');
+}
+function sourceLinks(ids){
+  return sourceGroups(ids).map(group=>{
+    const first=group[0];
+    const locators=[...new Set(group.map(s=>s.locator || s.title))];
+    const hint=[first.publisher,...locators].filter(Boolean).join(' · ');
+    const uses=locators.length>1?' <span class="proof">'+locators.map(esc).join(' · ')+'</span>':'';
+    return sourceAnchor(first.url,first.title,hint)+uses+supplementaryLinks(group);
+  }).join('');
+}
+function sourceArticle(group){
+  const first=group[0];
+  const notes=group.map(s=>[s.title!==first.title?s.title:'',s.publisher,s.date||'未注明发布日期',s.locator].filter(Boolean).join(' · '));
+  return '<article data-source-document><span class="scope">'+esc(first.type||'公开资料')+'</span> '+
+    sourceAnchor(first.url,first.title)+supplementaryLinks(group)+
+    [...new Set(notes)].map(text=>'<p class="proof">'+esc(text)+'</p>').join('')+'</article>';
+}
+
 let renderedRoute;
 function hashFor(path, params) {
  const query=params.toString();
  return path+(query?'?'+query:'');
 }
 function route(){
- if(!location.hash)history.replaceState(history.state,'','#/g1/02');
+ if(!location.hash)history.replaceState(history.state,'','#/x2/overview');
  const url=location.hash.slice(1);
  const split=url.indexOf('?');
  const path=split<0?url:url.slice(0,split);
@@ -64,7 +102,7 @@ function route(){
  const directoryOK=modelOK && pieces.length===2 && requestedPart==='overview';
  const legacyDirectory=partOK && requestedPart==='01' && params.get('unmatched')==='1' && !params.has('node');
  const directory=!partOK || legacyDirectory;
- const p=directory?'01':requestedPart;
+ let p=directory?'01':requestedPart;
  let notice='',changed=legacyDirectory;
  if(!partOK && !directoryOK){
    notice=modelOK?'该机型没有这个编号，已打开可用目录。':'机型链接已更新，已打开宇树 G1 目录。';
@@ -76,6 +114,20 @@ function route(){
    if(!notice)notice=msg;
  }
  const nodes=DepthAtlas.tree(m);
+ const legacyEntry=params.get('entry');
+ const legacyItem=db.records[m][p].items.find((item,i)=>item.redirect && (params.has('node')?
+   DepthAtlas.cardId(m,p,item.name)===params.get('node'):legacyEntry===String(i)));
+ if(!directory && legacyItem){
+   p=legacyItem.redirect.part;params.set('node',legacyItem.redirect.node);params.delete('entry');changed=true;
+ }
+ const moved=nodes.get(params.get('node'))||(!params.has('node')&&/^\d+$/.test(legacyEntry||'')&&
+   [...nodes.values()].find(n=>n.recordPart===p && n.entry===Number(legacyEntry)));
+ if(!directory && moved?.recordPart===p && moved.p!==p){
+   p=moved.p;
+   params.set('node',moved.id);
+   params.delete('entry');
+   changed=true;
+ }
  const node=nodes.get(params.get('node'));
  if(directory){
    for(const key of ['entry','node','viewcfg','origin','trigger','entryIndex','focusEntry','via','match'])
@@ -90,19 +142,29 @@ function route(){
  if(params.has('viewcfg')){
    const folder=params.has('node') && !node?.parent;
    const candidates=folder?Object.values(db.records[m]):[db.records[m][p]];
-   if(!cfg || !candidates.some(row=>row.variants?.some(v=>v.label===cfg)))
+   const hand=m==='g1'&&node&&({dex3:'G1 EDU（Dex3-1）','c13-1y3x0nj':'G1 EDU（因时手）',revo2:'G1 EDU（强脑 Revo 2）'})[node.id];
+   if(!cfg || (hand&&hand!==cfg) || !candidates.some(row=>row.variants?.some(v=>v.label===cfg)))
      discard('viewcfg','当前部位没有这项配置，已显示全部证据。');
  }
  const division=params.get('config');
  if(params.has('config') && division!==standard[m] && !Object.values(db.records[m]).some(row=>row.variants?.some(v=>v.label===division)))
    discard('config','这个配置尚缺对应记录，已显示本机部件。');
  if(changed || (split>=0 && !params.size))history.replaceState(history.state,'',hashFor('#/'+m+'/'+(directory?'overview':p),params));
+ const leavingPhoto=ReportGallery.closeForNavigation();
  renderedRoute=location.hash;
  if(current.m!==m)setZoom(false);
  current={m,p,directory,entry:validEntry?Number(idx):null};
  el('notice').hidden=true;el('notice').textContent='';
  if(el('dlg').open)el('dlg').close();
- render();DepthAtlas.paint();EvidenceReading.restore();
+ render();DepthAtlas.paint();G1Cost.mount();EvidenceReading.restore();G1Cost.restoreFocus();
+ if(m==='g1'&&p==='18'&&params.get('motion')==='1'&&!params.has('node')&&!history.state?.reading){
+   const specs=el('detail').querySelector('[data-cap-open="specs"]');
+   if(specs){specs.open=true;const first=specs.querySelector('.g1-spec-group');if(first){first.open=true;first.querySelector('summary').focus();}}
+ }
+ if(leavingPhoto){
+   const heading=el('detail').querySelector('h2')||el('modelname');
+   heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});
+ }
  if(notice){el('notice').hidden=false;el('notice').textContent=notice}
  if(params.has('config'))modal(model[m].name+' · 自研与外购',divisionView(m,division===standard[m]?'':division));
 }
@@ -111,7 +173,12 @@ function restoreControlFocus(hash,selector){
    if(location.hash===hash)document.querySelector(selector)?.focus({preventScroll:true});
  },{once:true});
 }
-function go(m,p){if(!model[m])return; if(!idsFor(m).includes(p))p='01'; const hash='/'+m+'/'+p;
+function sameRobotParams(m, query=new URLSearchParams()){
+ const cfg=new URLSearchParams(location.hash.split('?')[1]).get('viewcfg');
+ if(m===current.m && cfg)query.set('viewcfg',cfg);
+ return query;
+}
+function go(m,p,preserveEdition=false){if(!model[m])return; if(!idsFor(m).includes(p))p='01'; const hash=hashFor('/'+m+'/'+p,preserveEdition?sameRobotParams(m):new URLSearchParams());
  if(location.hash.slice(1)!==hash){location.hash=hash}else{route()}}
 function button(text,attrs,sel){return '<button '+attrs+' aria-pressed="'+!!sel+'" class="'+(sel?'on':'')+'">'+esc(text)+'</button>'}
 function draw(){
@@ -141,7 +208,7 @@ function draw(){
  wires+='<circle cx="'+x+'" cy="'+y+'" r="'+(selected?4.5:3)+'" fill="'+shade+'"/></g>'}
  labels+='<div class="cluster '+side+(selected?' selected':!active&&key===position.system?' system-current':'')+'" style="top:'+top+'%"><h3>'+DepthAtlas.groupLink(m,key,title)+'</h3>'+ids.map(id=>'<button data-part="'+id+'" aria-label="'+id+' '+partName(m,id)+'" aria-pressed="'+(active===id)+'" class="group-row live '+(active===id?'hit':'')+'"><b class="num">'+id+'</b>'+(id==='13'&&!human?'手（标准机不适用）':parts[id])+'</button>').join('')+'</div>';
  }
- el('board').innerHTML='<img class="robot" alt="'+esc(z.name)+'原创整机线稿" src="'+(window.ATLAS_ART?.[m]||'assets/'+m+'.svg')+'" style="left:'+rect[0]/7.6+'%;top:'+rect[1]/5.65+'%;width:'+rect[2]/7.6+'%;height:'+rect[3]/5.65+'%"><svg class="wires" viewBox="0 0 760 565" preserveAspectRatio="none" aria-hidden="true">'+wires+'</svg>'+pins+labels;
+ el('board').innerHTML='<img class="robot" alt="'+esc(z.name)+'原创整机线稿" src="'+((window.ATLAS_ART?.[m]||'assets/'+m+'.svg')+(active==='02'?'#optics':''))+'" style="left:'+rect[0]/7.6+'%;top:'+rect[1]/5.65+'%;width:'+rect[2]/7.6+'%;height:'+rect[3]/5.65+'%"><svg class="wires" viewBox="0 0 760 565" preserveAspectRatio="none" aria-hidden="true">'+wires+'</svg>'+pins+labels;
  el('compact').innerHTML='<details open class="mobile-index"><summary>按系统选部件</summary>'+gs.map(g=>'<section class="'+(!active&&g[4]===position.system?'system-current':'')+'"><h3>'+DepthAtlas.groupLink(m,g[4],g[0])+'</h3><div class="quick-parts">'+g[3].map(id=>button(id+' '+partName(m,id),'data-part="'+id+'"',active===id)).join('')+'</div></section>').join('')+'</details>';
  el('coverage').textContent=idsFor(m).length+' 项均可查看';
 
@@ -151,7 +218,7 @@ function render(){
  const {m,p,entry}=current,z=model[m],r=db.records[m][p],family=z.family;
  el('families').innerHTML=['human','quad'].map(f=>button(f==='human'?'人形机器人':'四足机器人','data-family="'+f+'"',f===family)).join('');
  el('models').innerHTML=Object.entries(model).filter(([k,v])=>v.family===family).map(([k,v])=>button(v.name,'data-model="'+k+'"',k===m)).join('');
- el('make').textContent=z.maker;el('modelname').textContent=z.name;el('variant').textContent=z.scope;el('photo').href=window.ART_URL?.[m]||z.photo;draw();
+ el('make').textContent=z.maker;el('modelname').textContent=z.name;el('variant').textContent=z.scope;el('g1-motion').hidden=m!=='g1'||new URLSearchParams(location.hash.split('?')[1]).has('node');el('photo').href=window.ART_URL?.[m]||z.photo;draw();
  if(current.directory){
    el('detail').innerHTML='<h2>整机目录</h2><p>在整机图或目录中选择一个部件。</p>';
    el('peers').replaceChildren();document.title=z.name+' · 整机目录 | Neil的机器人研究仓库';return;
@@ -162,18 +229,40 @@ function render(){
  if(related.length)el('detail').insertAdjacentHTML('beforeend','<div class="crossrefs"><small>相关部件</small> '+related.map(id=>'<button class="action" data-part="'+id+'">'+id+' '+parts[id]+'</button>').join('')+'</div>');
  document.title=z.name+' · '+partName(m,p)+' | Neil的机器人研究仓库';
 }
-function proof(r){return ['总成谁做','关键子件谁供','整机厂做哪一步','证据到哪一层'].map((q,i)=>'<h3>'+q+'</h3><p>'+esc(r.four[i])+'</p>').join('')+'<h3>可核对的出处</h3><div class="refs">'+sourceLinks(r.refs)+'</div>'}
+function proof(r,m,cfg){
+ const variant=cfg && variantFor(r,cfg);
+ const summary=editionSummary(variant);
+ const currentScope=summary?'<section><h3>当前配置 · '+esc(cfg)+'</h3><p>'+esc(summary)+'</p>'+
+   (variant.work && variant.work!==summary?'<p>'+esc(variant.work)+'</p>':'')+
+   '<div class="refs">'+sourceLinks([...new Set([...variant.refs,...(variant.workRefs||[])])])+'</div></section>':'';
+ const all=['总成谁做','关键子件谁供','整机厂做哪一步','证据到哪一层'].map((q,i)=>
+   '<h3>'+q+'</h3><p>'+esc(r.four[i])+'</p>').join('');
+ return currentScope+'<section><h3>机型综合资料 · 分项适用范围见原文</h3><p>'+esc(model[m].scope)+'</p>'+all+
+   '<h3>可核对的出处</h3><div class="refs">'+sourceLinks(r.refs)+'</div></section>';
+}
 const standard={g1:'G1 基础版',x2:'旗舰焕新版',s2:'工业版',go2:'Go2 AIR',x30:'标准本体'};
+function editionSummary(variant){return variant?.summary || variant?.boundary || ''}
 function variantFor(row,label){return (row.variants||[]).find(v=>v.label===label)}
+function editionGap(m,p,edition){
+ if(m==='g1' && p==='09' && edition===standard.g1)return 'G1 接口可读取本体惯性信息。基础版 IMU 的具体芯片和该模组的制造分工仍待核。';
+ return '尚无可用于此配置的分工依据。其他配置的资料可在机型页查看。';
+}
+function divisionSources(v,classification,m,p,edition){
+ if(!v && m==='g1' && p==='09' && edition===standard.g1)return '<div class="refs"><strong>整机接口资料</strong> '+sourceLinks(['UT_GSDK'])+'</div>';
+ if(!v)return '';
+ if(classification!=='此配置未核实')return '<div class="refs">'+sourceLinks(v.workRefs?.length?v.workRefs:v.refs)+'</div>';
+ if(!v.refs?.length)return '';
+ return '<div class="refs"><strong>核查范围</strong> '+sourceLinks(v.refs)+'</div><small>上述资料用于核对机型或样机范围，本项的具体装机与分工仍待核。</small>';
+}
 function divisionView(m,label){
  const ids=idsFor(m),rows=db.records[m];
  const options=[...new Set(ids.flatMap(id=>(rows[id].variants||[]).map(v=>v.label)))].filter(x=>x!==standard[m]);
  const entries=ids.map(id=>{const r=rows[id],v=variantFor(r,label||standard[m]);
- const classification=v?.division||(label?'此配置未核实':r.division);
- const reason=v?.boundary||(label?'尚无可用于此配置的分工依据。其他配置的资料可在机型页查看。':r.boundary);
+ const classification=v?.division||'此配置未核实';
+ const reason=(v&&ModelProfiles.has(m)?v.work||v.summary:v?.boundary)||editionGap(m,id,label||standard[m]);
  return {id,classification,reason,r,v};});
  const count=k=>entries.filter(o=>o.classification===k).length;
- return '<label>配置 <select id="division-config"><option value="">'+standard[m]+'</option>'+options.map(o=>'<option '+(label===o?'selected ':'')+'value="'+esc(o)+'">'+esc(o)+'</option>').join('')+'</select></label><p class="tagline">已核适用 '+(ids.length-count('不适用')-count('此配置未核实'))+' 项 · '+['自研主导','外购成品','混合分工','待核','此配置未核实','不适用'].map(k=>k+' '+count(k)).join('　')+'</p><p class="proof">每个编号计一次，按总成分工归类。“待核”表示部件适用、分工仍待核；“此配置未核实”单列，不计入已核适用。公司通用工序说明谁做哪一步，具体品牌、板号和供货批次另查。</p>'+entries.map(({id,classification,reason,r,v})=>'<article><b>'+id+'　'+partName(m,id)+'</b>　<span class="scope">'+esc(classification)+'</span><p>'+esc(reason)+'</p>'+(!label?'<p class="proof">整机厂　'+esc(r.four[2])+'<br>关键子件　'+esc(r.four[1])+'</p>':'')+(classification==='此配置未核实'?'':'<div class="refs">'+sourceLinks(v?.refs||r.refs)+'</div>')+'</article>').join('');
+ return '<label>配置 <select id="division-config"><option value="">'+standard[m]+'</option>'+options.map(o=>'<option '+(label===o?'selected ':'')+'value="'+esc(o)+'">'+esc(o)+'</option>').join('')+'</select></label><p class="tagline">已核适用 '+(ids.length-count('不适用')-count('此配置未核实'))+' 项 · '+['自研主导','外购成品','混合分工','待核','此配置未核实','不适用'].map(k=>k+' '+count(k)).join('　')+'</p><p class="proof">每个编号计一次，按总成分工归类。“待核”表示部件适用、分工仍待核；“此配置未核实”单列，不计入已核适用。公司通用工序说明谁做哪一步，具体品牌、板号和供货批次另查。</p>'+entries.map(({id,classification,reason,r,v})=>'<article><b>'+id+'　'+partName(m,id)+'</b>　<span class="scope">'+esc(classification)+'</span><p>'+esc(reason)+'</p>'+divisionSources(v,classification,m,id,label||standard[m])+'</article>').join('');
 }
 document.addEventListener('change',e=>{if(e.target.id==='division-config'){const v=e.target.value;setDivisionConfig(v||standard[current.m]);el('dialog-body').innerHTML=divisionView(current.m,v);el('division-config').focus()}});
 function modal(title,body){lastTrigger=document.activeElement;el('dialog-title').textContent=title;el('dialog-body').innerHTML=body;el('dlg').showModal();el('dlg').scrollTop=0}
@@ -183,31 +272,40 @@ function act(k){
  if(k==='zoom'){setZoom(!el('board-frame').classList.contains('enlarged'));return}
  if(k==='map'){el('modelname').scrollIntoView({block:'start'});return}
  if(k==='browse'){document.querySelector('.models').scrollIntoView({block:'start'});return}
- if(k==='share'){const shared=new URL(location.href);shared.searchParams.set('lang',document.documentElement.lang==='en'?'en':'zh');const url=shared.href;if(location.protocol==='file:'){modal('当前视图','<p>本地预览路径只在本机可用。当前选择为 '+esc(z.name)+' · '+esc(DepthAtlas.selectionTitle(m,p))+'。</p><p>'+esc(location.hash||'#/g1/01')+'</p>');return}
- if(!navigator.clipboard){modal('当前视图链接','<p style="overflow-wrap:anywhere">'+esc(url)+'</p>');return} navigator.clipboard.writeText(url).then(()=>{el('feedback').textContent='链接已复制'}).catch(()=>modal('当前视图链接','<p style="overflow-wrap:anywhere">'+esc(url)+'</p>'));return}
- if(k==='proof'){modal(z.name+' · '+partName(m,p),proof(r));return}
- if(k==='division'){setDivisionConfig(standard[m]);modal(z.name+' · 自研与外购',divisionView(m,''));return}
- if(k==='sources'){const linked=Object.values(db.records).flatMap(rows=>Object.values(rows).flatMap(row=>[...row.refs,...row.items.flatMap(x=>x.refs||[])]));
- const keys=[...new Set([...linked,...CapabilityAtlas.sourceIds,...Object.keys(db.sources).filter(k=>k.startsWith('DS_'))])];
- modal('公开资料索引',keys.map(key=>{const s=db.sources[key];return '<article><span class="scope">'+esc(s.type||'公开资料')+'</span> <a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(s.url))+'">'+esc(s.title)+'</a>'+alternateSource(s)+'<p class="proof">'+esc([s.publisher,s.date,s.locator].filter(Boolean).join(' · '))+'</p></article>'}).join(''));return}
+ if(k==='share'){EvidenceReading.share();return}
+ if(k==='proof'){modal(z.name+' · '+partName(m,p)+' · 本机综合四问（跨配置）',proof(r,m,new URLSearchParams(location.hash.split('?')[1]).get('viewcfg')));return}
+ if(k==='division'){
+   const edition=new URLSearchParams(location.hash.split('?')[1]).get('viewcfg')||standard[m];
+   setDivisionConfig(edition);modal(z.name+' · 自研与外购',divisionView(m,edition===standard[m]?'':edition));return
+ }
+ if(k==='sources'){
+ const groups=sourceGroups(Object.keys(db.sources));
+ const entries=groups.flat();
+ const documents=new Set(entries.map(s=>s.url.split('#')[0]));
+ const locations=new Set(entries.flatMap(s=>[s.url,s.relatedPage?.url]).filter(u=>u&&u.includes('#')));
+ const alternatives=new Set(entries.flatMap(s=>[s.alternate,s.relatedPage?.url]).filter(u=>u&&!u.includes('#')));
+ const counts='<p><span>文献（按主地址归集）</span> '+documents.size+' · <span>页码或章节入口</span> '+locations.size+' · <span>备用地址</span> '+alternatives.size+'</p>';
+ modal('公开资料索引',counts+ComponentMedia.indexHtml()+groups.map(sourceArticle).join(''));return}
  if(k==='gaps'){modal(z.name+' · 证据边界',idsFor(m).map(id=>'<article><button class="action" data-jump="'+id+'">'+id+' '+partName(m,id)+' ↗</button><p>'+esc(db.records[m][id].four[3])+'</p></article>').join(''));return}
- modal('怎样阅读这张图','<h3>从相机查到芯片</h3><p>点整机编号，在右栏选型号，再点内部件。缩进行可直接查芯片，证据标签说明对应机型或资料范围。</p><h3>点图上编号，查这个部件</h3><p>每台人形有 20 个编号，每台四足有 22 个。四足的 13 号说明标准机有无灵巧手。虚线指向功能区域，未知硬件位置只列编号。</p><h3>看同一部件的同行方案</h3><p>点同行机型可保留当前编号。右栏列出公司身份、配置和依据。单台拆机、选装、公司采购和具体机型分别标注。</p><h3>看整机厂的工序</h3><p>打开自研与外购分工，可按配置查看总成与子件。待核说明缺少哪一步证据。</p>');
+ modal('怎样阅读这张图','<h3>'+esc('G1 成本热力图')+'</h3><p>'+esc('G1 整机图默认显示基础版成本，可随时切换到部件定位。编号按已识别金额占 41,574 元的比例分档，灰色表示未单独估价。点编号查看成本和依据。')+'</p><h3>从相机查到芯片</h3><p>点整机编号，在右栏选型号，再点内部件。缩进行可直接查芯片，证据标签说明对应机型或资料范围。</p><h3>点图上编号，查这个部件</h3><p>每台人形有 20 个编号，每台四足有 22 个。四足的 13 号说明标准机有无灵巧手。虚线指向功能区域，未知硬件位置只列编号。</p><h3>看同一部件的同行方案</h3><p>点同行机型可保留当前编号。右栏列出公司身份、配置和依据。单台拆机、选装、公司采购和具体机型分别标注。</p><h3>看整机厂的工序</h3><p>打开自研与外购分工，可按配置查看总成与子件。待核说明缺少哪一步证据。</p>');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===el('dlg'))el('dlg').close();return}
  if(b.dataset.lang||b.hasAttribute('data-copy-evidence'))return;
+ if(b.matches('[data-enlarge-product],[data-index-plate],[data-plate],[data-step],[data-enlarge],[data-native-size]')||b.closest('#report-loupe'))return;
  if(b.dataset.jump){el('dlg').close();go(current.m,b.dataset.jump);return}
  if(b.dataset.act){act(b.dataset.act);return}
+ const selected=DepthAtlas.selectedNode(current.m,current.p);
  if(b.dataset.model===current.m||b.dataset.family===model[current.m].family)return;
  let m=b.dataset.model||current.m,p=b.dataset.part||current.p;
  if(b.dataset.family)m=b.dataset.family==='quad'?(model[current.m].family==='quad'?current.m:'go2'):(model[current.m].family==='human'?current.m:'g1');
  const activeGroup=document.activeElement===b && b.closest('#models,#families');
  const priorHash=location.hash;
- const deepId=DepthAtlas.selectedNode(current.m,current.p)?.id;
+ const deepId=selected?.id;
  if(m!==current.m&&deepId&&DepthAtlas.enabled(current.m)&&DepthAtlas.tree(current.m).has(deepId)&&!/^p(?:[0-9]+|Q[0-9]+)$/.test(deepId)){
    location.hash=DepthAtlas.compare(current.m,deepId,m);
  }else if(current.directory&&!b.dataset.part){location.hash='/'+m+'/overview'}
  else if(m!==current.m&&!idsFor(m).includes(p)){location.hash='/'+m+'/overview?unmatched=1'}
- else go(m,p);
+ else go(m,p,Boolean(b.dataset.part));
  if(activeGroup && priorHash!==location.hash)restoreControlFocus(location.hash,'#'+activeGroup.id+' [aria-pressed="true"]');
  if(b.dataset.part&&matchMedia('(max-width:780px)').matches)requestAnimationFrame(()=>el('detail').scrollIntoView({block:'start'}));
  if(b.classList.contains('peer'))requestAnimationFrame(()=>el('modelname').scrollIntoView({block:'center'}));

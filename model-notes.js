@@ -41,6 +41,7 @@
  }
  for(const [m,id,label,division,boundary,refs] of [
  ['g1','01','春晚演出用机','外购成品','禾赛具名该活动用 G1 搭载 JT128。',['HJ']],
+ ['g1','03','G1 基础版','混合分工','中邮所拆的一台 G1 基础版主板识别到 RK3588S、两颗各 4 GB 的佰维内存和一颗 64 GB 的江波龙闪存。宇树披露核心板外购、系统自行开发；该样机的板厂和交付方待核。EDU 的 AI 模组选配另列。',['UT_GBRD','G1T','UQ','UQB','G1']],
  ['g1','03','G1 EDU（无手）','混合分工','开发版本可配置英伟达 Orin 模块，具体教育机的基础主板交付方待核。',['G1','NVI']],
  ['go2','03','Go2 EDU','混合分工','官方列有外部算力扩展方案；版本未明的样机芯片不能外推。',['GO','NVI']],
  ['s2','03','EDU','混合分工','EDU 由优必选集成 x86 与英伟达 Jetson Orin，x86 芯片厂和主机板未具名。',['SE','NVI']],
@@ -113,5 +114,8 @@
  s2pc.items[1].name='Jetson Orin · V1.0 与 EDU 文档';s2pc.items[1].scope='机型手册与 EDU';s2pc.items[1].detail='优必选两份手册都点名英伟达的 Jetson Orin。资料中没有足够信息确定具体模组料号、整板生产商或工厂交付批次。';s2pc.items[1].refs.push('S2_V1PC');
  s2pc.four=['V1.0 产品手册与 EDU 文档均列 x86 和 Jetson Orin，承担通用与 AI 计算。','Orin 来自英伟达。x86 仅标架构，整机主板、x86 CPU 的厂商和批次待核。','优必选集成通用计算与 AI 平台，并提供软件与开发接口。','V1.0 与 EDU 都能识别 Orin；具体客户实装板卡仍须交付记录或实物铭牌验证。'];
  s2pc.division='混合分工';s2pc.boundary='V1.0 手册可追到外部 Orin 平台和优必选的机内系统集成；实际板厂与客户批次待核。';s2pc.refs.push('S2_V1PC');
+ records.g1['07'].refs.push('UT_GBRD');
+ sources.UT_WEIT.alternate='https://www.weikeng.com.tw/content.php?no=20';
+ sources.X2_LENSX1.alternate='https://www.stcn.com/article/detail/1504062.html';
  for(const s of Object.values(sources))if(!s.checked)s.checked='2026-12-07';
 }
