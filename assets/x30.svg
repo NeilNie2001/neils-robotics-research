@@ -1,96 +1,96 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 430" role="img" aria-label="云深处绝影 X30 四足机器人斜前方外观示意">
   <defs>
     <linearGradient id="x-white" x1=".15" y1="0" x2=".6" y2="1">
-      <stop stop-color="#fff"/><stop offset=".42" stop-color="#f2f5f4"/><stop offset=".84" stop-color="#dce3e3"/><stop offset="1" stop-color="#bfcaca"/>
+      <stop stop-color="#fdffff"/><stop offset=".42" stop-color="#f9fbfc"/><stop offset=".84" stop-color="#f2f4f5"/><stop offset="1" stop-color="#e9ebec"/>
     </linearGradient>
     <linearGradient id="x-metal" x1="0" y1="0" x2="1" y2=".83">
-      <stop stop-color="#fbfbf8"/><stop offset=".28" stop-color="#e0e5e5"/><stop offset=".6" stop-color="#bfcacc"/><stop offset=".86" stop-color="#dbe1e0"/><stop offset="1" stop-color="#99aaad"/>
+      <stop stop-color="#fbfdfe"/><stop offset=".28" stop-color="#f3f5f6"/><stop offset=".6" stop-color="#eaeced"/><stop offset=".86" stop-color="#f2f4f5"/><stop offset="1" stop-color="#dee0e1"/>
     </linearGradient>
     <linearGradient id="x-housing" x1="0" y1=".02" x2=".7" y2="1">
-      <stop stop-color="#738184"/><stop offset=".28" stop-color="#5b6a70"/><stop offset=".83" stop-color="#3e4e55"/><stop offset="1" stop-color="#303f45"/>
+      <stop stop-color="#d1d3d4"/><stop offset=".28" stop-color="#4d4f50"/><stop offset=".83" stop-color="#424445"/><stop offset="1" stop-color="#3c3e3f"/>
     </linearGradient>
     <linearGradient id="x-cap" x1=".06" y1="0" x2=".86" y2="1">
-      <stop stop-color="#65757a"/><stop offset=".35" stop-color="#485960"/><stop offset=".88" stop-color="#35454b"/><stop offset="1" stop-color="#2a393f"/>
+      <stop stop-color="#515354"/><stop offset=".35" stop-color="#464849"/><stop offset=".88" stop-color="#3e4041"/><stop offset="1" stop-color="#3a3c3d"/>
     </linearGradient>
     <linearGradient id="x-black" x1="0" y1="0" x2="1" y2=".9">
-      <stop stop-color="#607075"/><stop offset=".33" stop-color="#34444a"/><stop offset="1" stop-color="#1f2e34"/>
+      <stop stop-color="#4f5152"/><stop offset=".33" stop-color="#3e4041"/><stop offset="1" stop-color="#353738"/>
     </linearGradient>
     <linearGradient id="x-lens" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#637b83"/><stop offset=".4" stop-color="#213b49"/><stop offset=".75" stop-color="#375456"/><stop offset="1" stop-color="#152831"/>
+      <stop stop-color="#535556"/><stop offset=".4" stop-color="#3a3c3d"/><stop offset=".75" stop-color="#424445"/><stop offset="1" stop-color="#333536"/>
     </linearGradient>
-    <g id="x-screw"><ellipse rx="1.75" ry="2.18" fill="#cad2d2" stroke="#687779" stroke-width=".6"/><path d="m-.9 0 .5-.9.9.1.45.8-.45.85-.9-.02Z" fill="#586970" stroke="none"/></g>
+    <g id="x-screw"><ellipse rx="1.75" ry="2.18" fill="#cad2d2" stroke="#687779" stroke-width="0.45"/><path d="m-.9 0 .5-.9.9.1.45.8-.45.85-.9-.02Z" fill="#586970" stroke="none"/></g>
     <g id="x-link" stroke="#39474b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
       <!-- Cast, arched beam has a pierced, ribbed web and a replaceable rubber toe. -->
       <path d="M55 112c7 0 13 9 9 19-3 6-13 12-22 18-9 7-20 18-27 31-9 16-15 40-17 56l2 9c-2 6-11 8-19 6l-10-6c1-7 7-15 11-24 6-18 10-44 22-63 10-17 24-30 42-39Z" fill="url(#x-metal)"/>
-      <path d="M56 121c-16 8-36 25-48 44-10 17-16 43-20 59m51-78c9-8 16-10 21-17" fill="none" stroke="#f8faf9" stroke-width="1.4"/>
-      <path d="M47 129q8-5 14-7l-5 7-8 7-2 1Zm-18 14 13-10-1 10-11 10Zm-15 15 10-11 2 9-15 14Zm-5 14 11-9-6 10-9 6Zm-8 16 11-12-5 16-9 11Zm-8 24 11-15-4 15-11 17Z" fill="#75858a" stroke="#64777c" stroke-width=".75"/>
-      <path d="m48 130 10-5m-27 19 9-8m-25 23 8-9m-23 39 9-9m-19 36 9-12" fill="none" stroke="#58696e" stroke-width=".75"/>
-      <path d="M-20 237q6 4 13 2l5-3 2 7-4 6-15 1-6-5Z" fill="#aab7ba" stroke="#889a9e" stroke-width=".7"/>
-      <ellipse cx="-12.5" cy="237" rx="2.7" ry="4.1" fill="#f6f8f6" stroke="#a0aeb0" stroke-width=".65" transform="rotate(13 -12.5 237)"/>
-      <path d="m-28 243 6 2 5 3 7-1 6-4 3 3c1 8-2 14-7 17-7 4-16 0-20-5-3-4-4-9-3-12Z" fill="url(#x-black)" stroke-width="1.6"/>
-      <path d="m-28 250 6 8m-1-9 6 12m-1-11 4 12m1-11 2 9m3-10-.2 7m4-9-1 5" fill="none" stroke="#748387" stroke-width="1.05"/>
+      <path d="M56 121c-16 8-36 25-48 44-10 17-16 43-20 59m51-78c9-8 16-10 21-17" fill="none" stroke="#f8faf9" stroke-width="1.40"/>
+      <path d="M47 129q8-5 14-7l-5 7-8 7-2 1Zm-18 14 13-10-1 10-11 10Zm-15 15 10-11 2 9-15 14Zm-5 14 11-9-6 10-9 6Zm-8 16 11-12-5 16-9 11Zm-8 24 11-15-4 15-11 17Z" fill="#75858a" stroke="#64777c" stroke-width="0.56"/>
+      <path d="m48 130 10-5m-27 19 9-8m-25 23 8-9m-23 39 9-9m-19 36 9-12" fill="none" stroke="#58696e" stroke-width="0.56"/>
+      <path d="M-20 237q6 4 13 2l5-3 2 7-4 6-15 1-6-5Z" fill="#aab7ba" stroke="#889a9e" stroke-width="0.52"/>
+      <ellipse cx="-12.5" cy="237" rx="2.7" ry="4.1" fill="#f6f8f6" stroke="#a0aeb0" stroke-width="0.49" transform="rotate(13 -12.5 237)"/>
+      <path d="m-28 243 6 2 5 3 7-1 6-4 3 3c1 8-2 14-7 17-7 4-16 0-20-5-3-4-4-9-3-12Z" fill="url(#x-black)" stroke-width="2.02"/>
+      <path d="m-28 250 6 8m-1-9 6 12m-1-11 4 12m1-11 2 9m3-10-.2 7m4-9-1 5" fill="none" stroke="#748387" stroke-width="0.79"/>
       <!-- Angular upper links differ from Go2's smooth moulded thighs. -->
       <path d="M-11-16c11-5 21-4 27 2L55 58l12 33 2 23-7 15c-4 5-13 6-17 3l-3-9 3-17-5-23-13-28L-5 22l-14-22Z" fill="url(#x-white)"/>
-      <path d="M-5 15 7 9l36 58 12 30-2 21-6 12-5-6 3-19-5-23-13-27Z" fill="#b4c0c3" stroke="#829195" stroke-width=".9"/>
+      <path d="M-5 15 7 9l36 58 12 30-2 21-6 12-5-6 3-19-5-23-13-27Z" fill="#b4c0c3" stroke="#829195" stroke-width="0.68"/>
       <path d="M4 9 42 71m11 35-4 14" fill="none" stroke="#f3f6f5" stroke-width="1.25"/>
-      <path d="m57 94 8 2 1 18-7 13-4 1 1-10-5-10Z" fill="url(#x-black)" stroke="#657478" stroke-width=".8"/>
-      <path d="M64 98q5 1 5 5l1 15-4 9q-2 3-6 2l-2-3 5-11Z" fill="#dce5e4" stroke="#809195" stroke-width=".75"/>
-      <ellipse cx="59.5" cy="122" rx="5.4" ry="6.3" fill="#dce1e1" stroke-width="1.15"/><ellipse cx="59.5" cy="122" rx="2.6" ry="3.5" fill="#405054" stroke-width=".6"/>
+      <path d="m57 94 8 2 1 18-7 13-4 1 1-10-5-10Z" fill="url(#x-black)" stroke="#657478" stroke-width="0.60"/>
+      <path d="M64 98q5 1 5 5l1 15-4 9q-2 3-6 2l-2-3 5-11Z" fill="#dce5e4" stroke="#809195" stroke-width="0.56"/>
+      <ellipse cx="59.5" cy="122" rx="5.4" ry="6.3" fill="#dce1e1" stroke-width="1.15"/><ellipse cx="59.5" cy="122" rx="2.6" ry="3.5" fill="#405054" stroke-width="0.45"/>
       <!-- Finned cylindrical joint body and broad polygonal hub cover. -->
       <path d="m-37-31 27-7c14-1 28 12 31 29 4 19-3 36-18 39l-24 5c-17 1-30-11-32-28-3-16 2-30 16-38Z" fill="url(#x-metal)"/>
-      <path d="M-34-30c-15 12-17 34-7 51m10-52c-14 13-16 35-7 53m10-54c-13 13-15 37-6 55m10-55c-13 14-14 36-6 54m10-55c-13 14-14 34-7 54" fill="none" stroke="#7f9093" stroke-width="1.05"/>
-      <path d="m-44-14 18-5m-21 19 18-4m-17 18 18-4" fill="none" stroke="#a8b5b7" stroke-width=".7"/>
-      <path d="M-10-39c13-4 24 3 33 15L37 0l-12 22c-4 5-9 9-15 10l-19 1c-12-1-24-10-28-23-6-18-1-37 11-46Z" fill="url(#x-black)" stroke-width="1.8"/>
+      <path d="M-34-30c-15 12-17 34-7 51m10-52c-14 13-16 35-7 53m10-54c-13 13-15 37-6 55m10-55c-13 14-14 36-6 54m10-55c-13 14-14 34-7 54" fill="none" stroke="#7f9093" stroke-width="0.79"/>
+      <path d="m-44-14 18-5m-21 19 18-4m-17 18 18-4" fill="none" stroke="#a8b5b7" stroke-width="0.52"/>
+      <path d="M-10-39c13-4 24 3 33 15L37 0l-12 22c-4 5-9 9-15 10l-19 1c-12-1-24-10-28-23-6-18-1-37 11-46Z" fill="url(#x-black)" stroke-width="2.27"/>
       <path d="M-1-39c10-2 19 4 25 14L39 0 25 22q-4 6-11 8l-11 1c-14-1-22-9-26-22-5-17-3-31 7-42q7-5 15-6Z" fill="url(#x-cap)" stroke="#38464b" stroke-width="1.25"/>
-      <path d="M-20-21C-16-31-8-36 0-37c10-1 15 3 20 9" fill="none" stroke="#95a3a5" stroke-width="1"/>
-      <path d="m28 9-8 13q-4 4-10 5" fill="none" stroke="#718186" stroke-width=".8"/>
+      <path d="M-20-21C-16-31-8-36 0-37c10-1 15 3 20 9" fill="none" stroke="#95a3a5" stroke-width="0.75"/>
+      <path d="m28 9-8 13q-4 4-10 5" fill="none" stroke="#718186" stroke-width="0.60"/>
     </g>
     <g id="x-optic" stroke-linejoin="round">
-      <ellipse rx="10.2" ry="11.2" fill="#27373e" stroke="#172a33" stroke-width="1.3"/>
-      <ellipse rx="7.9" ry="8.8" fill="url(#x-lens)" stroke="#799198" stroke-width="1"/>
-      <ellipse cx="-.5" cy="-.2" rx="4.8" ry="5.6" fill="#426d77" stroke="#1f4149" stroke-width=".55"/>
-      <path d="M-5-2q1-4 5-4" fill="none" stroke="#acc5cd" stroke-width="1"/>
+      <ellipse rx="10.2" ry="11.2" fill="#27373e" stroke="#172a33" stroke-width="1.30"/>
+      <ellipse rx="7.9" ry="8.8" fill="url(#x-lens)" stroke="#799198" stroke-width="0.75"/>
+      <ellipse cx="-.5" cy="-.2" rx="4.8" ry="5.6" fill="#426d77" stroke="#1f4149" stroke-width="0.41"/>
+      <path d="M-5-2q1-4 5-4" fill="none" stroke="#acc5cd" stroke-width="0.75"/>
     </g>
   </defs>
   <g stroke="#37464b" stroke-linejoin="round" stroke-linecap="round">
     <g transform="translate(282 100) scale(.83 .83)"><use xlink:href="#x-link"/></g>
     <g transform="translate(67 144) scale(.865 .865)"><use xlink:href="#x-link"/></g>
     <!-- Bolt-on belly pan, gasket and dark side battery housing. -->
-    <path d="m102 133 244-65 42 14 8 25-10 23-53 18-18 12-143 42-59-10-17-19Z" fill="url(#x-black)" stroke-width="1.9"/>
-    <path d="m128 165 37 12 150-43 46-12 20-17 2 13-17 14-45 13-4 9-144 43-45-11Z" fill="#697a7f" stroke="#55666b" stroke-width="1"/>
-    <path d="m151 183 23 7 109-32m13-3 16-5" fill="none" stroke="#9cabad" stroke-width="1"/>
-    <path d="M101 115 323 55l52 6 22 18-4 32-19 13-164 48-43-5-37-14Z" fill="url(#x-housing)" stroke-width="1.65"/>
-    <path d="m197 136 155-43-11 31-12 8-127 38-9-5Z" fill="#526168" stroke="#38494d" stroke-width="1.2"/>
-    <path d="m221 138 90-25 9 2-4 13-91 27-5-3Z" fill="#5a6971" stroke="#627579" stroke-width=".9"/>
-    <path d="m282 122 12-3-2 7-10 4-2-3Z" fill="#303f43" stroke="#899a9e" stroke-width=".85"/>
-    <path d="m289 121-2 5" fill="none" stroke="#c2ccce" stroke-width=".95"/>
+    <path d="m102 133 244-65 42 14 8 25-10 23-53 18-18 12-143 42-59-10-17-19Z" fill="url(#x-black)" stroke-width="2.39"/>
+    <path d="m128 165 37 12 150-43 46-12 20-17 2 13-17 14-45 13-4 9-144 43-45-11Z" fill="#697a7f" stroke="#55666b" stroke-width="0.75"/>
+    <path d="m151 183 23 7 109-32m13-3 16-5" fill="none" stroke="#9cabad" stroke-width="0.75"/>
+    <path d="M101 115 323 55l52 6 22 18-4 32-19 13-164 48-43-5-37-14Z" fill="url(#x-housing)" stroke-width="2.08"/>
+    <path d="m197 136 155-43-11 31-12 8-127 38-9-5Z" fill="#526168" stroke="#38494d" stroke-width="1.20"/>
+    <path d="m221 138 90-25 9 2-4 13-91 27-5-3Z" fill="#5a6971" stroke="#627579" stroke-width="0.68"/>
+    <path d="m282 122 12-3-2 7-10 4-2-3Z" fill="#303f43" stroke="#899a9e" stroke-width="0.64"/>
+    <path d="m289 121-2 5" fill="none" stroke="#c2ccce" stroke-width="0.71"/>
     <use xlink:href="#x-screw" x="212" y="160"/><use xlink:href="#x-screw" x="326" y="128"/>
     <!-- Load deck and shoulder rails. -->
-    <path d="m53 107 32-21 226-56 47 2 41 18 4 15-23 9-42 9-164 49-54 1-40-12Z" fill="url(#x-white)" stroke-width="1.9"/>
-    <path d="m127 110 236-62 29 7 8 9-17 7-24 1-11 9-167 51-27-4Z" fill="url(#x-white)" stroke="#7c8d91" stroke-width="1"/>
-    <path d="m140 103 179-44 35-8m-146 70 133-40" stroke="#fff" fill="none" stroke-width="1.75"/>
-    <path d="m124 99 76-20m15-4 91-22m17-4 21-4" stroke="#becacc" fill="none" stroke-width="1.1"/>
-    <path d="m217 80 47-12 8 1-48 13Zm58-15 33-8 5 1-32 9Z" fill="#c6d0d2" stroke="#97a6a9" stroke-width=".65"/>
+    <path d="m53 107 32-21 226-56 47 2 41 18 4 15-23 9-42 9-164 49-54 1-40-12Z" fill="url(#x-white)" stroke-width="2.39"/>
+    <path d="m127 110 236-62 29 7 8 9-17 7-24 1-11 9-167 51-27-4Z" fill="url(#x-white)" stroke="#7c8d91" stroke-width="0.75"/>
+    <path d="m140 103 179-44 35-8m-146 70 133-40" stroke="#fff" fill="none" stroke-width="2.21"/>
+    <path d="m124 99 76-20m15-4 91-22m17-4 21-4" stroke="#becacc" fill="none" stroke-width="0.83"/>
+    <path d="m217 80 47-12 8 1-48 13Zm58-15 33-8 5 1-32 9Z" fill="#c6d0d2" stroke="#97a6a9" stroke-width="0.49"/>
     <g fill="#46585d" stroke="#6a7a7e" stroke-width=".4">
       <path d="m235 101 3-.8-5 13.8-3 .8Zm8-2.3 3-.8-5 13.8-3 .9Zm8-2.3 3.2-.9-5 13.8-3.1.9Zm8-2.3 3-.8-5 13.8-3 .9Zm8-2.4 3.1-.8-5 13.8-3 .9Zm8-2.3 3-.8-5 13.8-3 .9Zm8-2.3 3-.8-5 13.8-3 .9Z"/>
     </g>
-    <path d="m301 86 38-11m-37 15 23-7" fill="none" stroke="#afbdc0" stroke-width=".82"/>
-    <path d="m361 60 12-2 4 2-12 3Z" fill="#9caeb0" stroke="#849497" stroke-width=".7"/>
+    <path d="m301 86 38-11m-37 15 23-7" fill="none" stroke="#afbdc0" stroke-width="0.61"/>
+    <path d="m361 60 12-2 4 2-12 3Z" fill="#9caeb0" stroke="#849497" stroke-width="0.52"/>
     <!-- Carry handles: intentionally no add-on payload on the base model. -->
-    <path d="m73 94-2-17 9-8 40-9 12 2 12 12 8 2" fill="none" stroke="#58686d" stroke-width="5.1"/>
-    <path d="m73 92-1-15 9-6 40-9 10 2 12 11 9 2" fill="none" stroke="#dce4e3" stroke-width="3.1"/>
-    <path d="m91 75 1 11m20-16 1 10" fill="none" stroke="#75868c" stroke-width="2.65"/>
-    <path d="m320 43 7-10 31-5 13 2-13 9" fill="none" stroke="#6e7c7e" stroke-width="4.6"/>
-    <path d="m321 42 7-8 30-5 11 2-12 6" fill="none" stroke="#e1e8e6" stroke-width="2.5"/>
+    <path d="m73 94-2-17 9-8 40-9 12 2 12 12 8 2" fill="none" stroke="#58686d" stroke-width="6.43"/>
+    <path d="m73 92-1-15 9-6 40-9 10 2 12 11 9 2" fill="none" stroke="#dce4e3" stroke-width="3.91"/>
+    <path d="m91 75 1 11m20-16 1 10" fill="none" stroke="#75868c" stroke-width="3.34"/>
+    <path d="m320 43 7-10 31-5 13 2-13 9" fill="none" stroke="#6e7c7e" stroke-width="5.80"/>
+    <path d="m321 42 7-8 30-5 11 2-12 6" fill="none" stroke="#e1e8e6" stroke-width="3.15"/>
     <!-- Front instrument carrier, separate top/bottom optics and wide-angle lens. -->
-    <path d="M47 101c7-7 22-12 35-14l31 13 21 13-1 29-16 18-12 18-19 12-28-8c-10-4-17-13-22-27l-4-19 4-23Z" fill="url(#x-white)" stroke-width="2"/>
-    <path d="m95 99 15 3 17 10-2 23-10 13-7-4-11-17-4-19Z" fill="url(#x-housing)" stroke="#52646a" stroke-width="1.05"/>
-    <path d="M44 109q13-12 32-14l14 6 5 20-9 11-20 3-17-6-8-8Z" fill="#b5c2c3" stroke="#849599" stroke-width="1"/>
-    <path d="m52 159 11-12 27-2 15 8 3 13-14 14-22 3-14-8Z" fill="#a8b9bb" stroke="#74878d" stroke-width=".9"/>
+    <path d="M47 101c7-7 22-12 35-14l31 13 21 13-1 29-16 18-12 18-19 12-28-8c-10-4-17-13-22-27l-4-19 4-23Z" fill="url(#x-white)" stroke-width="2.52"/>
+    <path d="m95 99 15 3 17 10-2 23-10 13-7-4-11-17-4-19Z" fill="url(#x-housing)" stroke="#52646a" stroke-width="0.79"/>
+    <path d="M44 109q13-12 32-14l14 6 5 20-9 11-20 3-17-6-8-8Z" fill="#b5c2c3" stroke="#849599" stroke-width="0.75"/>
+    <path d="m52 159 11-12 27-2 15 8 3 13-14 14-22 3-14-8Z" fill="#a8b9bb" stroke="#74878d" stroke-width="0.68"/>
     <g transform="translate(62 114) rotate(-13) skewX(3)"><use xlink:href="#x-optic"/></g>
     <g transform="translate(79 161) rotate(20) scale(.98 .88)"><use xlink:href="#x-optic"/></g>
-    <ellipse cx="88.5" cy="116.7" rx="5.3" ry="7.1" fill="#3c5360" stroke="#798c91" stroke-width="1.1" transform="rotate(-12 88.5 116.7)"/>
-    <ellipse cx="88.5" cy="116.7" rx="3.2" ry="4.7" fill="#233b46" stroke="#48616a" stroke-width=".75"/>
+    <ellipse cx="88.5" cy="116.7" rx="5.3" ry="7.1" fill="#3c5360" stroke="#798c91" stroke-width="0.83" transform="rotate(-12 88.5 116.7)"/>
+    <ellipse cx="88.5" cy="116.7" rx="3.2" ry="4.7" fill="#233b46" stroke="#48616a" stroke-width="0.56"/>
     <circle cx="87.6" cy="115.5" r="1" fill="#b4cdcf" stroke="none"/>
     <g fill="none" stroke="#2b393f" stroke-width="4.25">
       <path d="M43 101c-5 7 0 22 11 29l21 8m-31-36c8-5 17-8 28-9"/>
@@ -102,4 +102,4 @@
     <g transform="translate(404 105) scale(.915 .915)"><use xlink:href="#x-link"/></g>
     <g transform="translate(171 151) scale(.985 .985)"><use xlink:href="#x-link"/></g>
   </g>
-</svg>
+<style>#optics{display:none}#optics:target{display:inline}</style><g id="optics"><circle cx="89" cy="117" r="7" fill="#427a98" fill-opacity=".35" stroke="#34769a" stroke-width="1.6"/></g></svg>
