@@ -89,7 +89,7 @@ function hashFor(path, params) {
  return path+(query?'?'+query:'');
 }
 function route(){
- if(!location.hash)history.replaceState(history.state,'','#/x2/overview');
+ if(!location.hash)history.replaceState(history.state,'','#/g1/overview');
  const url=location.hash.slice(1);
  const split=url.indexOf('?');
  const path=split<0?url:url.slice(0,split);
