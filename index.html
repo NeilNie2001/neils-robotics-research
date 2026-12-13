@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="1.15.3">
+<meta name="version" content="1.15.4">
 <meta name="author" content="Neil">
 <meta name="description" content="五款机器人整机、零部件、供应链与公开资料的交互研究图谱。">
 <meta property="og:title" content="Neil的机器人研究仓库">
@@ -442,6 +442,31 @@ footer {border-top:1px solid var(--rule);margin-top:24px}
 #nav-location{flex-wrap:wrap;overflow-wrap:anywhere}
 
 html:not([lang="en"]) .source-original-titles { display: none; }
+
+/* Keep the share action outside the roving tablist. */
+.overview-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:0 .65rem;margin:.45rem 0 .7rem;border-bottom:1px solid var(--rule)}
+.overview-toolbar .g1-tabs{margin:0;border:0;min-width:0}
+.overview-toolbar button[data-act="share-view"],.comparison-body button{color:var(--blue);font-size:.875rem;font-weight:600;min-height:44px;padding:.35rem .45rem;border:1px solid var(--rule);border-radius:4px}
+.overview-toolbar button[data-act="share-view"]{margin-inline-start:auto;border:0;text-decoration:underline;text-underline-offset:.2em}
+#view-feedback{flex-basis:100%;font-size:.83rem;color:var(--blue);text-align:end}
+#view-feedback:empty{flex-basis:0;width:0;position:absolute}
+.metric-jump{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.45rem 0 .7rem}
+.metric-jump select{max-width:100%;min-height:44px;font:inherit}
+.model-comparison .metric-refs{margin:.3rem 0 0;min-width:0}
+.model-comparison .metric-refs summary{font-size:.82rem;color:var(--blue);cursor:pointer}
+.model-comparison .refs a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.model-comparison th[scope=row]:focus{outline:2px solid var(--blue);outline-offset:-2px;background:var(--tint)}
+.comparison-body button{margin-block:.65rem}
+@media(max-width:780px){
+  .model-comparison thead th{position:sticky;top:0;background:var(--tint);z-index:1;box-shadow:0 1px var(--rule)}
+  .model-comparison td,.model-comparison th{padding:.4rem .25rem}
+  .overview-flow summary,.mobile-index>summary,.language-controls button,main>footer button,.public-views summary,
+  .mast nav button,#models button,#families button,.g1-tabs button{min-height:44px}
+  .overview-flow summary,.mobile-index>summary,.public-views summary{box-sizing:border-box;padding-block:.6rem}
+  .overview-toolbar{column-gap:.3rem}
+  .overview-toolbar button[data-act="share-view"]{padding-inline:.2rem}
+  main>footer{flex-wrap:wrap}
+}
 </style>
 
 </head>
@@ -15017,8 +15042,21 @@ const G1Cost = (() => {
     const [path,search]=location.hash.split('?');
     const params=new URLSearchParams(search);
     params.delete('study');params.delete('costrow');params.delete('metric');params.delete('compare');
-    if(button.dataset.g1Tab==='cost')params.delete('tab');else params.set('tab','capabilities');
-    pushViewHash(hashFor(path,params),'#g1-tab-'+overviewTab(),'#'+button.id);
+    const cost=button.dataset.g1Tab==='cost';
+    const peer=new URLSearchParams(search).get('compare');
+    const saved=history.state?.returnCompare;
+    const extra={};
+    if(cost){
+      params.delete('tab');
+      if(peer)extra.returnCompare={model:current.m,peer};
+    }else{
+      params.set('tab','capabilities');
+      if(saved?.model===current.m && saved.peer!==current.m && Object.hasOwn(model,saved.peer))
+        params.set('compare',saved.peer);
+    }
+    pushViewHash(hashFor(path,params),'#g1-tab-'+overviewTab(),'#'+button.id,extra);
+    // Restore from this cost entry only, never from a global preference.
+    if(params.has('compare')){route();return}
     const tabs=button.parentElement.querySelectorAll('[data-g1-tab]');
     for(const tab of tabs){
       const selected=tab===button;
@@ -15028,7 +15066,7 @@ const G1Cost = (() => {
     }
     const compareBox=document.querySelector('#compare-model')?.closest('.compare-picker');
     if(compareBox){
-      document.querySelector('.model-comparison')?.remove();
+      document.querySelector('.comparison-body')?.remove();
       compareBox.querySelector('select').value='';
     }
     updateOverviewTitle();updateNavLocation();
@@ -15043,7 +15081,7 @@ const G1Cost = (() => {
     e.preventDefault();
     const tabs=[...button.parentElement.querySelectorAll('[data-g1-tab]')];
     const next=e.key==='Home'?tabs[0]:e.key==='End'?tabs[1]:tabs.find(tab=>tab!==button);
-    selectTab(next);next.focus();
+    selectTab(next);document.getElementById(next.id)?.focus();
   });
 
   const exceptions={
@@ -15140,7 +15178,8 @@ const G1Cost = (() => {
     event.preventDefault();
     const next=choice.dataset.mapMode==='heat';
     if(heatEnabled===next)return;
-    pushViewHash(mapAddress(next),'[data-map-mode="'+(heatEnabled?'heat':'location')+'"]','[data-map-mode="'+(next?'heat':'location')+'"]');
+    const extra=history.state?.returnCompare?{returnCompare:history.state.returnCompare}:{};
+    pushViewHash(mapAddress(next),'[data-map-mode="'+(heatEnabled?'heat':'location')+'"]','[data-map-mode="'+(next?'heat':'location')+'"]',extra);
     heatEnabled=next;
     const compactOpen=el('compact').querySelector('details')?.open;
     draw();
@@ -15155,6 +15194,14 @@ const G1Cost = (() => {
     if(!overview){box.replaceChildren();return}
     const lead=overview.querySelector('.overview-flow')||box.firstElementChild;
     if(!lead)return;
+    const tabs=lead.querySelector('.g1-tabs');
+    if(tabs && !tabs.closest('.overview-toolbar')){
+      const bar=document.createElement('div');
+      bar.className='overview-toolbar';
+      tabs.before(bar);
+      bar.append(tabs);
+      bar.insertAdjacentHTML('beforeend','<button type="button" data-act="share-view">'+t('复制视图链接','Copy view link')+'</button><span id="view-feedback" role="status"></span>');
+    }
     const target=narrow.matches?box:overview;
     if(lead.parentNode===target)return;
     const focused=document.activeElement;
@@ -15196,13 +15243,17 @@ const G1Cost = (() => {
     const ctl=e.target.closest('[data-bom-part],#board [data-part],#compact [data-part]');
     if(!ctl)return;
     const target=ctl.hasAttribute('data-bom-part')?'[data-bom-part="'+ctl.dataset.bomPart+'"]':(ctl.closest('#compact')?'#compact ':'#board .group-row')+'[data-part="'+ctl.dataset.part+'"]';
-    history.replaceState({...history.state,bomReturn:{target,y:scrollY}},'');
+    history.replaceState({...history.state,navigationFocus:null,bomReturn:{target,y:scrollY}},'');
   },true);
   function restoreFocus(){
     if(current.directory&&current.m==='g1'&&history.state?.bomReturn){
       const {target,y}=history.state.bomReturn;
       const ctrl=document.querySelector(target);
-      if(ctrl?.getClientRects().length){ctrl.focus({preventScroll:true});scrollTo(0,y)}
+      if(ctrl?.getClientRects().length){
+        ctrl.focus({preventScroll:true});
+        scrollTo({top:y,behavior:'instant'});
+        ctrl.scrollIntoView({block:'nearest',behavior:'instant'});
+      }
     }else if(!current.directory&&document.activeElement===document.body&&matchMedia('(max-width:780px)').matches){
       // A click from the overview ledger lands on the detail heading.
       if(pendingLedger){const h=el('detail').querySelector('h2');if(h){h.tabIndex=-1;h.focus();h.scrollIntoView({block:'start'})}}
@@ -18673,10 +18724,36 @@ const OverviewMetrics = (() => {
     const select='<label class="compare-picker">'+text('与另一机型对比','Compare with another model')+' <select id="compare-model"><option value="">'+text('选择对比机型','Choose a model')+'</option>'+Object.keys(model).filter(k=>k!==m).map(k=>'<option value="'+k+'"'+(k===other?' selected':'')+'>'+esc(model[k].name)+'</option>').join('')+'</select></label>';
     if(!other||m===other||!Object.hasOwn(model,other))return select;
     const byModel=[m,other].map(k=>new Map(records(k).map(r=>[r.key,r])));
-    const cell=r=>r?esc(r.value)+'<div class="refs">'+sourceLinks(r.sources)+'</div>':text('未披露（本站收录资料）','Not disclosed in the sources compiled here');
-    const body=Object.keys(labels).filter(k=>byModel.some(a=>a.has(k))).map(k=>'<tr><th scope="row">'+esc(text(...labels[k]))+'</th>'+byModel.map(a=>'<td>'+cell(a.get(k))+'</td>').join('')+'</tr>').join('');
-    return select+'<table class="model-comparison"><caption>'+text('整机能力对比','Robot capability comparison')+'</caption><thead><tr><th>'+text('指标','Metric')+'</th>'+[m,other].map(id=>'<th scope="col">'+esc(model[id].name)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+    const keys=Object.keys(labels).filter(k=>byModel.some(a=>a.has(k)));
+    const cell=r=>{
+      if(!r)return text('未披露（本站收录资料）','Not disclosed in the sources compiled here');
+      const refs=sourceLinks(r.sources);
+      if(!refs)return esc(r.value);
+      const count=sourceGroups(r.sources).length;
+      const title=text('来源（'+count+'）','Sources ('+count+')');
+      return esc(r.value)+'<details class="metric-refs"><summary>'+title+'</summary><div class="refs">'+refs+'</div></details>';
+    };
+    const body=keys.map(k=>'<tr><th id="compare-row-'+k+'" scope="row" tabindex="-1">'+esc(text(...labels[k]))+'</th>'+
+      byModel.map(a=>'<td>'+cell(a.get(k))+'</td>').join('')+'</tr>').join('');
+    const jump='<label class="metric-jump">'+text('跳到指标','Jump to metric')+
+      ' <select id="compare-jump"><option value="">'+text('选择指标','Select metric')+'</option>'+
+      keys.map(k=>'<option value="'+k+'">'+esc(text(...labels[k]))+'</option>').join('')+'</select></label>';
+    const table='<table class="model-comparison"><caption>'+text('整机能力对比','Robot capability comparison')+
+      '</caption><thead><tr><th scope="col">'+text('指标','Metric')+'</th>'+
+      [m,other].map(id=>'<th scope="col">'+esc(model[id].name)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+    return select+'<div class="comparison-body">'+jump+table+'<button type="button" data-act="comparison-top">'+
+      text('回到对比选择','Back to model selector')+'</button></div>';
   }
+  document.addEventListener('change',event=>{
+    if(event.target.id!=='compare-jump'||!event.target.value)return;
+    const row=document.getElementById('compare-row-'+event.target.value);
+    event.target.value='';
+    if(!row)return;
+    const head=row.closest('table').tHead;
+    row.style.scrollMarginTop=(head.getBoundingClientRect().height+12)+'px';
+    row.focus({preventScroll:true});
+    row.scrollIntoView({block:'start',behavior:'instant'});
+  });
   function searchItems(m){
     const item=(label,extra,section,aliases)=>({type:'metric',m,p:'',label,extra,aliases,href:'#/'+m+'/overview?tab=capabilities&metric='+section});
     const items=records(m).map(r=>item(r.label,r.value,r.section,[r.english,labels[r.key][1],terms[r.key]||'']));
@@ -46125,12 +46202,8 @@ const EvidenceReading = (() => {
     const params=new URLSearchParams(query);
     const map=el('bom-tools').querySelector('[data-map-mode][aria-pressed="true"]');
     if(current.m==='g1' && map)params.set('map',map.dataset.mapMode);
-    if(url.protocol!=='file:' && !evidenceHash && current.directory && path==='#/'+current.m+'/overview' &&
-       [...params.keys()].every(k=>k==='tab'||k==='map') && (!params.has('map')||params.get('map')==='heat')){
-      const landing=new URL('views/'+current.m+'/'+overviewTab()+'/index.html',url);
-      landing.search=url.search;
-      return landing.href;
-    }
+    // A shared view must still load on deployments containing only the SPA.
+    // Static views remain available for old links and preview crawlers.
     url.hash=hashFor(path,params);
     return url.protocol==='file:' ? url.search+url.hash : url.href;
   }
@@ -46138,7 +46211,10 @@ const EvidenceReading = (() => {
     const input=el('dialog-body').querySelector('input[data-share-hash]');
     if(input)input.value=shareValue(input.dataset.shareHash);
   }
-  async function share(button){
+  async function share(button, feedback=el('feedback')){
+    if(!button){
+      for(const status of document.querySelectorAll('#feedback, #view-feedback'))status.textContent='';
+    }
     const evidenceHash=button?.dataset.copyEvidence || '';
     const local=location.protocol==='file:';
     const value=shareValue(evidenceHash);
@@ -46146,7 +46222,7 @@ const EvidenceReading = (() => {
     if(!local && navigator.clipboard){
       try{
         await navigator.clipboard.writeText(value);
-        (button?.parentElement.querySelector('[role=status]')||el('feedback')).textContent=button?'证据链接已复制':'链接已复制';return;
+        (button?.parentElement.querySelector('[role=status]')||feedback).textContent=button?'证据链接已复制':'链接已复制';return;
       }catch{}
     }
     const hint=local?'复制以下内容，接在同版本 HTML 文件名之后打开。':'复制下方链接';
@@ -46264,11 +46340,11 @@ function hashFor(path, params) {
  const query=params.toString();
  return path+(query?'?'+query:'');
 }
-function pushViewHash(hash,previousFocus,nextFocus){
+function pushViewHash(hash,previousFocus,nextFocus,extra={}){
  if(hash===location.hash)return false;
  EvidenceReading.save();
- if(previousFocus)history.replaceState({...history.state,navigationFocus:previousFocus,navigationScroll:scrollY},'');
- history.pushState(nextFocus?{navigationFocus:nextFocus,navigationScroll:scrollY}:null,'',hash);
+ if(previousFocus)history.replaceState({...history.state,bomReturn:null,navigationFocus:previousFocus,navigationScroll:scrollY},'');
+ history.pushState(nextFocus?{...extra,navigationFocus:nextFocus,navigationScroll:scrollY}:null,'',hash);
  el('notice').hidden=true;el('notice').textContent='';
  renderedRoute=location.hash;
  EvidenceReading.syncAddress();
@@ -46278,14 +46354,24 @@ function overviewTab(){return new URLSearchParams(location.hash.split('?')[1]).g
 function updateOverviewTitle(){
  const zh=overviewTab()==='capabilities'?'配置与能力':'成本拆解';
  const en=overviewTab()==='capabilities'?'Configurations & capabilities':'Cost breakdown';
- document.title=(document.documentElement.lang==='en'?navEnglish(model[current.m].name)+' | '+en+' | Neil’s Robotics Research':model[current.m].name+' · '+zh+' | Neil的机器人研究仓库');
+ const peer=navDialogParams().get('compare');
+ const names=[current.m];
+ if(peer && peer!==current.m && Object.hasOwn(model,peer) && overviewTab()==='capabilities')names.push(peer);
+ const english=document.documentElement.lang==='en';
+ const title=names.map(id=>english?navEnglish(model[id].name):model[id].name).join(' × ');
+ document.title=title+(english?' | '+en+' | Neil’s Robotics Research':' · '+zh+' | Neil的机器人研究仓库');
 }
 function acceptsViewConfig(m,p,node,cfg){
  const hand=m==='g1'&&node&&({dex3:'G1 EDU（Dex3-1）','c13-1y3x0nj':'G1 EDU（因时手）',revo2:'G1 EDU（强脑 Revo 2）'})[node.id];
  const records=node&&!node.parent?Object.values(db.records[m]):[db.records[m][p]];
  return !!cfg && (!hand || hand===cfg) && records.some(row=>row.variants?.some(v=>v.label===cfg));
 }
+// Only the dialog being left can request a return to its opener.
+let dialogOpener='', searchTimer;
 function route(){
+ clearTimeout(searchTimer);
+ const returningDialog=location.hash===navDialogUnderlying ? dialogOpener : '';
+ dialogOpener='';
  if(!location.hash)history.replaceState(history.state,'','#/g1/overview');
  const url=location.hash.slice(1);
  const split=url.indexOf('?');
@@ -46382,8 +46468,19 @@ function route(){
  if(el('dlg').open){ignoredDialogCloses++;el('dlg').close();}
  navDialogOpen='';
  markNavigation('browse');
- render();DepthAtlas.paint();G1Cost.mount();if(directory)updateOverviewTitle();EvidenceReading.restore();G1Cost.restoreFocus();CapabilityAtlas.revealFact(params);
- if(history.state?.navigationFocus&&!params.has('dialog')&&!params.has('fact')&&!params.has('section')){const c=document.querySelector(history.state.navigationFocus);if(c){c.focus({preventScroll:true});if(Number.isFinite(history.state.navigationScroll))scrollTo({top:history.state.navigationScroll,behavior:'instant'});}}
+ render();DepthAtlas.paint();G1Cost.mount();if(directory)updateOverviewTitle();EvidenceReading.restore();CapabilityAtlas.revealFact(params);
+ const restoringPart=directory && history.state?.bomReturn && !returningDialog && !params.has('dialog') && !params.has('config');
+ if(restoringPart || !directory)G1Cost.restoreFocus();
+ if(!restoringPart&&!returningDialog&&history.state?.navigationFocus&&!params.has('dialog')&&!params.has('fact')&&!params.has('section')){
+   const matches=document.querySelectorAll(history.state.navigationFocus);
+   const c=matches[history.state.navigationIndex]||matches[0];
+   if(c){
+     for(let parent=c.parentElement;parent;parent=parent.parentElement)if(parent.matches('details'))parent.open=true;
+     c.focus({preventScroll:true});
+     if(Number.isFinite(history.state.navigationScroll))scrollTo({top:history.state.navigationScroll,behavior:'instant'});
+     c.scrollIntoView({block:'nearest',behavior:'instant'});
+   }
+ }
  if(m==='g1'&&p==='18'&&params.get('motion')==='1'&&!params.has('node')&&!history.state?.reading){
    const specs=el('detail').querySelector('[data-cap-open="specs"]');
    if(specs){specs.open=true;const first=specs.querySelector('.g1-spec-group');if(first){first.open=true;first.querySelector('summary').focus();}}
@@ -46448,16 +46545,31 @@ function route(){
  decorateMapButtons(params.get('viewcfg'));
  SupplyStudy.route(params);
  if(!params.has('dialog')&&!params.has('config')){
-   const origin=history.state?.navigationDialogReturn;
+   const origin=returningDialog || history.state?.navigationDialogReturn;
+   if(history.state?.navigationDialogReturn){
+     const {navigationDialogReturn,...rest}=history.state;
+     history.replaceState(rest,'');
+   }
    if(origin){
-     document.querySelector(origin)?.focus({preventScroll:true});
-   }else if(params.has('metric')||history.state?.fromSearch){
+     const opener=document.querySelector(origin);
+     opener?.focus({preventScroll:true});
+     opener?.scrollIntoView({block:'nearest',behavior:'instant'});
+   }else if(!restoringPart && (params.has('metric')||history.state?.fromSearch||history.state?.fromOverview) &&
+            !params.has('fact')&&!params.has('section')&&!history.state?.reading?.focus){
      const metric=params.get('metric');
      const target=(metric && el('metric-'+metric)) || (current.directory?document.querySelector('[role=tab][aria-selected=true]'):el('detail').querySelector('h2'));
      if(target){
        if(!target.matches('[role=tab]'))target.tabIndex=-1;
        target.focus({preventScroll:true});
-       target.scrollIntoView({block:'nearest'});
+       // Closing a modal can interrupt smooth scrolling before the target becomes visible.
+       const block=matchMedia('(max-width:780px)').matches?'start':'nearest';
+       const reveal=()=>target.scrollIntoView({block,behavior:'instant'});
+       reveal();
+       requestAnimationFrame(()=>{
+         if(document.activeElement!==target)return;
+         const r=target.getBoundingClientRect();
+         if(r.top<0||r.bottom>innerHeight)reveal();
+       });
      }
    }
  }
@@ -46486,6 +46598,22 @@ document.addEventListener('click',e=>{
    history.replaceState({...history.state,eduCostReturn:{hash:location.hash,y:scrollY,node:origin.dataset.objectLink}},'');
  }
 },true);
+document.addEventListener('click',e=>{
+ const link=e.target.closest('.overview-flow a[href^="#/"]');
+ if(!current.directory||!link||link.target||e.defaultPrevented||e.button!==0||
+    e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||link.matches('[data-bom-part],[data-study-cost],.edu-full-cost,.research-link'))return;
+ const [path,query]=link.hash.split('?'),[,m,p]=path.split('/');
+ if(m!==current.m||!idsFor(m).includes(p))return;
+ const params=new URLSearchParams(query);
+ if(['fact','section','diagram','motion','entry','focusEntry'].some(k=>params.has(k)))return;
+ e.preventDefault();
+ const selector='.overview-flow a[href="'+CSS.escape(link.getAttribute('href'))+'"]';
+ const links=[...document.querySelectorAll(selector)];
+ EvidenceReading.save();
+ history.replaceState({...history.state,bomReturn:null,navigationFocus:selector,navigationIndex:links.indexOf(link),navigationScroll:scrollY},'');
+ history.pushState({fromOverview:true},'',link.hash);
+ route();
+});
 function restoreControlFocus(hash,selector){
  window.addEventListener('hashchange',()=>{
    if(location.hash===hash)document.querySelector(selector)?.focus({preventScroll:true});
@@ -46618,7 +46746,6 @@ function setNavigationDialog(k,trigger){
  const region=trigger?.closest('.overview-flow')?'.overview-flow':trigger?.closest('#detail')?'#detail':'header';
  const origin=region+' [data-act="'+k+'"]';
  EvidenceReading.save();
- history.replaceState({...history.state,navigationDialogReturn:origin},'');
  params.set('dialog',k);params.delete('q');params.delete('filterModel');params.delete('filterPart');params.delete('filterType');params.delete('sourceType');
  const hash=hashFor(path,params);
  history.pushState({navigationDialogOrigin:origin},'',hash);
@@ -46706,6 +46833,7 @@ function markNavigation(action){
 }
 function openNavigationDialog(k){
  navDialogOpen=k;
+ dialogOpener=history.state?.navigationDialogOrigin || "";
  markNavigation(k);
  const params=navDialogParams();for(const key of ['dialog','q','filterModel','filterPart','filterType','sourceType'])params.delete(key);navDialogUnderlying=hashFor(location.hash.split('?')[0],params);
  const trigger=document.querySelector('header [data-act="'+k+'"]');
@@ -46727,11 +46855,14 @@ document.addEventListener('click',event=>{
  if(!result || event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)return;
  event.preventDefault();
  const hash=result.getAttribute('href');
+ dialogOpener=""; // A result can point at the exact route that opened the dialog.
  history.replaceState({...history.state,searchReturn:hash},'');
  history.pushState({fromSearch:true},'',hash);
  route();
 });
 function updateSearchURL(form){
+ clearTimeout(searchTimer);
+ if(!form?.isConnected||!el('dlg').open||!navDialogOpen)return;
  const p=navDialogParams(),data=new FormData(form);
  for(const key of ['q','filterModel','filterPart','filterType','sourceType']){
    const v=String(data.get(key)||'').trim();if(v)p.set(key,v);else p.delete(key);
@@ -46743,7 +46874,47 @@ function updateSearchURL(form){
  }
  renderSearchResults(navDialogOpen);
 }
-document.addEventListener('submit',e=>{if(e.target.id==='nav-search'){e.preventDefault();updateSearchURL(e.target);}});
+// Do not leave stale links active while composing or debouncing a search.
+function queueSearch(e){
+ const input=e.target;
+ if(!input.matches('#nav-search input[name=q]'))return;
+ clearTimeout(searchTimer);
+ el('nav-search-results').replaceChildren();
+ const original=el('original-source-index');
+ if(original)original.hidden=true;
+ el('nav-search-count').textContent=navLabel('正在更新结果…','Updating results…');
+ if(!e.isComposing && !input.hasAttribute('data-composing')){
+   searchTimer=setTimeout(()=>updateSearchURL(input.form),250);
+ }
+}
+document.addEventListener('compositionstart',e=>{
+ if(e.target.matches('#nav-search input[name=q]')){
+   e.target.setAttribute('data-composing','');
+   queueSearch(e);
+ }
+});
+document.addEventListener('compositionend',e=>{
+ if(e.target.matches('#nav-search input[name=q]')){
+   e.target.removeAttribute('data-composing');
+   queueSearch(e);
+ }
+});
+document.addEventListener('input',queueSearch);
+document.addEventListener('keydown',e=>{
+ // A native search input consumes Escape to clear its value. Keep the dialog shortcut consistent.
+ if(e.key!=='Escape'||e.isComposing||e.keyCode===229||!e.target.matches('#nav-search input[name=q]:not([data-composing])'))return;
+ e.preventDefault();
+ clearTimeout(searchTimer);
+ el('dlg').close();
+});
+document.addEventListener('change',e=>{
+ if(e.target.matches('#nav-search select'))updateSearchURL(e.target.form);
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='nav-search')return;
+ e.preventDefault();
+ if(!e.target.querySelector('[data-composing]'))updateSearchURL(e.target);
+});
 document.addEventListener('click',e=>{
  if(!e.target.closest('[data-clear-nav-search]'))return;
  const form=el('nav-search');if(!form)return;
@@ -46757,8 +46928,24 @@ function act(k,trigger,fromRoute=false){
  if(k==='close'){el('dlg').close();return}
  if(k==='zoom'){setZoom(!el('board-frame').classList.contains('enlarged'));return}
  if(k==='map'){el('modelname').scrollIntoView({block:'start'});return}
- if(k==='browse'){document.querySelector('.models').scrollIntoView({block:'start'});return}
- if(k==='share'){EvidenceReading.share();return}
+ if(k==='comparison-top'){
+   const picker=el('compare-model');
+   picker.focus({preventScroll:true});
+   picker.scrollIntoView({block:'center',behavior:'instant'});
+   return;
+ }
+ if(k==='browse'){
+   const index=document.querySelector('#compact .mobile-index');
+   let target=el('modelname');
+   if(matchMedia('(max-width:780px)').matches && index && index.getClientRects().length){
+     index.open=true;
+     target=index.querySelector('summary');
+   }else target.tabIndex=-1;
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'start',behavior:'instant'});
+   return;
+ }
+ if(k==='share'||k==='share-view'){EvidenceReading.share(null,el(k==='share'?'feedback':'view-feedback'));return}
  if(k==='proof'){modal(z.name+' · '+partName(m,p)+' · 本机综合四问（跨配置）',proof(r,m,new URLSearchParams(location.hash.split('?')[1]).get('viewcfg')));return}
  if(k==='division'){
    const edition=new URLSearchParams(location.hash.split('?')[1]).get('viewcfg')||standard[m];
@@ -46820,6 +47007,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  if(b.classList.contains('peer'))requestAnimationFrame(()=>el('modelname').scrollIntoView({block:'center'}));
 });
 el('dlg').addEventListener('close',()=>{
+ if(!el('dlg').open)clearTimeout(searchTimer);
  if(ignoredDialogCloses){ignoredDialogCloses--;return;}
  if(el('dlg').open)return;
  if(navDialogOpen){
@@ -46831,6 +47019,7 @@ el('dlg').addEventListener('close',()=>{
      history.replaceState(history.state,'',hashFor(location.hash.split('?')[0],params));
      renderedRoute=location.hash;EvidenceReading.syncAddress();
    }
+   dialogOpener='';
    if(location.hash===navDialogUnderlying)document.querySelector('header [data-act="'+k+'"]')?.focus({preventScroll:true});
    return;
  }
