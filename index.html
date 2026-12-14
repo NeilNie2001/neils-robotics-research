@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="1.15.6">
+<meta name="version" content="1.15.7">
 <meta name="author" content="Neil">
 <meta name="description" content="五款机器人整机、零部件、供应链与公开资料的交互研究图谱。">
 <meta property="og:title" content="Neil的机器人研究仓库">
@@ -672,6 +672,30 @@ main > footer button, .plate-foot button, .mobile-index .quick-parts button,
   max-width:100%;
   vertical-align:middle;
 }
+
+/* Local reading controls for citations and shared estimates */
+#detail .rr-link,#detail .rr-spec,.rr-note>summary,.rr-claim>summary{font:inherit;font-size:max(.9em,14px);color:#205575;text-decoration:underline;text-underline-offset:3px;cursor:pointer;overflow-wrap:anywhere}
+#detail button.rr-link{background:none;border:0;text-align:start;padding:3px 0}
+#detail .rr-link:hover,.rr-note>summary:hover,.rr-claim>summary:hover{color:#11364e}
+#detail .rr-return,#detail .rr-budget,#detail .rr-compact,.rr-status{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 14px;margin:10px 0 14px;font-size:14px;line-height:1.65}
+#detail .rr-compact>p,#detail .rr-budget>p{margin:0}
+#detail .rr-compact>a{font-size:13px}
+#detail .rr-return a,#detail .rr-budget a{overflow-wrap:anywhere}
+#detail .rr-spec{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #ccd5d8;text-decoration:none;padding:10px 0}
+.rr-spec span:last-child{flex:none;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.rr-note{margin:10px 0;line-height:1.65}
+.rr-note>summary{padding:6px 0}
+.rr-claim{display:inline-block;vertical-align:baseline}
+.rr-claim[open]{display:block;margin:6px 0}
+.rr-claim>summary{padding:4px 0}
+.rr-claim[open]>span{color:#293b46;line-height:1.65}
+#detail .rr-lines{margin:8px 0;max-width:32em}
+#detail .rr-lines>div{display:flex;justify-content:space-between;gap:1em}
+#detail .rr-lines dd{font-variant-numeric:tabular-nums}
+#detail [data-reading-target]{scroll-margin-top:5rem}
+#detail [data-reading-target]:focus,#detail .g1-spec-group>summary:focus-visible{outline:2px solid #27638b;outline-offset:4px}
+@media(max-width:780px){#detail .rr-link,.rr-claim>summary,.rr-note>summary,#detail .rr-spec{min-height:44px;box-sizing:border-box;padding-block:10px}#detail .rr-link{display:inline-block}}
+
 </style>
 
 </head>
@@ -46449,6 +46473,888 @@ const EvidenceReading = (() => {
   return {restore,syncAddress,share,refreshShare,save};
 })();
 
+// v1.15.6 audit. Display matches only. 0 = all evidence, 1..N = local variant order.
+const ReadingMatches = {"caps":{"g1/01|":{"JT128 · 春晚演出配置":"c01-dn2dro","MID-360 · 基础版样机":"mid360"},
+"g1/01|G1 基础版":{"MID-360 · 基础版样机":"mid360"},
+"g1/01|春晚演出用机":{"JT128 · 春晚演出配置":"c01-dn2dro"},
+"g1/02|":{"基础版拆机":"d435i"},
+"g1/02|G1 基础版":{"基础版拆机":"d435i"},
+"g1/03|":{"EDU 扩展位":"c03-1kfstux","基础版样机":"c03-rxo8sg"},
+"g1/03|G1 EDU（Dex3-1）":{"EDU 扩展位":"c03-1kfstux"},
+"g1/03|G1 EDU（因时手）":{"EDU 扩展位":"c03-1kfstux"},
+"g1/03|G1 EDU（强脑 Revo 2）":{"EDU 扩展位":"c03-1kfstux"},
+"g1/03|G1 EDU（无手）":{"EDU 扩展位":"c03-1kfstux"},
+"g1/03|G1 基础版":{"基础版样机":"c03-rxo8sg"},
+"g1/05|":{"基础版拆机":"c05-kzi99j"},
+"g1/05|G1 基础版":{"基础版拆机":"c05-kzi99j"},
+"g1/06|":{"基础版样机":"c06-eemcqp"},
+"g1/06|G1 基础版":{"基础版样机":"c06-eemcqp"},
+"g1/08|":{"拆机样本":"c08-9frkyf"},
+"g1/10|":{"基础 / EDU · 产品页":"c10-129g9kk"},
+"g1/10|G1 EDU（Dex3-1）":{"基础 / EDU · 产品页":"c10-129g9kk"},
+"g1/10|G1 EDU（因时手）":{"基础 / EDU · 产品页":"c10-129g9kk"},
+"g1/10|G1 EDU（强脑 Revo 2）":{"基础 / EDU · 产品页":"c10-129g9kk"},
+"g1/10|G1 EDU（无手）":{"基础 / EDU · 产品页":"c10-129g9kk"},
+"g1/10|G1 基础版":{"基础 / EDU · 产品页":"c10-129g9kk"},
+"g1/13|":{"EDU · Dex3-1":"dex3","EDU · 因时手":"c13-1y3x0nj","EDU · 强脑 Revo 2":"revo2"},
+"g1/13|G1 EDU（Dex3-1）":{"EDU · Dex3-1":"dex3"},
+"g1/13|G1 EDU（因时手）":{"EDU · 因时手":"c13-1y3x0nj"},
+"g1/13|G1 EDU（强脑 Revo 2）":{"EDU · 强脑 Revo 2":"revo2"},
+"g1/14|":{"小腿拆机样本":"c14-wawk3l"},
+"g1/14|G1 基础版":{"小腿拆机样本":"c14-wawk3l"},
+"g1/16|":{"关节":"c16-zrvavb"},
+"g1/16|G1 EDU（Dex3-1）":{"关节":"c16-zrvavb"},
+"g1/16|G1 EDU（因时手）":{"关节":"c16-zrvavb"},
+"g1/16|G1 EDU（强脑 Revo 2）":{"关节":"c16-zrvavb"},
+"g1/16|G1 EDU（无手）":{"关节":"c16-zrvavb"},
+"g1/16|G1 基础版":{"关节":"c16-zrvavb"},
+"g1/17|":{"小关节拆机":"c17-15hmyob"},
+"g1/20|":{"拆机样本":"c20-1xkx1ws"},
+"go2/01|":{"原厂附件 · MID-360":"c01-1dsof9w","标准本体 · L2":"l2"},
+"go2/01|Go2 AIR":{"标准本体 · L2":"l2"},
+"go2/01|Go2 EDU":{"标准本体 · L2":"l2"},
+"go2/01|Go2 PRO":{"标准本体 · L2":"l2"},
+"go2/01|Go2 X":{"标准本体 · L2":"l2"},
+"go2/01|外挂 MID-360":{"原厂附件 · MID-360":"c01-1dsof9w"},
+"go2/02|":{"标准本体":"c02-15mkiqm","选配深度相机":"c02-heolb5"},
+"go2/02|Go2 AIR":{"标准本体":"c02-15mkiqm"},
+"go2/02|Go2 EDU":{"标准本体":"c02-15mkiqm"},
+"go2/02|Go2 PRO":{"标准本体":"c02-15mkiqm"},
+"go2/02|Go2 X":{"标准本体":"c02-15mkiqm"},
+"go2/03|":{"EDU 扩展位":"c03-vr5r4e","拆机样本":"c03-rim9in"},
+"go2/03|Go2 EDU":{"EDU 扩展位":"c03-vr5r4e"},
+"go2/04|":{"拆机 · BL-M8852BU1":"wifi","拆机 · EC20-CE":"ec20"},
+"go2/05|":{"拆机样本":"c05-1rcu4dt"},
+"go2/06|":{"拆机样本":"c06-aoyfkk"},
+"go2/08|":{"开发接口":"c08-b0vnka"},
+"go2/08|Go2 EDU":{"开发接口":"c08-b0vnka"},
+"go2/09|":{"本体":"c09-1kyntec"},
+"go2/09|Go2 EDU":{"本体":"c09-1kyntec"},
+"go2/10|":{"AIR / PRO / X":"c10-1a1q24n","EDU · 长续航包":"c10-1a1q24n"},
+"go2/10|Go2 AIR":{"AIR / PRO / X":"c10-1a1q24n"},
+"go2/10|Go2 EDU":{"EDU · 长续航包":"c10-1a1q24n"},
+"go2/10|Go2 PRO":{"AIR / PRO / X":"c10-1a1q24n"},
+"go2/10|Go2 X":{"AIR / PRO / X":"c10-1a1q24n"},
+"go2/12|":{"样机核心板":"c12-1p2zu4c"},
+"go2/14|":{"腿部拆机估算":"c14-16n2g0s"},
+"go2/16|":{"拆机样本":"c16-7gti77"},
+"go2/17|":{"腿部拆机":"c17-51i44c"},
+"go2/19|":{"AIR / PRO / X / EDU":"c19-1xxq076"},
+"go2/19|Go2 AIR":{"AIR / PRO / X / EDU":"c19-1xxq076"},
+"go2/19|Go2 EDU":{"AIR / PRO / X / EDU":"c19-1xxq076"},
+"go2/19|Go2 PRO":{"AIR / PRO / X / EDU":"c19-1xxq076"},
+"go2/19|Go2 X":{"AIR / PRO / X / EDU":"c19-1xxq076"},
+"go2/20|":{"单台拆机 · 髋部及腿内线缆":"c20-1xjefll"},
+"go2/Q01|":{"原厂足端附件":"cQ01-1m1f077"},
+"go2/Q02|":{"EDU":"cQ02-st2fgt"},
+"go2/Q02|Go2 EDU":{"EDU":"cQ02-st2fgt"},
+"s2/02|":{"工业版":"c02-pbaziv","开发手册配置":"c02-12o8agw"},
+"s2/02|EDU":{"开发手册配置":"c02-12o8agw"},
+"s2/02|工业版":{"工业版":"c02-pbaziv"},
+"s2/03|":{"EDU":"c03-119jyn6","工业版 V1.0":"c03-119jyn6"},
+"s2/03|EDU":{"EDU":"c03-119jyn6"},
+"s2/03|工业版 V1.0":{"工业版 V1.0":"c03-119jyn6"},
+"s2/04|":{"背部接口":"c04-4pjk7m"},
+"s2/04|工业版":{"背部接口":"c04-4pjk7m"},
+"s2/05|":{"产品手册 · 风扇与通风孔检查":"c05-1ybbi9c"},
+"s2/07|":{"EDU · 开发软件环境":"c07-h122i","S2 软件适配":"c07-h122i"},
+"s2/07|EDU":{"EDU · 开发软件环境":"c07-h122i"},
+"s2/08|":{"开发接口":"c08-gkqku1"},
+"s2/08|EDU":{"开发接口":"c08-gkqku1"},
+"s2/09|":{"EDU 开发接口":"c09-18h26yw"},
+"s2/09|EDU":{"EDU 开发接口":"c09-18h26yw"},
+"s2/10|":{"工业双电池":"c10-1lu94os"},
+"s2/10|工业版":{"工业双电池":"c10-1lu94os"},
+"s2/12|":{"开发接口":"c12-1x56cnu"},
+"s2/12|EDU":{"开发接口":"c12-1x56cnu"},
+"s2/13|":{"开发文档 · 三 / 四代":"c13-56xryw"},
+"s2/13|EDU":{"开发文档 · 三 / 四代":"c13-56xryw"},
+"s2/17|":{"开发配置":"c17-14mf7y2"},
+"s2/17|EDU":{"开发配置":"c17-14mf7y2"},
+"s2/19|":{"产品手册 · 风扇与通风孔检查":"c19-187k107"},
+"s2/20|":{"机身背部":"c20-18m0dbu"},
+"s2/20|工业版":{"机身背部":"c20-18m0dbu"},
+"x2/01|":{"E1R · 旗舰焕新版胸前":"c01-vwwm2l"},
+"x2/01|Ultra 旗舰版":{"E1R · 旗舰焕新版胸前":"c01-vwwm2l"},
+"x2/01|旗舰焕新版":{"E1R · 旗舰焕新版胸前":"c01-vwwm2l"},
+"x2/02|":{"旗舰焕新版 · 前向深度":"gemini335","旗舰焕新版 · 森云":"c02-j2vcde"},
+"x2/02|Ultra 旗舰版":{"旗舰焕新版 · 前向深度":"gemini335","旗舰焕新版 · 森云":"c02-j2vcde"},
+"x2/02|旗舰焕新版":{"旗舰焕新版 · 前向深度":"gemini335","旗舰焕新版 · 森云":"c02-j2vcde"},
+"x2/03|":{"EDU · 原配 PC1":"c03-pzqjkc","两款旗舰 · 基础处理器":"c03-pzqjkc","历史 Ultra · 两套基础主机":"c03-pzqjkc","旗舰开发电脑 PC2":"c03-bgx6gk"},
+"x2/03|EDU":{"EDU · 原配 PC1":"c03-pzqjkc"},
+"x2/03|Ultra 旗舰版":{"历史 Ultra · 两套基础主机":"c03-pzqjkc","旗舰开发电脑 PC2":"c03-bgx6gk"},
+"x2/03|旗舰焕新版":{"两款旗舰 · 基础处理器":"c03-pzqjkc","旗舰开发电脑 PC2":"c03-bgx6gk"},
+"x2/04|":{"旗舰焕新版":"c04-1nvy1mg"},
+"x2/04|旗舰焕新版":{"旗舰焕新版":"c04-1nvy1mg"},
+"x2/05|":{"开发诊断资料 · 风扇状态":"c05-1k26z1i"},
+"x2/06|":{"旗舰开发电脑":"c06-16l3sgc"},
+"x2/06|Ultra 旗舰版":{"旗舰开发电脑":"c06-16l3sgc"},
+"x2/06|旗舰焕新版":{"旗舰开发电脑":"c06-16l3sgc"},
+"x2/07|":{"旗舰焕新版":"c07-1bovevy"},
+"x2/07|Ultra 旗舰版":{"旗舰焕新版":"c07-1bovevy"},
+"x2/07|旗舰焕新版":{"旗舰焕新版":"c07-1bovevy"},
+"x2/08|":{"开发手册":"c08-ir73aj"},
+"x2/09|":{"X2 手册 · 胸、胯独立 IMU":"c09-1uy90ap"},
+"x2/12|":{"旗舰焕新版 · 外设":"c12-zslkmp"},
+"x2/12|EDU":{"旗舰焕新版 · 外设":"c12-zslkmp"},
+"x2/12|Ultra 旗舰版":{"旗舰焕新版 · 外设":"c12-zslkmp"},
+"x2/12|旗舰焕新版":{"旗舰焕新版 · 外设":"c12-zslkmp"},
+"x2/13|":{"OmniHand 灵动款 / 触觉款 · 型号规格":"c13-xaupgs","双旗舰 · 选配 OmniHand 2025 时":"c13-xaupgs"},
+"x2/13|Ultra 旗舰版":{"双旗舰 · 选配 OmniHand 2025 时":"c13-xaupgs"},
+"x2/13|旗舰焕新版":{"双旗舰 · 选配 OmniHand 2025 时":"c13-xaupgs"},
+"x2/16|":{"旗舰焕新版":"c16-zrvavb"},
+"x2/16|旗舰焕新版":{"旗舰焕新版":"c16-zrvavb"},
+"x2/17|":{"开发手册":"c17-4fhn1m"},
+"x2/19|":{"X2 诊断及系列环境规格":"c19-cvrty1"},
+"x2/20|":{"外设电源口":"c20-1upl8g1"},
+"x2/20|EDU":{"外设电源口":"c20-1upl8g1"},
+"x2/20|Ultra 旗舰版":{"外设电源口":"c20-1upl8g1"},
+"x2/20|旗舰焕新版":{"外设电源口":"c20-1upl8g1"},
+"x30/01|":{"宾大 Pro 样机 · 4 × MID-360":"c01-1j2t1kp","标准机 · 前后各两颗":"c01-p2x1zm"},
+"x30/01|宾大 X30 Pro 样机":{"宾大 Pro 样机 · 4 × MID-360":"c01-1j2t1kp"},
+"x30/01|标准本体":{"标准机 · 前后各两颗":"c01-p2x1zm"},
+"x30/03|":{"标准感知主机":"c03-ttul79","标准运控主机":"c03-3kold0","选配导航主机":"c03-21qlo4"},
+"x30/03|标准本体":{"标准感知主机":"c03-ttul79","标准运控主机":"c03-3kold0"},
+"x30/03|选装智能控制器":{"选配导航主机":"c03-21qlo4"},
+"x30/07|":{"运控主机":"c07-15rwncm"},
+"x30/07|标准本体":{"运控主机":"c07-15rwncm"}},
+"nodes":{"g1/angle":{"work":[0,1,2,3,4,5]},
+"g1/c01-124hvbv":{"card":[0,1,2,3,4,5,6]},
+"g1/c02-1aul4gd":{"card":[0,1,2,3,4,5]},
+"g1/c02-70qgsy":{"card":[0,1,2,3,4,5]},
+"g1/c03-1d65zpu":{"work,card":[0,1,2,3,4,5]},
+"g1/c03-1ilo9l1":{"work":[0,1,2,3,4,5]},
+"g1/c03-1kfstux":{"work":[0,1,2,3,4,5]},
+"g1/c03-1xnbrxl":{"work,card":[0,1,2,3,4,5]},
+"g1/c03-rxo8sg":{"work":[0,1,2,3,4,5]},
+"g1/c03-wpaju":{"work":[0,1,2,3,4,5]},
+"g1/c04-1ofg0ef":{"work,card":[0,1,2,3,4]},
+"g1/c04-6bn1lr":{"work,card":[0,1,2,3,4]},
+"g1/c04-hdqh03":{"work,card":[0,1,2,3,4]},
+"g1/c05-9zh5eb":{"work,card":[0,1,2,3,4]},
+"g1/c05-kzi99j":{"work":[0,1,2,3,4]},
+"g1/c06-eemcqp":{"work":[0,1,2,3,4]},
+"g1/c06-yaolf4":{"work,card":[0,1,2,3,4]},
+"g1/c07-1gisyc3":{"work,card":[0,1,2,3,4]},
+"g1/c07-3g40qw":{"work,card":[0,1,2,3,4]},
+"g1/c07-mgnh1m":{"work,card":[0,1,2,3,4]},
+"g1/c08-9frkyf":{"work":[0,1,2,3,4]},
+"g1/c08-hdqh03":{"work,card":[0,1,2,3,4]},
+"g1/c09-1bp7ccy":{"work,card":[0,1,2,3]},
+"g1/c09-g0qypf":{"work,card":[0,1,2,3]},
+"g1/c10-129g9kk":{"work":[0,1,2,3,4,5]},
+"g1/c10-84hfeo":{"work,card":[0,1,2,3,4,5]},
+"g1/c11-1o7k7ii":{"work,card":[0,1,2,3,4,5]},
+"g1/c11-1rodlxw":{"work,card":[0,1,2,3,4,5]},
+"g1/c11-bxyq42":{"work,card":[0,1,2,3,4,5]},
+"g1/c11-dnxiu3":{"work,card":[0,1,2,3,4,5]},
+"g1/c12-142sdmr":{"work,card":[0,1,2,3,4]},
+"g1/c12-3tkq8l":{"work,card":[0,1,2,3,4]},
+"g1/c13-1y3x0nj":{"work":[0,4]},
+"g1/c13-obcl8h":{"work,card":[0,1,2,3,4,5]},
+"g1/c13-yeot61":{"work,card":[0,1,2,3,4,5]},
+"g1/c14-16y98s1":{"work,card":[0,1,2,3,4]},
+"g1/c14-5yspij":{"work":[0,1,2,3,4]},
+"g1/c14-ak3klw":{"work":[0,1,2,3,4]},
+"g1/c14-dt7rol":{"work,card":[0,1,2,3,4]},
+"g1/c14-wawk3l":{"work":[0,1,2,3,4]},
+"g1/c14-yodo6t":{"work,card":[0,1,2,3,4]},
+"g1/c14-z82kww":{"work,card":[0,1,2,3,4]},
+"g1/c15-3vhl2w":{"work,card":[0,1,2,3,4,5]},
+"g1/c15-db85oz":{"work":[0,1,2,3,4,5]},
+"g1/c15-ozpn86":{"work,card":[0,1,2,3,4,5]},
+"g1/c16-3vhl2w":{"work,card":[0,1,2,3,4,5]},
+"g1/c16-zrvavb":{"work":[0,1,2,3,4,5]},
+"g1/c17-142sdmr":{"work,card":[0,1,2,3,4]},
+"g1/c17-15hmyob":{"work":[0,1,2,3,4]},
+"g1/c17-hdqh03":{"work,card":[0,1,2,3,4]},
+"g1/c18-1315bha":{"work,card":[0,1,2,3,4,5]},
+"g1/c18-1ep1zpb":{"work,card":[0,1,2,3,4,5]},
+"g1/c18-1h9m1pi":{"work,card":[0,1,2,3,4,5]},
+"g1/c18-1juzukp":{"work,card":[0,1,2,3,4,5]},
+"g1/c18-m7ozcr":{"work,card":[0,1,2,3,4,5]},
+"g1/c18-tqz045":{"work,card":[0,1,2,3,4,5]},
+"g1/c18-tso445":{"work,card":[0,1,2,3,4,5]},
+"g1/c18-v8it6o":{"work,card":[0,1,2,3,4,5]},
+"g1/c18-w5gcma":{"work":[0,1,2,3,4,5]},
+"g1/c19-1ywfez6":{"work,card":[0,1,2,3,4,5]},
+"g1/c19-wue45l":{"work,card":[0,1,2,3,4,5]},
+"g1/c20-1xkx1ws":{"work":[0,1,2,3,4]},
+"g1/c20-9vlau6":{"work,card":[0,1,2,3,4]},
+"g1/c20-hdqh03":{"work,card":[0,1,2,3,4]},
+"g1/control-ic":{"work":[0,1,2,3,4]},
+"g1/dex3":{"work,install":[0,3]},
+"g1/gate":{"work":[0,1,2,3,4]},
+"g1/monitor":{"work":[0,1,2,3,4,5]},
+"g1/revo2":{"work":[0,5]},
+"g1/tactile":{"work":[0,1,2,3,4,5]},
+"g1/wireless":{"work":[0,1,2,3,4]},
+"go2/angle":{"work":[0,1,2,3,4]},
+"go2/baseband":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/c01-1dsof9w":{"budget,status":[0,1,2,3,4,5]},
+"go2/c01-1tq5k6e":{"card":[0,1,2,3,4,5]},
+"go2/c01-wdsy5u":{"budget,status":[0,1,2,3,4,5]},
+"go2/c02-15mkiqm":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/c02-1aul4gd":{"work,card":[0,1,2,3,4]},
+"go2/c02-4ftdr5":{"work,budget,status":[0,1,2,3,4]},
+"go2/c02-70qgsy":{"work,card":[0,1,2,3,4]},
+"go2/c02-heolb5":{"install,budget,status":[4],"work,budget,status":[1,2,3],"work,install,budget,status":[0]},
+"go2/c03-1891a7o":{"work,budget,status":[0,1,2,3,4]},
+"go2/c03-1d65zpu":{"work,card":[0,1,2,3,4]},
+"go2/c03-1x206hl":{"work,budget,status":[0,1,2,3,4]},
+"go2/c03-1xnbrxl":{"work,card":[0,1,2,3,4]},
+"go2/c03-rim9in":{"work,budget,status":[0,1,2,3,4]},
+"go2/c03-vr5r4e":{"install,budget,status":[1],"work,budget,status":[2,3,4],"work,install,budget,status":[0]},
+"go2/c04-14cvyvc":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/c04-15900bq":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/c04-1d3o8s4":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/c04-hdqh03":{"card":[1,2,3,4],"work,card":[0]},
+"go2/c05-1fscrqs":{"work,card":[0,1,2,3,4]},
+"go2/c05-1rcu4dt":{"work,budget,status":[0,1,2,3,4]},
+"go2/c06-1q5n0wr":{"work,card":[0,1,2,3,4]},
+"go2/c06-aoyfkk":{"work,budget,status":[0,1,2,3,4]},
+"go2/c07-1gisyc3":{"work,card":[0,1,2,3,4]},
+"go2/c07-3g40qw":{"work,card":[0,1,2,3,4]},
+"go2/c07-z6j2fv":{"work,card":[0,1,2,3,4]},
+"go2/c08-b0vnka":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/c08-hdqh03":{"work,card":[0,1,2,3,4]},
+"go2/c09-13vfwql":{"work,card":[0,1,2,3,4]},
+"go2/c09-1kyntec":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/c10-1a1q24n":{"work,install":[0]},
+"go2/c10-1wuub2":{"work,budget":[0,1,2,3,4]},
+"go2/c10-4qssgs":{"work":[0,4]},
+"go2/c10-tsh9yx":{"work,card":[0,1,2,3,4]},
+"go2/c11-1o7k7ii":{"work,card":[0,1,2,3,4]},
+"go2/c11-1rodlxw":{"work,card":[0,1,2,3,4]},
+"go2/c11-7betyl":{"work,card":[1,2,3,4],"work,install,card":[0]},
+"go2/c11-dnxiu3":{"work,card":[0,1,2,3,4]},
+"go2/c12-12b8a7l":{"work,card":[0,1,2,3,4]},
+"go2/c12-142sdmr":{"work,card":[0,1,2,3,4]},
+"go2/c12-1hcoel9":{"work,budget,status":[0,1,2,3,4]},
+"go2/c12-1p2zu4c":{"work,budget,status":[0,1,2,3,4]},
+"go2/c13-1mlw6g3":{"budget":[1,2,3,5],"install,budget":[0,4]},
+"go2/c14-16n2g0s":{"work,budget,status":[0,1,2,3,4]},
+"go2/c14-1m3hm3w":{"work,card":[0,1,2,3,4]},
+"go2/c14-gfeyyw":{"work,card":[0,1,2,3,4]},
+"go2/c14-z82kww":{"work,card":[0,1,2,3,4]},
+"go2/c15-1pl5tst":{"work,card":[0,1,2,3,4]},
+"go2/c15-3vhl2w":{"work,card":[0,1,2,3,4]},
+"go2/c15-sdbex":{"work,budget,status":[0,1,2,3,4]},
+"go2/c16-3vhl2w":{"work,card":[0,1,2,3,4]},
+"go2/c16-7gti77":{"work,budget,status":[0,1,2,3,4]},
+"go2/c17-142sdmr":{"work,card":[0,1,2,3,4]},
+"go2/c17-1gxcyhc":{"work,budget,status":[0,1,2,3,4]},
+"go2/c17-51i44c":{"work,budget,status":[0,1,2,3,4]},
+"go2/c17-hdqh03":{"work,card":[0,1,2,3,4]},
+"go2/c18-1315bha":{"work,card":[0,1,2,3,4]},
+"go2/c18-1ep1zpb":{"work,card":[0,1,2,3,4]},
+"go2/c18-1h9m1pi":{"work,card":[0,1,2,3,4]},
+"go2/c18-1juzukp":{"work,card":[0,1,2,3,4]},
+"go2/c18-m7ozcr":{"work,card":[0,1,2,3,4]},
+"go2/c18-tqz045":{"work,card":[0,1,2,3,4]},
+"go2/c18-tso445":{"work,card":[0,1,2,3,4]},
+"go2/c18-v8it6o":{"work,card":[0,1,2,3,4]},
+"go2/c18-wqsioa":{"work,budget,status":[0,1,2,3,4]},
+"go2/c19-1vl6cwa":{"work,card":[0,1,2,3,4]},
+"go2/c19-1xxq076":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/c19-qsind5":{"work,budget,status":[0,1,2,3,4]},
+"go2/c20-1xjefll":{"work,budget,status":[0,1,2,3,4]},
+"go2/c20-9vlau6":{"work,card":[0,1,2,3,4]},
+"go2/c20-hdqh03":{"work,card":[0,1,2,3,4]},
+"go2/cQ01-15cu8yy":{"work,budget,status":[0,1,2,3,4]},
+"go2/cQ01-1m1f077":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/cQ01-1phcj80":{"work,card":[0,1,2,3,4]},
+"go2/cQ02-my2mne":{"work,card":[0,1,2,3,4]},
+"go2/cQ02-st2fgt":{"budget,status":[4],"work,budget,status":[1,2,3],"work,install,budget,status":[0]},
+"go2/control-ic":{"work":[0,1,2,3,4]},
+"go2/ec20":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/gate":{"work":[0,1,2,3,4]},
+"go2/iss":{"budget,status":[0,1,2,3,4,5]},
+"go2/l2":{"budget,status":[0,1,2,3,4,5]},
+"go2/l2-imu":{"budget,status":[0,1,2,3,4,5]},
+"go2/monitor":{"work":[0,1,2,3,4]},
+"go2/ram":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/rf":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"go2/wifi":{"budget,status":[1,2,3,4],"work,budget,status":[0]},
+"s2/c01-1h9lfoe":{"work,card":[0,1,2]},
+"s2/c01-1ohkscj":{"work,budget,status":[0,1,2]},
+"s2/c02-12o8agw":{"budget,status":[0,1],"work,budget,status":[2]},
+"s2/c02-pbaziv":{"budget,status":[0,2],"work,budget,status":[1]},
+"s2/c02-sq68s1":{"budget,status":[0,1],"work,budget,status":[2]},
+"s2/c02-tb56fq":{"budget,status":[0,1,2]},
+"s2/c03-119jyn6":{"budget,status":[0,2,3],"work,budget,status":[1]},
+"s2/c03-153f458":{"work,card":[0,1,2,3]},
+"s2/c03-19qp3vh":{"work,budget,status":[0,1,2,3]},
+"s2/c03-1q44r7n":{"work,budget,status":[0,1,2,3]},
+"s2/c04-1izlgiy":{"card":[0,1,2]},
+"s2/c04-4pjk7m":{"budget,status":[0,2],"work,budget,status":[1]},
+"s2/c05-1j6t651":{"work,card":[0,1,2]},
+"s2/c05-1ybbi9c":{"work,budget,status":[0,1,2]},
+"s2/c06-1m8uzsg":{"work,card":[0,1,2]},
+"s2/c06-1vpremm":{"work,budget,status":[0,1,2]},
+"s2/c06-1y9cqjt":{"work,card":[0,1,2]},
+"s2/c07-1o8jdqa":{"card":[0,1,2]},
+"s2/c07-h122i":{"budget,status":[0],"work,budget,status":[1,2]},
+"s2/c08-7oilid":{"work,card":[0,1,2]},
+"s2/c08-gkqku1":{"work,budget,status":[0,1,2]},
+"s2/c09-18h26yw":{"work,budget,status":[0,1,2]},
+"s2/c09-1csn4ag":{"work,budget,status":[0,1,2]},
+"s2/c09-1ptwzva":{"work,card":[0,1,2]},
+"s2/c10-1ah2d95":{"work,card":[0,1,2]},
+"s2/c10-1lu94os":{"work,budget,status":[0,1,2]},
+"s2/c10-8tcjn8":{"work,card":[0,1,2]},
+"s2/c11-2x42l4":{"work,card":[0,1,2]},
+"s2/c11-pn0aax":{"work,card":[0,1,2]},
+"s2/c12-1b14b7y":{"work,card":[0,1,2]},
+"s2/c12-1h01zjo":{"work,budget,status":[0,1,2]},
+"s2/c12-1x56cnu":{"work,budget,status":[0,1,2]},
+"s2/c12-pkbtlr":{"work,card":[0,1,2]},
+"s2/c13-12jn7ms":{"work,card":[0,1,2]},
+"s2/c13-1ikgwmq":{"work,budget,status":[0,1,2]},
+"s2/c13-56xryw":{"work,budget,status":[0,1,2]},
+"s2/c14-12gwxk4":{"budget,status":[0,1,2]},
+"s2/c14-156a34i":{"card":[0,1,2]},
+"s2/c14-178uqbg":{"budget,status":[0,1,2]},
+"s2/c14-1bxxlji":{"card":[0,1,2]},
+"s2/c14-1z0moxh":{"budget,status":[0,1,2]},
+"s2/c14-5hr4hb":{"card":[0,1,2]},
+"s2/c14-bgmoa4":{"card":[0,1,2]},
+"s2/c14-sl6z2w":{"card":[0,1,2]},
+"s2/c15-1pq5m6q":{"card":[0,1,2]},
+"s2/c15-hqlahu":{"work,budget,status":[0,1,2]},
+"s2/c15-kcnucf":{"work,budget,status":[0,1,2]},
+"s2/c16-a4i0d1":{"work,card":[0,1,2]},
+"s2/c16-agukpz":{"work,card":[0,1,2]},
+"s2/c17-14mf7y2":{"budget,status":[1],"work,budget,status":[0,2]},
+"s2/c17-16bri1j":{"work,card":[0,1,2]},
+"s2/c18-1l1ma9y":{"work,card":[0,1,2]},
+"s2/c18-hwe1oq":{"work,budget,status":[0,1,2]},
+"s2/c18-ls9fpp":{"work,budget,status":[0,1,2]},
+"s2/c19-17j2s40":{"work,card":[0,1,2]},
+"s2/c19-187k107":{"work,budget,status":[0,1,2]},
+"s2/c20-115c81s":{"work,card":[0,1,2]},
+"s2/c20-18m0dbu":{"budget,status":[1],"work,budget,status":[0,2]},
+"s2/c20-9fnmpd":{"work,card":[0,1,2]},
+"x2/c01-emglqw":{"work,budget":[3],"work,budget,status":[0,1,2]},
+"x2/c01-vwwm2l":{"work,budget":[3],"work,budget,status":[0,1,2]},
+"x2/c02-19r503l":{"work,budget":[3],"work,budget,status":[0,1,2]},
+"x2/c02-1sim8nm":{"budget":[3],"budget,status":[0,1,2]},
+"x2/c02-j2vcde":{"work,budget":[3],"work,budget,status":[0,1,2]},
+"x2/c03-1kfgf9j":{"budget,status":[3],"install,budget,status":[0],"work,budget,status":[2],"work,install,budget,status":[1]},
+"x2/c03-1uite3z":{"budget,status":[0,1,2,3]},
+"x2/c03-1vs79s2":{"card":[0,1,2,3]},
+"x2/c03-bgx6gk":{"budget,status":[0,3],"work,budget,status":[1,2]},
+"x2/c03-pzqjkc":{"install,budget,status":[0],"work,budget,status":[2,3],"work,install,budget,status":[1]},
+"x2/c04-1nvy1mg":{"work,budget,status":[0,1,2,3]},
+"x2/c04-cok4cw":{"work,card":[0,1,2,3]},
+"x2/c05-1k26z1i":{"work,budget,status":[0,1,2,3]},
+"x2/c05-1xynkiw":{"work,card":[0,1,2,3]},
+"x2/c06-16l3sgc":{"work,budget,status":[0,1,2,3]},
+"x2/c06-1jedjiw":{"work,budget,status":[0,1,2,3]},
+"x2/c07-1a63xp2":{"budget,status":[0,1,2,3]},
+"x2/c07-1bovevy":{"budget,status":[3],"install,budget,status":[0],"work,budget,status":[2],"work,install,budget,status":[1]},
+"x2/c07-1n2z47y":{"budget,status":[0],"work,budget,status":[1,2,3]},
+"x2/c07-1p54ryf":{"card":[0,1,2,3]},
+"x2/c07-1qq7ikx":{"install,budget,status":[0],"work,budget,status":[2,3],"work,install,budget,status":[1]},
+"x2/c08-161lulx":{"card":[0,1,2,3]},
+"x2/c08-4dvd4s":{"card":[0,1,2,3]},
+"x2/c08-ir73aj":{"budget,status":[0,1,2,3]},
+"x2/c09-1i3bdj4":{"budget,status":[0,1,2,3]},
+"x2/c09-1t0lqby":{"card":[0,1,2,3]},
+"x2/c09-1uy90ap":{"budget,status":[0,1,2,3]},
+"x2/c10-1exopt8":{"card":[0,1,2,3]},
+"x2/c10-1slbsvq":{"budget,status":[0,1],"work,budget,status":[2,3]},
+"x2/c10-67tg93":{"card":[0,1,2,3]},
+"x2/c11-1dswcsr":{"budget":[0,1,2,3]},
+"x2/c11-tolczs":{"card":[0,1,2,3]},
+"x2/c12-m9lx61":{"budget,status":[1,2,3],"work,budget,status":[0]},
+"x2/c12-zslkmp":{"budget,status":[1,2,3],"work,budget,status":[0]},
+"x2/c13-1c8v39":{"budget":[1],"budget,status":[3],"work,budget":[2],"work,budget,status":[0]},
+"x2/c13-2uuzkd":{"work,budget":[1,2],"work,budget,status":[0,3]},
+"x2/c13-b481ih":{"work,card":[0,1,2,3]},
+"x2/c13-xaupgs":{"budget":[1],"work,budget":[2],"work,budget,status":[0,3]},
+"x2/c14-1htzmq":{"work,card":[0,1,2,3]},
+"x2/c14-1xmx5jg":{"work,card":[0,1,2,3]},
+"x2/c14-1z0moxh":{"work,card":[0,1,2,3]},
+"x2/c14-x8xos0":{"work,card":[0,1,2,3]},
+"x2/c15-1d8vnoy":{"work,card":[0,1,2,3]},
+"x2/c15-1pn8oe3":{"work,card":[0,1,2,3]},
+"x2/c15-ntgnb8":{"budget,status":[3],"work,budget,status":[0,1,2]},
+"x2/c15-p7rw9h":{"work,budget,status":[0,1,2,3]},
+"x2/c16-pwpzra":{"budget,status":[1,3],"work,budget,status":[0,2]},
+"x2/c16-zrvavb":{"work,budget,status":[0,1,2,3]},
+"x2/c17-4fhn1m":{"budget,status":[1,2,3],"work,budget,status":[0]},
+"x2/c17-felh1u":{"work,card":[0,1,2,3]},
+"x2/c18-1dulrvf":{"work,card":[0,1,2,3]},
+"x2/c18-1sfwgsq":{"work,budget,status":[0,1,2,3]},
+"x2/c18-1wt6mc0":{"work,budget,status":[0,1,2,3]},
+"x2/c19-cvrty1":{"budget,status":[0,1,2,3]},
+"x2/c19-qxr149":{"budget,status":[0,1,2,3]},
+"x2/c20-10l9jxy":{"card":[0,1,2,3]},
+"x2/c20-1upl8g1":{"budget,status":[0,1,3],"work,budget,status":[2]},
+"x2/c20-foewva":{"card":[0,1,2,3]},
+"x2/c20-ix2s0f":{"budget,status":[0,1,3],"work,budget,status":[2]},
+"x2/gemini335":{"work,budget":[3],"work,budget,status":[0,1,2]},
+"x2/mx6800":{"work,budget":[3],"work,budget,status":[0,1,2]},
+"x30/c01-124gy7o":{"budget,status":[0,1,2,3]},
+"x30/c01-1j2t1kp":{"budget,status":[0,1,2,3]},
+"x30/c01-js9cjw":{"card":[0,1,2,3]},
+"x30/c01-p2x1zm":{"budget,status":[0,2,3],"work,budget,status":[1]},
+"x30/c02-1n1bbbw":{"work,card":[0,1,2,3]},
+"x30/c02-buf03l":{"card":[0,1,2,3]},
+"x30/c03-10c10j9":{"budget,status":[0,1,2],"work,budget,status":[3]},
+"x30/c03-1uite3z":{"budget,status":[0,1,2,3]},
+"x30/c03-21qlo4":{"budget,status":[0,1,3],"work,budget,status":[2]},
+"x30/c03-3kold0":{"budget,status":[0,3],"work,budget,status":[1,2]},
+"x30/c03-l3rcaa":{"budget,status":[0,1,2,3]},
+"x30/c03-ttul79":{"budget,status":[0,3],"work,budget,status":[1,2]},
+"x30/c04-buf03l":{"card":[0,1,2,3]},
+"x30/c04-yht5n5":{"work,budget,status":[0,1,2,3]},
+"x30/c05-1fhpira":{"work,budget,status":[0,1,2,3]},
+"x30/c05-buf03l":{"card":[0,1,2,3]},
+"x30/c06-8u28hd":{"work,card":[0,1,2,3]},
+"x30/c06-buf03l":{"card":[0,1,2,3]},
+"x30/c07-15rwncm":{"budget,status":[2],"work,budget,status":[0,1,3]},
+"x30/c07-916f7u":{"work,budget,status":[0,1,2,3]},
+"x30/c08-buf03l":{"card":[0,1,2,3]},
+"x30/c09-buf03l":{"card":[0,1,2,3]},
+"x30/c10-2iv5to":{"work,card":[0,1,2,3]},
+"x30/c10-buf03l":{"card":[0,1,2,3]},
+"x30/c11-buf03l":{"card":[0,1,2,3]},
+"x30/c11-g9kyea":{"work,card":[0,1,2,3]},
+"x30/c12-buf03l":{"card":[0,1,2,3]},
+"x30/c13-aptes5":{"work,card":[0,1,2,3]},
+"x30/c14-13zz40c":{"card":[0,1,2,3]},
+"x30/c14-1ih6mkw":{"card":[0,1,2,3]},
+"x30/c14-1pmd49j":{"budget,status":[0,2,3],"work,budget,status":[1]},
+"x30/c14-8l7t2e":{"card":[0,1,2,3]},
+"x30/c14-dx1h49":{"card":[0,1,2,3]},
+"x30/c14-nxksz4":{"card":[0,1,2,3]},
+"x30/c14-w7orq7":{"card":[0,1,2,3]},
+"x30/c15-3zcnr6":{"work,card":[0,1,2,3]},
+"x30/c15-4if1qf":{"work,card":[0,1,2,3]},
+"x30/c15-60psr":{"work,card":[0,1,2,3]},
+"x30/c15-av123k":{"work,card":[0,1,2,3]},
+"x30/c15-buf03l":{"card":[0,1,2,3]},
+"x30/c15-ljrxw8":{"work,card":[0,1,2,3]},
+"x30/c16-buf03l":{"card":[0,1,2,3]},
+"x30/c17-18gppco":{"work,card":[0,1,2,3]},
+"x30/c17-buf03l":{"card":[0,1,2,3]},
+"x30/c18-1b0zslz":{"work,budget,status":[0,1,2,3]},
+"x30/c18-1cf2l2q":{"work,card":[0,1,2,3]},
+"x30/c18-1o2x8du":{"work,card":[0,1,2,3]},
+"x30/c18-buf03l":{"card":[0,1,2,3]},
+"x30/c18-gq1ge6":{"work,card":[0,1,2,3]},
+"x30/c18-skyajw":{"work,budget,status":[0,1,2,3]},
+"x30/c18-trs5k5":{"work,card":[0,1,2,3]},
+"x30/c19-buf03l":{"card":[0,1,2,3]},
+"x30/c19-oqlghh":{"work,budget,status":[0,1,2,3]},
+"x30/c19-tfdnip":{"work,budget,status":[0,1,2,3]},
+"x30/c20-buf03l":{"card":[0,1,2,3]},
+"x30/cQ01-buf03l":{"card":[0,1,2,3]},
+"x30/cQ01-gwee7c":{"work,budget,status":[0,1,2,3]},
+"x30/cQ02-1go24ly":{"work,budget,status":[0,1,2,3]},
+"x30/cQ02-buf03l":{"card":[0,1,2,3]}},
+"specs":{"g1-1":["joint","#/g1/14?node=joint"],"g1-10":["c13-1y3x0nj","#/g1/13?node=c13-1y3x0nj"],"g1-11":["revo2","#/g1/13?node=revo2"],"g1-13":["mid360","#/g1/01?node=mid360"],"g1-14":["mid360","#/g1/01?node=mid360"],"g1-15":["d435i","#/g1/02?node=d435i"],"g1-17":["c03-rxo8sg","#/g1/03?node=c03-rxo8sg"],"g1-18":["c03-wpaju","#/g1/03?node=c03-wpaju"],"g1-19":["c06-eemcqp","#/g1/06?node=c06-eemcqp"],"g1-2":["joint","#/g1/14?node=joint"],"g1-20":["c03-1kfstux","#/g1/03?node=c03-1kfstux"],"g1-21":["p20","#/g1/20"],"g1-22":["c05-kzi99j","#/g1/05?node=c05-kzi99j"],"g1-23":["c05-kzi99j","#/g1/05?node=c05-kzi99j"],"g1-24":["p07","#/g1/07"],"g1-26":["c10-129g9kk","#/g1/10?node=c10-129g9kk"],"g1-28":["p12","#/g1/12"],"g1-29":["c14-wawk3l","#/g1/14?node=c14-wawk3l"],"g1-3":["p18","#/g1/18"],"g1-30":["c14-ak3klw","#/g1/14?node=c14-ak3klw"],"g1-31":["c15-db85oz","#/g1/15?node=c15-db85oz"],"g1-32":["p17","#/g1/17"],"g1-33":["c18-w5gcma","#/g1/18?node=c18-w5gcma"],"g1-34":["c19-wue45l","#/g1/19?node=c19-wue45l"],"g1-35":["c19-wue45l","#/g1/19?node=c19-wue45l"],"g1-36":["c20-1xkx1ws","#/g1/20?node=c20-1xkx1ws"],"g1-37":["camera-audio","#/g1/01?node=camera-audio"],"g1-38":["speaker","#/g1/01?node=speaker"],"g1-39":["remote","#/g1/07?node=remote"],"g1-4":["joint","#/g1/14?node=joint"],"g1-40":["joint","#/g1/14?node=joint"],"g1-41":["joint","#/g1/14?node=joint"],"g1-42":["p13","#/g1/13"],"g1-43":["c14-wawk3l","#/g1/14?node=c14-wawk3l"],"g1-45":["c09-1bp7ccy","#/g1/09?node=c09-1bp7ccy"],"g1-5":["joint","#/g1/14?node=joint"],"g1-6":["p18","#/g1/18"],"g1-7":["p15","#/g1/15"],"g1-8":["accessories","#/g1/13?node=accessories"],"g1-9":["dex3","#/g1/13?node=dex3"]}};
+
+// The presentation layer never mutates a research record, route tree or source.
+const ResearchReading = (() => {
+  const all=(root,sel)=>Array.from(root.querySelectorAll(sel));
+  const text=e=>e?.textContent.trim().replace(/\s+/g,' ')||'';
+  const same=(a,b)=>!!text(a)&&text(a).replace(/\s/g,'')===text(b).replace(/\s/g,'');
+  const key=a=>JSON.stringify([a.getAttribute('href'),a.title,text(a)]);
+  const refs=e=>all(e,'a[href^="http"]').map(key);
+  function word(zh,en){window.ATLAS_EN[zh]=en;return zh}
+  function tag(name,cls='',title=''){
+    const e=document.createElement(name);if(cls)e.className=cls;if(title)e.textContent=title;return e;
+  }
+  function link(href,zh,en){
+    const a=tag('a','rr-link',word(zh,en));a.href=href;return a;
+  }
+  function disclosure(zh,en){
+    const box=tag('details','rr-note');
+    box.append(tag('summary','',word(zh,en)));return box;
+  }
+  function scroll(e){
+    if(!e)return;
+    for(let p=e.parentElement;p;p=p.parentElement)if(p.matches('details'))p.open=true;
+    if(!e.matches('summary,a,button'))e.tabIndex=-1;
+    e.focus({preventScroll:true});e.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  function jump(dest,zh,en){
+    const b=tag('button','rr-link',word(zh,en));b.type='button';b.addEventListener('click',()=>scroll(dest));return b;
+  }
+  function matches(m,id,cfg){
+    const info=ReadingMatches.nodes[m+'/'+id], n=DepthAtlas.tree(m).get(id);
+    if(!info||!n)return [];
+    const index=cfg?db.records[m][n.p].variants.findIndex(v=>v.label===cfg)+1:0;
+    if(cfg&&!index)return [];
+    return (Object.keys(info).find(k=>info[k].includes(index))||'').split(',');
+  }
+  function directEvidence(root){
+    // Match the review's complete body only, never a fragment, header or caption.
+    const reviews=all(root,':scope > [data-review-card]');
+    for(const review of reviews){
+      const original=review.querySelector(':scope > p');
+      if(!original||!text(original))continue;
+      const hits=all(root,':scope > p:not([class])').filter(p=>!p.attributes.length&&!p.childElementCount&&text(p)===text(original));
+      if(hits.length!==1||reviews.length!==1)continue;
+      const paragraph=hits[0], after=paragraph.nextElementSibling;
+      if(after?.matches('.refs')){
+        // Only consolidate identical citations against the same card. Keep distinct
+        // title/locator metadata and preserve the order of every claim group.
+        const present=new Set(refs(review));
+        const anchors=all(after,'a');
+        const marker=after.querySelector('strong');
+        if(!anchors.length||after.querySelector('small,button,details')||(marker&&text(marker)!=='本条资料出处'))continue;
+        const extra=anchors.filter(a=>!present.has(key(a)));
+        if(extra.length){
+          const row=tag('div','refs rr-extra');
+          row.append(tag('strong','',word('补充出处与定位','Additional sources and locators')),' ');
+          extra.forEach(a=>row.append(a,' '));review.append(row);
+        }
+        after.remove();
+      }
+      paragraph.remove();
+    }
+    for(const review of reviews){
+      const groups=all(review,'[data-claim-group]');
+      if(groups.length<2)continue;
+      const body=text(review.querySelector(':scope > p')).replace(/\s/g,'');
+      for(const group of groups){
+        const label=group.querySelector('small'), parts=label&&all(label,':scope > span');
+        if(!parts||parts.length<2)continue;
+        const claim=parts.at(-1),sentence=text(claim).replace(/\s/g,'');
+        if(!sentence||body.split(sentence).length!==2)continue;
+        const toggle=tag('details','rr-claim');
+        const head=tag('summary');head.append(parts[0]);
+        toggle.append(head,claim);label.replaceChildren(toggle);
+        if(parts.length>2)label.append(' · ',...parts.slice(1,-1));
+      }
+    }
+  }
+  const costLabels={
+    '01':['查看激光雷达成本估算','View LiDAR cost estimates'],
+    '02':['查看相机成本估算','View camera cost estimates'],
+    '03':['查看计算模组成本估算','View compute module costs'],
+    '06':['查看存储模块成本估算','View storage costs'],
+    '10':['查看电池组件成本估算','View battery pack costs']
+  };
+  function routeTo(m,p,cfg,section){
+    const q=new URLSearchParams({section});
+    if(cfg&&acceptsViewConfig(m,p,null,cfg))q.set('viewcfg',cfg);
+    else if(cfg)q.set('allfrom',cfg);
+    return hashFor('#/'+m+'/'+p,q);
+  }
+  function costLink(m,p,cfg,custom){
+    return link(routeTo(m,p,cfg,'cost'),...(custom||(m==='g1'&&costLabels[p])||['查看 '+p+' 号成本依据','View cost basis for '+p]));
+  }
+  function basePrices(root,p,base){
+    const fold=base.querySelector('details[data-cap-open="bom-source"]');
+    if(!fold)return;
+    const outside=new Set(refs(base.querySelector(':scope > .refs')||tag('span')));
+    for(const a of all(fold,'a'))if(outside.has(key(a)))a.remove();
+    const dl=fold.querySelector('dl'), items=dl&&all(dl,'dt');
+    if(items?.length===1&&text(base.querySelector('strong')).includes(text(dl.querySelector('dd')))){
+      const label=base.querySelector('small');
+      label.append(' · ',items[0].textContent);
+      dl.remove();
+    }else if(items?.length>1){
+      // Show breakdown exactly once, using the original, unrounded rows.
+      const notes={
+        '03':['整张主板估算 1,415 元，另有 60 元归 06、900 元未拆。','Board estimate CNY 1,415, including CNY 60 in 06 and CNY 900 unallocated.'],
+        '18':['关节内部的结构与辅材另列 3,900 元。','Joint structures and consumables are listed separately at CNY 3,900.'],
+        '20':['以下均为单机分项。','All items below are per robot.']
+      };
+      const note=base.querySelector(':scope > p');
+      if(notes[p])note.textContent=word(...notes[p]);else if(p==='12')note.remove();
+      base.querySelector('strong').after(dl);dl.classList.add('rr-lines');
+    }
+    if(!fold.querySelector('a,dl,table,p'))fold.remove();
+    if(p==='01'){
+      base.querySelector('small').textContent=word('MID-360 · 基础版样机 · 23 自由度','MID-360 · base unit · 23 DoF');
+      base.querySelector('p').textContent=word('按整颗雷达估算，整机硬件成本为 ¥41,574。发射、接收与惯性器件未拆价。','Per complete LiDAR against CNY 41,574 in hardware. No separate estimates for emitter, receiver or inertial devices.');
+      const edu=root.querySelector('.edu-part[data-cost-key="01"]');
+      if(edu){
+        const note=edu.querySelector('p'),price=text(note).match(/[\d,]+[–-][\d,]+/);
+        if(price){
+          note.before(tag('strong','',word('US$'+price[0]+' / 颗','US$'+price[0]+' per unit')));
+          note.textContent=word('每台按一颗 MID-360 估算。','Model assumes one MID-360 per robot.');
+        }
+        edu.after(tag('p','rr-status',word('JT128 · 春晚演出用机，成本待核。','JT128 · Gala performance unit only. Cost unverified.')));
+      }
+    }
+    if(p==='03'){
+      base.querySelector('p').append(' ',word('原表简写 3588，拆解正文列 RK3588S。8 GB 为两颗各 4 GB 的合计，未列单颗采购价。','The table abbreviates 3588. The teardown identifies RK3588S. The 8 GB total covers two 4 GB packages without a per-package price.'));
+    }
+    if(p==='02'){
+      base.querySelector('small').textContent=word('D435i · 基础版样机 · 单台成本','D435i · base teardown · cost per robot');
+    }
+    if(p==='11')base.querySelector('p').textContent=word('13 串表示电气连接，单颗采购价待核。','13S describes the electrical connection. The per-cell purchase price is unverified.');
+    const shared={
+      '08':['04','外部接口与通信和 04 合计，运控接口未单列。','Shared with 04. No separate motion-control interface price.'],
+      '11':['10','电芯随电池与供电总成估算，未列单颗价格。','Cells are included in the battery and power estimate. No separate per-cell price.'],
+      '12':['10','配电板与电压转换模块计入电池与供电合计，未单列。','Distribution and voltage conversion are included in the battery and power estimate.']
+    }[p];
+    const edu=root.querySelector('.edu-part');
+    if(shared&&edu){
+      const [dest,zh,en]=shared, t=edu.querySelector('p');
+      t.textContent=word(zh,en);
+      t.append(' ',costLink('g1',dest,new URLSearchParams(location.hash.split('?')[1]).get('viewcfg'),['查看 '+dest+' 号合计','View combined estimate in '+dest]));
+    }
+    for(const price of all(root,'.bom-row-price'))price.remove();
+  }
+  function costs(root,m,p,id,cfg,numbered,flags){
+    const base=root.querySelector(':scope > [data-bom]'),edu=root.querySelector(':scope > .edu-part');
+    const study=root.querySelector(':scope > [data-study-part]');
+    if(numbered){
+      if(base&&m==='g1')basePrices(root,p,base);
+      if(study){
+        const box={
+          compute:['控制器与 AI 芯片','Controllers and AI chips','03 / 07'],
+          servo:['伺服系统','Servo system','15 / 16 / 17'],
+          structure:['结构件、电池与线束','Structures, battery and wiring','10 / 18 / 20']
+        }[study.dataset.studyPart];
+        const note=study.querySelector('p'), amount=text(note).match(/[\d.]+万–[\d.]+万元/);
+        if(box&&amount){
+          const [zh,en,n]=box;
+          const dollars=amount[0].match(/[\d.]+/g).map(x=>(Number(x)*10000).toLocaleString('en-US')).join('–');
+          note.textContent=word(zh+' · '+n+' 合计约 '+amount[0]+'/台，单项未拆。',en+' · '+n+' combined, approx. CNY '+dollars+' per robot. No item split.');
+        }
+      }
+      const first=root.querySelector(':scope > .bom-part');
+      if(first)first.dataset.readingTarget='cost';
+      return;
+    }
+    if(m==='g1'&&base){
+      if(id==='audio'){
+        const fold=base.querySelector('details');
+        if(fold&&refs(fold).every(r=>refs(base.querySelector('.refs')).includes(r)))fold.remove();
+        return;
+      }
+      const dest={
+        mid360:'01','c01-dn2dro':'01',d435i:'02','c03-rxo8sg':'03','c03-wpaju':'03',
+        'c03-1ilo9l1':'06','c03-1kfstux':'03','c06-eemcqp':'06','c10-129g9kk':'10',
+        'c15-db85oz':'15','c16-zrvavb':'16','c18-w5gcma':'18','c20-1xkx1ws':'20'
+      }[id];
+      if(dest){
+        const box=tag('div','rr-return');
+        box.append(costLink(m,dest,cfg));
+        if(id==='c06-eemcqp')box.prepend(tag('span','',word('内部 NAND 未拆价。','No separate NAND price.')));
+        if(id==='c03-1ilo9l1')box.prepend(tag('span','',word('64 GB 闪存计入 06。','64 GB flash is counted in 06.')));
+        if(id==='c03-1kfstux'){
+          box.prepend(tag('span','',word('基础版不含 EDU 升级。','The base BOM excludes EDU upgrades.')));
+          const a=base.querySelector('a');if(a)box.append(a);
+        }
+        root.querySelector('.depth-top').after(box);base.remove();edu?.remove();
+      }else if(DepthAtlas.tree(m).get(id)?.parent){
+        const note=base.querySelector('p');
+        if(id==='mid-imu')note.textContent=word('随 MID-360 计价，惯性芯片单价未拆。','Included in MID-360. No separate inertial chip price.');
+        if(note&&!/[\d,]+ 元/.test(text(note))){
+          base.classList.add('rr-compact');
+          base.querySelector('small')?.remove();
+          const fold=base.querySelector('details');
+          if(fold)fold.replaceWith(...all(fold,'a'));
+        }
+      }
+    }
+    if(m==='go2'&&['c10-1a1q24n','c10-4qssgs'].includes(id)){
+      const price=root.querySelector(':scope > .bom-part');
+      if(price&&text(price).includes('BT2-06')){
+        price.replaceWith(costLink(m,'10',cfg,['查看替换电池包零售价','View replacement battery retail prices']));
+      }
+    }
+    const fold=root.querySelector(':scope > [data-cap-open="bom-component-cost"]');
+    if(!fold||!flags.includes('budget'))return;
+    const [basis,status,extra]=all(fold,':scope > p');
+    const sources=fold.querySelector(':scope > .refs');
+    const block=tag('div','rr-budget');
+    block.append(costLink(m,p,cfg));
+    if(!flags.includes('status'))block.prepend(status);
+    if(extra){
+      const end=extra.nextElementSibling;
+      block.append(extra);if(end)block.append(end);
+    }
+    // Some source URLs are configuration-specific. Keep the full original set locally.
+    if(sources){
+      const more=disclosure('本项出处','Sources for this item');
+      more.append(sources);block.append(more);
+    }
+    fold.replaceWith(block);
+  }
+
+
+  function numberedEvidence(root,m,p,cfg){
+    const summary=root.querySelector(':scope > .summary');
+    const work=all(root,':scope > .work > p');
+    const upstream=all(root,'.upstream-evidence > dl > dd');
+    if(same(upstream[0],summary)&&!upstream[0].children.length)
+      upstream[0].replaceChildren(jump(summary,'查看本页总成结论','See assembly findings above'));
+    for(const row of upstream){
+      const target=work.find(e=>same(e,row));
+      if(target&&!row.children.length)row.replaceChildren(jump(target,'查看本页分工说明','See manufacturing responsibilities'));
+    }
+    const primary=root.querySelector('.candidate-sources');
+    const other=root.querySelector('[data-cap-open="review-scope"] .refs');
+    if(primary&&other&&refs(primary).length&&JSON.stringify(refs(primary))===JSON.stringify(refs(other))&&!other.querySelector('strong,small')){
+      other.replaceChildren(jump(primary,'同上方摘要依据','See the summary sources above'));
+    }
+    for(const panel of all(root,'details.sup[data-evidence]')){
+      const id=panel.dataset.evidence;
+      const review=panel.querySelector(':scope > [data-review-card]');
+      if(!review||!matches(m,id,cfg).includes('card'))continue;
+      const dest=panel.querySelector('a[data-object-link]');
+      if(!dest||dest.dataset.objectLink!==id){
+        const copy=panel.querySelector('[data-copy-evidence]');
+        if(!copy||new URLSearchParams(copy.dataset.copyEvidence.split('?')[1]).get('node')!==id)continue;
+        copy.before(link(copy.dataset.copyEvidence+'&section=heading','查看本条证据详情','View evidence details'),' ');
+      }
+      // The drawer already renders the finding outside the full linked review.
+      const sentence=review.querySelector('p'), plain=all(panel,':scope > p');
+      const label=review.querySelector('small.scope');
+      if(label)review.before(label);
+      if(sentence&&!plain.some(a=>same(a,sentence))){
+        const note=disclosure('核验原文','Reviewed wording');
+        note.append(sentence);review.before(note);
+      }
+      review.remove();
+    }
+    // Only abbreviate reviewed, unambiguous identities. Never change tickers.
+    const firms=[
+      ['览沃科技有限公司（Livox）','览沃科技（Livox）','Livox'],
+      ['瑞芯微电子股份有限公司','瑞芯微','Rockchip'],
+      ['深圳佰维存储科技股份有限公司','佰维存储','BIWIN'],
+      ['深圳市江波龙电子股份有限公司','江波龙','Longsys'],
+      ['宇树科技股份有限公司','宇树科技','Unitree'],
+      ['深圳市优必选科技股份有限公司','优必选','UBTECH'],
+      ['奥比中光科技集团股份有限公司','奥比中光','Orbbec'],
+      ['北京因时机器人科技有限公司','因时机器人','Inspire Robots'],
+      ['上海艾为电子技术股份有限公司','艾为电子','AWINIC'],
+      ['英伟达（NVIDIA Corporation）','英伟达','NVIDIA']
+    ];
+    for(const e of all(root,'a.research-link[data-object-link] .firm')){
+      const t=e.firstChild;
+      if(!t||t.nodeType!==3)continue;
+      const found=firms.find(([full])=>t.data.trim()===full);
+      if(found){e.title=found[0];t.data=word(found[1],found[2]);t.after(' ')}
+    }
+  }
+  function specSheets(root,m,p,id,cfg,numbered){
+    if(numbered){
+      const map=ReadingMatches.caps[m+'/'+p+'|'+cfg]||{};
+      for(const sheet of all(root,'.cap-sheet')){
+        const fact=sheet.dataset.capFact, node=map[fact];
+        if(!node)continue;
+        const q=new URLSearchParams({node,fact});if(cfg)q.set('viewcfg',cfg);
+        const dest=link(hashFor('#/'+m+'/'+p,q),'型号完整规格','Full model specifications');
+        const note=sheet.querySelector(':scope > p');
+        // Conditions attached to the visible values always stay next to them.
+        const more=sheet.querySelector(':scope > details.cap-more');
+        if(more&&new URLSearchParams(location.hash.split('?')[1]).get('fact')!==fact)more.remove();
+        const target=sheet.querySelector('.cap-refs')||note||sheet;
+        target.append(' ',dest);
+      }
+    }
+    if(m!=='g1'||cfg)return;
+    for(const group of all(root,'.g1-spec-group')){
+      const k=group.dataset.capOpen, target=ReadingMatches.specs[k];
+      if(!target||target[0]===id)continue;
+      const head=group.querySelector('summary');
+      if(!head)continue;
+      const a=tag('a','rr-spec');
+      a.href=target[1]+(target[1].includes('?')?'&':'?')+'section='+encodeURIComponent(k);
+      a.append(tag('span','',text(head)),tag('span','',word('查看原文 →','Full note →')));
+      group.replaceWith(a);
+    }
+  }
+  function context(root,m,p,id,cfg,flags){
+    // Shared purchasing totals are company-level, never a per-robot price.
+    if(!cfg&&(m==='g1'||m==='go2')){
+      const mapping={
+        'c08-hdqh03':'04?node=c04-hdqh03','c17-hdqh03':'04?node=c04-hdqh03',
+        'c20-hdqh03':'04?node=c04-hdqh03','c07-1gisyc3':'03?node=c03-1d65zpu',
+        'c14-dt7rol':'18?node=c18-m7ozcr','c14-1m3hm3w':'18?node=c18-m7ozcr',
+        'c14-16y98s1':'18?node=c18-tso445','c14-gfeyyw':'18?node=c18-tso445'
+      };
+      const path=mapping[id], card=root.querySelector(':scope > [data-review-card]');
+      if(path&&card){
+        const cut=disclosure('分项核验与原始出处','Item review and original sources');
+        const note=tag('p','rr-status',p==='07'?word('核心板与语音芯片合并披露，未拆分至该机型板号。','Combined board and voice chip figure. No allocation to this board.'):word('公司采购合计，未拆分至本部件或单机。','Company purchases, not allocated to this part or robot.'));
+        note.append(link('#/'+m+'/'+path+'&section=heading','查看公司采购金额','View company purchasing total'));
+        card.before(note,cut);cut.append(card);
+      }
+    }
+    if(flags.includes('work')){
+      const w=root.querySelector(':scope > .work'), head=w?.querySelector('b');
+      if(head&&w.querySelector('p')){
+        const box=disclosure(text(head)+' · 原文与出处',head.textContent.includes('其他手型')?'Other hands in this category and sources':'Manufacturing context and sources');
+        w.before(box);box.append(w);head.remove();
+      }
+    }
+    if(flags.includes('install')){
+      const block=root.querySelector(':scope > [data-install-group]');
+      const keep={
+        dex3:['仅该 EDU Ultimate B 样机，左右各一只。','One on each hand of the documented EDU Ultimate B unit.'],
+        'c03-1kfgf9j':['限该版出货指南，旗舰版另配开发单元。','Shipping guide only. Flagship adds a development unit.'],
+        'c03-pzqjkc':['限该版指南，运控与交互分设。','Separate control and interaction units in this guide.'],
+        'c07-1bovevy':['限 T2.5 V0.8.1 旗舰版，主板厂待核。','T2.5 V0.8.1 flagship only. Board maker unverified.'],
+        'c07-1qq7ikx':['限 T2.5 V0.8.1 旗舰版，主板厂待核。','T2.5 V0.8.1 flagship only. Board maker unverified.'],
+        'c02-heolb5':['实验机原配 D435i，后换 ZED2i。','Test unit shipped with D435i, later replaced by ZED2i.'],
+        'c03-vr5r4e':['实验机扩展坞原配 Orin Nano 8 GB，平台后换。','Orin Nano 8 GB in the original test dock. Platform later replaced.'],
+        'c10-1a1q24n':['仅限 iFixit 拆解样本。','iFixit teardown sample only.'],
+        'c11-7betyl':['拆解样本单颗 2,000 mAh，原厂未列。','Teardown unit, 2,000 mAh per cell. Maker unspecified.'],
+        'c13-1mlw6g3':['该实验机随附 D1，集成验证未完成。','D1 supplied with the test unit. Integration unverified.'],
+        'cQ02-st2fgt':['EDU 气管传压，标定方法未列。','EDU pneumatic sensing. Calibration method not listed.']
+      }[id];
+      if(keep&&block){
+        const t=block.querySelector(':scope > p');
+        if(t){
+          const a=link(routeTo(m,p,cfg,'install-'+block.dataset.installGroup),'查看装机记录','View installation record');
+          t.replaceChildren(word(...keep),' ',a);
+        }
+      }
+    }
+  }
+  function paint(m,p,params){
+    const root=el('detail'),id=root.dataset.object,cfg=params.get('viewcfg')||'';
+    if(!id||root.firstElementChild?.hasAttribute('data-read-once'))return;
+    root.firstElementChild?.setAttribute('data-read-once','');
+    const numbered=id==='p'+p,flags=matches(m,id,cfg);
+    if(numbered)numberedEvidence(root,m,p,cfg);
+    else {directEvidence(root);context(root,m,p,id,cfg,flags)}
+    costs(root,m,p,id,cfg,numbered,flags);
+    specSheets(root,m,p,id,cfg,numbered);
+  }
+  function reveal(section){
+    const root=el('detail');
+    const dest=section==='cost'?root.querySelector('[data-reading-target="cost"]'):
+      section.startsWith('install-')?all(root,'[data-install-group]').find(n=>'install-'+n.dataset.installGroup===section):
+      all(root,'.g1-spec-group').find(n=>n.dataset.capOpen===section);
+    if(dest?.matches('details'))dest.open=true;
+    scroll(dest?.matches('details')?dest.querySelector('summary'):dest||root.querySelector('h2'));
+  }
+  function division(html){
+    const tmp=tag('div');tmp.innerHTML=html;
+    const groupings=[
+      ['尚无可用于此配置的分工依据。其他配置的资料可在机型页查看。','缺少分工依据','No division evidence'],
+      ['现有资料尚未落实本配置的设计、装配与直接供货分工。','分工待核','Roles unverified'],
+      ['现有资料尚未确认该配置的具体装机或部件参数。','装机或参数待核','Fit or specs unverified'],
+      ['上述资料用于核对机型或样机范围，本项的具体装机与分工仍待核。','仅核对范围','Scope only']
+    ];
+    const list=disclosure('待核说明','Evidence limits');
+    for(const [full,zh,en] of groupings){
+      const copies=all(tmp,'article > p,article > small').filter(e=>text(e)===full&&!e.children.length);
+      if(copies.length<2)continue;
+      const note=tag('p');note.append(tag('b','',word(zh,en)),' · ',tag('span','',full));list.append(note);
+      copies.forEach(e=>e.textContent=zh);
+    }
+    if(list.children.length>1)tmp.querySelector('.proof')?.after(list);
+    return tmp.innerHTML;
+  }
+  return {paint,reveal,division};
+})();
+
+
 'use strict';
 const db=window.ATLAS_DATA;
 // These labels also occur in composite DOM text. Register them before the translation index is built.
@@ -46680,7 +47586,7 @@ function route(){
  if(el('dlg').open){ignoredDialogCloses++;el('dlg').close();}
  navDialogOpen='';
  markNavigation('browse');
- render();DepthAtlas.paint();G1Cost.mount();if(directory)updateOverviewTitle();EvidenceReading.restore();CapabilityAtlas.revealFact(params);
+ render();DepthAtlas.paint();if(!directory)ResearchReading.paint(m,p,params);G1Cost.mount();if(directory)updateOverviewTitle();EvidenceReading.restore();CapabilityAtlas.revealFact(params);
  const restoringPart=directory && history.state?.bomReturn && !returningDialog && !params.has('dialog') && !params.has('config');
  if(restoringPart || !directory)G1Cost.restoreFocus();
  if(!restoringPart&&!returningDialog&&history.state?.navigationFocus&&!params.has('dialog')&&!params.has('fact')&&!params.has('section')){
@@ -46746,6 +47652,8 @@ function route(){
      const focus=target.querySelector('summary')||target;
      if(focus===target)focus.tabIndex=-1;
      focus.focus();focus.scrollIntoView({block:'center'});}
+ }else if(!directory && /^(cost|install-.+|g1-\d+)$/.test(params.get('section')) && !history.state?.reading){
+   ResearchReading.reveal(params.get('section'));
  }else if(params.get('section')==='heading' && !directory){
    const heading=el('detail').querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus();heading.scrollIntoView({block:'center'});}
  }
@@ -46958,7 +47866,8 @@ function divisionSources(v,classification,m,p,edition){
  if(!v.refs?.length)return '';
  return '<div class="refs"><strong>核查范围</strong> '+sourceLinks(v.refs)+'</div><small>上述资料用于核对机型或样机范围，本项的具体装机与分工仍待核。</small>';
 }
-function divisionView(m,label){
+function divisionView(m,label){return ResearchReading.division(divisionMarkup(m,label))}
+function divisionMarkup(m,label){
  const ids=idsFor(m),rows=db.records[m];
  const options=[...new Set(ids.flatMap(id=>(rows[id].variants||[]).map(v=>v.label)))].filter(x=>x!==standard[m]);
  const entries=ids.map(id=>{const r=rows[id],v=variantFor(r,label||standard[m]);
