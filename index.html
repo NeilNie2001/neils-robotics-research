@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="1.15.4">
+<meta name="version" content="1.15.5">
 <meta name="author" content="Neil">
 <meta name="description" content="五款机器人整机、零部件、供应链与公开资料的交互研究图谱。">
 <meta property="og:title" content="Neil的机器人研究仓库">
@@ -24648,8 +24648,8 @@ const InstalledEvidence = (() => {
   "publisher": "宇树科技（Génération Robots 镜像）",
   "type": "原厂手册",
   "date": "",
-  "locator": "Sensors / 4D LiDAR 段，印刷页6，版权标 2023，未标具体发布日期",
-  "url": "https://static.generation-robots.com/media/Go2-User-Manual.pdf#page=6",
+  "locator": "Sensors / 4D LiDAR 段，PDF 第4页（印刷页6），版权标 2023，未标具体发布日期",
+  "url": "https://static.generation-robots.com/media/Go2-User-Manual.pdf#page=4",
   "checked": "2026-12-11"
  },
  "GO2_PFOOT": {
@@ -31193,7 +31193,7 @@ const InstalledEvidence = (() => {
      "company": "速腾聚创（上市主体 RoboSense Technology Co., Ltd）",
      "ticker": "港交所 02498",
      "scope": "机型披露",
-     "detail": "智元旗舰传感器清单将胸前雷达列为 E1R。速腾的 E1R 手册将30 m 条件与10%目标反射率和100 klx 环境光对应，另列最远75 m。两种距离的测试条件不同，整机采购方待核。",
+     "detail": "智元旗舰传感器清单将胸前雷达列为 E1R。速腾 E1R 手册列明，在目标反射率 10%、直射日光照度 100 klx 条件下，测距为 30 m。速腾产品页另列最远测距 75 m，未注明该极限值对应的靶标及照度。整机采购方待核。",
      "refs": [
       "XS",
       "E1MAN",
@@ -31216,9 +31216,10 @@ const InstalledEvidence = (() => {
         ]
        },
        {
-        "text": "速腾的 E1R 手册将30 m 条件与10%目标反射率和100 klx 环境光对应，另列最远75 m。",
+        "text": "速腾 E1R 手册列明，在目标反射率 10%、直射日光照度 100 klx 条件下，测距为 30 m。速腾产品页另列最远测距 75 m，未注明该极限值对应的靶标及照度。",
         "refs": [
-         "E1MAN"
+         "E1MAN",
+         "E1R_ARCH"
         ]
        }
       ]
@@ -44994,9 +44995,9 @@ Object.assign(window.ATLAS_EN, {
   "浙江永贵电器与智元签订连接器和线束合作框架。该公司后更名为永贵智能技术股份有限公司，深交所代码 300351。X2 具体项目、部件号和供货量未披露。": "Zhejiang Yonggui Electric signed a framework agreement with AgiBot covering connectors and harnesses. The company was later renamed Yonggui Intelligent Technology Co., Ltd. Its Shenzhen stock code is 300351. Specific X2 projects, part numbers and delivery volumes were undisclosed.",
   "浙江永贵电器与智元签订连接器和线束合作框架。": "Zhejiang Yonggui Electric signed a framework agreement with AgiBot covering connectors and harnesses.",
   "该公司后更名为永贵智能技术股份有限公司，深交所代码 300351。": "The company was later renamed Yonggui Intelligent Technology Co., Ltd. Its Shenzhen stock code is 300351.",
-  "智元旗舰传感器清单将胸前雷达列为 E1R。速腾的 E1R 手册将30 m 条件与10%目标反射率和100 klx 环境光对应，另列最远75 m。两种距离的测试条件不同，整机采购方待核。": "AgiBot's flagship sensor list identifies the chest lidar as E1R. RoboSense's E1R manual specifies 30 m at 10% target reflectivity and 100 klx ambient light, and separately lists a maximum range of 75 m. The two ranges use different test conditions. The robot procurement party remains unverified.",
+  "智元旗舰传感器清单将胸前雷达列为 E1R。速腾 E1R 手册列明，在目标反射率 10%、直射日光照度 100 klx 条件下，测距为 30 m。速腾产品页另列最远测距 75 m，未注明该极限值对应的靶标及照度。整机采购方待核。": "AgiBot's flagship sensor list identifies the chest lidar as E1R. RoboSense's E1R manual specifies a range of 30 m at 10% target reflectivity in 100 klx direct sunlight. RoboSense's product page also lists a maximum range of 75 m without specifying the target or illuminance for that range. The robot procurement party remains unverified.",
   "智元旗舰传感器清单将胸前雷达列为 E1R。": "AgiBot's flagship sensor list identifies the chest lidar as E1R.",
-  "速腾的 E1R 手册将30 m 条件与10%目标反射率和100 klx 环境光对应，另列最远75 m。": "RoboSense's E1R manual specifies 30 m at 10% target reflectivity and 100 klx ambient light, and separately lists a maximum range of 75 m.",
+  "速腾 E1R 手册列明，在目标反射率 10%、直射日光照度 100 klx 条件下，测距为 30 m。速腾产品页另列最远测距 75 m，未注明该极限值对应的靶标及照度。": "RoboSense's E1R manual specifies a range of 30 m at 10% target reflectivity in 100 klx direct sunlight. RoboSense's product page also lists a maximum range of 75 m without specifying the target or illuminance for that range.",
   "旗舰设备表点名 E1R。速腾器件资料列 SPAD-SoC、三维堆叠和二维可寻址 VCSEL 发射阵列。该说明仅及具名雷达的架构，未识别裸片制造厂或封测商。": "The flagship equipment table names E1R. RoboSense's device materials list a SPAD-SoC, 3D stacking and a 2D-addressable VCSEL emitter array. This describes the named lidar's architecture. It does not identify a die manufacturer or packaging and test contractor.",
   "旗舰设备表点名 E1R。": "The flagship equipment table names E1R.",
   "速腾器件资料列 SPAD-SoC、三维堆叠和二维可寻址 VCSEL 发射阵列。": "RoboSense's device materials list a SPAD-SoC, 3D stacking and a 2D-addressable VCSEL emitter array.",
@@ -47155,7 +47156,7 @@ route();
  "Go2 足端及配件一览（中文）": "Go2 feet and accessories (Chinese catalog)",
  "Hesai Group · 页首公司介绍及上市地、证券代码；无发布日期": "Hesai Group · Company introduction, listing venues and stock codes at the top of the page. No publication date is given.",
  "投资者关系：禾赛科技": "Hesai investor relations",
- "宇树科技（Génération Robots 镜像） · Sensors / 4D LiDAR 段，印刷页6，版权标 2023，未标具体发布日期": "Unitree Robotics (Génération Robots mirror) · Sensors / 4D LiDAR, printed p. 6. Copyright 2023; no precise publication date.",
+ "宇树科技（Génération Robots 镜像） · Sensors / 4D LiDAR 段，PDF 第4页（印刷页6），版权标 2023，未标具体发布日期": "Unitree Robotics (Génération Robots mirror) · Sensors / 4D LiDAR, PDF p. 4 (printed p. 6). Copyright 2023; no precise publication date.",
  "宇树科技／FCC 送审手册，FCC.report 镜像 · 档案公开日见 FCC 文件目录；正文印刷第6页“Foot Force Sensor”，PDF 中以段名定位；同页列早期自研雷达 L1。": "Unitree Robotics / FCC submission manual, FCC.report mirror · See the FCC file directory for public release date. Locate “Foot Force Sensor” on printed p. 6 by section name in the PDF. The same page lists the earlier in-house L1 lidar.",
  "Go2 User Manual（FCC ID 2A5PE-YUSHU004，文档7349920）": "Go2 User Manual (FCC ID 2A5PE-YUSHU004, document 7349920)",
  " · Go2 本体采用宇树自研雷达。早期 V1.0 手册列 L1，现行产品页列 L2。外挂导航雷达另计，两种机头雷达的批次切换时间待核。 香农理工登记了一台配禾赛 XT16 的 EDU Plus。该校记录只适用于这台设备。": " · Go2 uses Unitree’s own body-mounted lidar. The earlier V1.0 manual lists L1 and the current product page lists L2. Add-on navigation lidar is counted separately. The production batch at which the head lidar changed remains unverified. The Technological University of the Shannon records one EDU Plus with Hesai XT16. That record applies only to its unit.",
@@ -49260,7 +49261,7 @@ route();
  "原厂产品规格": "Manufacturer product specifications",
  "必联（LB-LINK） · 未注明发布日期 · 产品标题与 Chipset / Specification；未标发布日期。前缀 BL-M8852BU1，RTL8852BU-VS-CG": "LB-LINK · Publication date unspecified · Product heading and Chipset / Specification; No publication date shown. Prefix BL-M8852BU1, RTL8852BU-VS-CG",
  "臺灣證券交易所 · 2026-11-01 · 第1页，产制日期、证券代码 2379、公司名称": "Taiwan Stock Exchange · 2026-11-01 · Page 1, preparation date, company name and ticker 2379",
- "宇树科技（Génération Robots 镜像） · 未注明发布日期 · Sensors / 4D LiDAR 段，印刷页6，版权标 2023，未标具体发布日期": "Unitree Robotics (Génération Robots mirror) · Publication date unspecified · Sensors / 4D LiDAR, printed p. 6, copyright 2023, specific publication date unstated",
+ "宇树科技（Génération Robots 镜像） · 未注明发布日期 · Sensors / 4D LiDAR 段，PDF 第4页（印刷页6），版权标 2023，未标具体发布日期": "Unitree Robotics (Génération Robots mirror) · Publication date unspecified · Sensors / 4D LiDAR, PDF p. 4 (printed p. 6), copyright 2023, specific publication date unstated",
  "国家知识产权局／杭州宇树科技有限公司，Google Patents 镜像 · 2021-10-29 · 摘要，权利要求1，附图1–3。公开日期用于技术方案定位，无 Go2 机型或来料关系": "CNIPA / Hangzhou Unitree Robotics, Google Patents mirror · 2021-10-29 · Abstract, claim 1 and Figs. 1–3. Publication date locates the technical design, with no Go2 model or incoming part relationship established",
  "国家知识产权局／杭州宇树科技有限公司，Google Patents 镜像 · 2019-04-12 · 摘要、权利要求1，观察风机、壳体及腿部之间的传热路径，文本未指名 Go2": "CNIPA / Hangzhou Unitree Robotics, Google Patents mirror · 2019-04-12 · Abstract and claim 1 describe heat flow between fan, housing and leg, Go2 unnamed",
  "原厂数据表": "Manufacturer datasheet",
@@ -49664,7 +49665,7 @@ route();
  "中国认信通（东莞）／宇树 FCC 申报，FCC ID 文献镜像 · 监管认证原件 · 物理第6页 §1.1，EUT Model、Serial Number 和 Accessory Information 表。原文制造商拼写 Fuyuang；本报告所列对象为 Go2 受测配置。": "China Certification ICT Co., Ltd (Dongguan) / Unitree FCC filing, FCC ID document mirror · Original regulatory certification document · PDF p. 6 §1.1, EUT Model, Serial Number and Accessory Information table. Manufacturer spelled Fuyuang in the original; This report covers the tested Go2 configuration. ",
  "必联（LB-LINK） · 原厂产品规格 · 产品标题与 Chipset / Specification；未标发布日期。前缀 BL-M8852BU1，RTL8852BU-VS-CG": "LB-LINK · Manufacturer product specifications · Product heading and Chipset / Specification; No publication date shown. Prefix BL-M8852BU1, RTL8852BU-VS-CG",
  "臺灣證券交易所 · 交易所资料 · 第1页，产制日期、证券代码 2379、公司名称": "Taiwan Stock Exchange · Exchange data · Page 1, preparation date, company name and ticker 2379",
- "宇树科技（Génération Robots 镜像） · 原厂手册 · Sensors / 4D LiDAR 段，印刷页6，版权标 2023，未标具体发布日期": "Unitree Robotics (Génération Robots mirror) · Manufacturer manual · Sensors / 4D LiDAR, printed p. 6, copyright 2023, specific publication date unstated",
+ "宇树科技（Génération Robots 镜像） · 原厂手册 · Sensors / 4D LiDAR 段，PDF 第4页（印刷页6），版权标 2023，未标具体发布日期": "Unitree Robotics (Génération Robots mirror) · Manufacturer manual · Sensors / 4D LiDAR, PDF p. 4 (printed p. 6), copyright 2023, specific publication date unstated",
  "国家知识产权局／杭州宇树科技有限公司，Google Patents 镜像 · 专利 · 摘要，权利要求1，附图1–3。公开日期用于技术方案定位，无 Go2 机型或来料关系": "CNIPA / Hangzhou Unitree Robotics, Google Patents mirror · Patent · Abstract, claim 1 and Figs. 1–3. Publication date locates the technical design, with no Go2 model or incoming part relationship established",
  "国家知识产权局／杭州宇树科技有限公司，Google Patents 镜像 · 专利 · 摘要、权利要求1，观察风机、壳体及腿部之间的传热路径，文本未指名 Go2": "CNIPA / Hangzhou Unitree Robotics, Google Patents mirror · Patent · Abstract and claim 1 describe heat flow between fan, housing and leg, Go2 unnamed",
  "Intel／RealSense 官网 · 原厂数据表 · §3.6.1 表3-13，D430/D435/D435i Wide Left and Right Imager Properties，OV9282；相机型号映射及快门类型": "Intel / RealSense official website · Manufacturer datasheet · §3.6.1 Table 3-13, D430/D435/D435i Wide Left and Right Imager Properties, OV9282; Camera model mapping and shutter type",
