@@ -2,11 +2,15 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="1.15.7">
+<meta name="version" content="1.15.8">
 <meta name="author" content="Neil">
 <meta name="description" content="五款机器人整机、零部件、供应链与公开资料的交互研究图谱。">
 <meta property="og:title" content="Neil的机器人研究仓库">
 <meta property="og:description" content="五款机器人整机、零部件、供应链与公开资料的交互研究图谱。">
+<meta property="og:url" content="https://neilnie2001.github.io/neils-robotics-research/">
+<meta property="og:image" content="https://neilnie2001.github.io/neils-robotics-research/assets/g1-share.png">
+<meta property="og:image:alt" content="宇树 G1 整机示意图">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f5f7f6">
 <title>Neil的机器人研究仓库</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzA4NjY1YyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjY1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJtMTggNSAxMSA2LjV2MTNMMTggMzEgNyAyNC41di0xM1oiLz48cGF0aCBkPSJtNyAxMS41IDExIDYuNCAxMS02LjRNMTggMTh2MTNNMTMgOGwxMSA2LjR2Ni4yIi8+PC9nPjwvc3ZnPgo=" type="image/svg+xml"><style>*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:#f4f6f5;color:#192c30;font-family:"Inter","Segoe UI","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.55}button,a{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cf6a2f;outline-offset:3px}a{color:#146b60;text-decoration:none}button{border:0;background:transparent}button:disabled{cursor:default}.wrap{width:min(1480px,calc(100% - clamp(28px,6vw,104px)));margin:auto}.mast{background:#fff;border-bottom:1px solid #d6dfdc}.mast-in,.brand,nav,.seg,.models,.models>div,.plate-head,.legend,.legend span,.plate-foot,.sect-head,footer,.dialog-in>header,.item-top,.part-title,.quick-parts{display:flex;align-items:center}.mast-in{min-height:65px;justify-content:space-between}.brand{gap:10px;color:#193733}.brand strong{font-size:20px;letter-spacing:.04em}.brand span,.maker,.seq,.num,.legend{font-family:"IBM Plex Mono",Consolas,"Microsoft YaHei",monospace}.brand span{margin-left:5px;border-left:1px solid #d3dbd8;padding-left:14px;font-size:12px;font-weight:600;letter-spacing:.13em;color:#576c67}nav{gap:26px;align-self:stretch}nav button{padding:3px 0 0;font-size:14px;border-bottom:3px solid transparent;color:#50625f}nav .nav-current{color:#00685b;border-color:#117969;font-weight:700}.intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 0 17px}.intro h1,.plate-head h2,.detail h2,.sect-head h2,.dialog-in h2{margin:0;line-height:1.3}.intro h1{font-size:clamp(28px,2.3vw,40px);letter-spacing:-.038em}.intro p,.plate-head p{margin:5px 0 0;color:#55665f}.seg{border:1px solid #c2d0ca;border-radius:8px;padding:3px;background:#eaf0ed;gap:3px}.seg button{padding:6px 13px;border-radius:5px;font-size:14px}.seg button.on{background:#176d60;color:white;font-weight:650}.models{gap:16px;margin:4px 0 19px;flex-wrap:wrap}.muted,.sect-head span{color:#5c6b66;font-size:14px}.models>div{gap:8px;flex-wrap:wrap}.models button{font-size:14px;padding:5px 15px;border-radius:6px;border:1px solid #ced8d3;background:white}.models button.on{background:#dfefe9;color:#075e52;border-color:#82b3a4;font-weight:650}.desk{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(345px,.96fr);align-items:start;gap:19px}.plate,.detail,.peerbox{background:#fff;border:1px solid #cfdad6;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px #21372d07}.plate-head{justify-content:space-between;gap:15px;padding:18px 23px;border-bottom:1px solid #d5dfda}.maker{font-size:12px;letter-spacing:.14em;color:#257768;font-weight:bold}.plate-head h2{font-size:clamp(26px,2.3vw,36px);letter-spacing:-.025em;margin-top:2px}.plate-head p{font-size:14px}.quiet-link,.plate-foot button,footer button,.action{font-size:14px;font-weight:650;color:#146e60}.quiet-link{border:1px solid #cbd9d2;border-radius:5px;padding:5px 10px;white-space:nowrap;background:#fff}.quiet-link:hover,.models button:hover,.action:hover,.plate-foot button:hover{background:#eef6f2}.board{position:relative;isolation:isolate;aspect-ratio:760/565;background-color:#f0f5f2;background-image:linear-gradient(#a4b6a51a 1px,transparent 1px),linear-gradient(90deg,#a4b6a51a 1px,transparent 1px);background-size:24px 24px;overflow:hidden;container-type:inline-size}.board svg.wires,.board .robot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.board svg.wires{z-index:1}.board .robot{width:auto;height:auto;max-width:none}.cluster{position:absolute;z-index:2;width:max-content;max-width:29%;font-size:clamp(12px,1.8cqw,16px);line-height:1.35}.cluster.right{right:3.7%}.cluster.left{left:3.7%}.cluster h3{font-size:inherit;margin:0 0 .38em;font-weight:700;color:#536860}.group-row{display:flex;align-items:center;text-align:left;gap:.45em;margin:0 0 .19em;padding:.08em .35em .08em 0;line-height:1.35;font-size:inherit;border-radius:4px;color:#607169;background:#f0f5f2e8}.group-row .num{display:inline-flex;align-items:center;justify-content:center;min-width:2.05em;height:1.45em;color:#526b60;border:1px solid #b8c9c0;border-radius:4px;font-size:.87em;font-weight:600}.group-row.live{font-weight:700;color:#106b5c}.group-row.live .num{background:#18776a;color:white;border-color:#18776a}.group-row.live:hover,.group-row.hit{background:#e1efe9}.group-row.hit{color:#964617}.group-row.hit .num{background:#a75424;border-color:#a75424;color:white}.legend{gap:16px;padding:9px 21px;background:#f0f5f2;color:#55665e;font-size:12px;border-top:1px solid #dce5df}.legend span{gap:6px}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;background:#ac5729}.legend span:nth-child(2) i{background:#18776a}.plate-foot{padding:13px 18px;justify-content:space-between;gap:12px;color:#56675e;font-size:14px;border-top:1px solid #d5dfd9}.plate-foot button{padding:5px 7px;text-align:right}.side{display:grid;gap:15px}.detail{padding:20px 22px}.part-title{gap:11px}.seq{color:#fff;background:#176b5f;border-radius:7px;font-size:21px;line-height:1.7;padding:0 9px}.detail h2{font-size:25px}.part-title small{color:#64766d;font-size:13px}.use{color:#53635d;font-size:15px;margin:10px 0 16px}.summary{font-size:16px;margin:0 0 15px;line-height:1.7;font-weight:600}.sup{border-top:1px solid #dde5df}.sup summary{padding:11px 18px 11px 0;position:relative;list-style:none;cursor:pointer}.sup summary::-webkit-details-marker{display:none}.sup summary:after{content:'+';position:absolute;right:0;top:12px;color:#327567}.sup[open] summary:after{content:'−'}.item-top{gap:9px;flex-wrap:wrap}.item-top strong{font-size:16px}.scope{border-radius:3px;background:#edf3ef;color:#386253;padding:1px 6px;font-size:12px;font-weight:600}.detail .firm{font-size:14px;color:#4e6057;display:block;margin-top:2px}.ticker{font:600 13px Consolas,monospace;color:#176a58}.extra{font-size:15px;color:#364a40;padding:0 0 12px}.extra p{margin:3px 0 8px}.refs{display:flex;gap:5px 10px;flex-wrap:wrap}.refs a{font-size:13px;border-bottom:1px solid #99beb1;overflow-wrap:anywhere}.actionbar{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #dce5df;padding-top:12px;margin-top:2px}.action{padding:3px 0;margin-right:9px}.peerbox{padding:16px 20px}.sect-head{justify-content:space-between;gap:8px;margin-bottom:7px}.sect-head h2{font-size:19px}.peer{display:block;width:100%;padding:10px 0;text-align:left;border-top:1px solid #dce5df}.peer strong{display:block;font-size:15px;color:#116959}.peer span{display:block;color:#54635d;font-size:14px;margin-top:2px}.peer:hover{background:#f0f6f2}.dialog-in{padding:22px}.dialog-in>header{justify-content:space-between;gap:16px;border-bottom:1px solid #dae2dd;padding-bottom:12px}.dialog-in h2{font-size:24px}.dialog-in h3{font-size:17px;margin:18px 0 4px}.dialog-in p{margin:5px 0 11px}.dialog-in article{padding:10px 0;border-bottom:1px solid #e4e9e5}.dialog-in article:last-child{border:0}.close{border:1px solid #c6d3cc;border-radius:50%;width:33px;height:33px;font-size:22px;line-height:1}.dialog-in a:hover,footer button:hover{text-decoration:underline}dialog{border:1px solid #c9d6ce;border-radius:12px;padding:0;color:#223a31;width:min(640px,calc(100% - 28px));max-height:80vh}dialog::backdrop{background:#102c2359}.proof{font-size:14px;color:#4c6457}.tagline{font-size:14px;color:#596961}.quick-parts{gap:7px;flex-wrap:wrap}.quick-parts button{border:1px solid #b9cdc0;background:#f0f6f1;padding:5px 9px;border-radius:5px;font-size:14px}footer{gap:16px;flex-wrap:wrap;padding:22px 0;color:#5a7064;font-size:13px}footer>span:first-child{margin-right:auto}footer button{font-weight:500}#notice{background:#f8eeda;padding:8px 12px;border-radius:5px}.mobile-index{display:none}#feedback:empty{display:none}
@@ -696,6 +700,32 @@ main > footer button, .plate-foot button, .mobile-index .quick-parts button,
 #detail [data-reading-target]:focus,#detail .g1-spec-group>summary:focus-visible{outline:2px solid #27638b;outline-offset:4px}
 @media(max-width:780px){#detail .rr-link,.rr-claim>summary,.rr-note>summary,#detail .rr-spec{min-height:44px;box-sizing:border-box;padding-block:10px}#detail .rr-link{display:inline-block}}
 
+
+/* Standalone reading links and navigation. Leave inline source prose unchanged. */
+.overview-return, #g1-panel-capabilities > a {
+  display:inline-flex; align-items:center; min-height:44px; max-width:100%;
+  overflow-wrap:anywhere; text-underline-offset:.16em;
+}
+.overview-return { margin-bottom:.35rem }
+main > footer button[hidden] {display:none}
+@media (max-width:480px){
+  .overview-toolbar:lang(en) .g1-tabs {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);
+    flex:1 0 100%; gap:4px;
+  }
+  .g1-tabs:lang(en) button { min-width:0; overflow-wrap:anywhere; line-height:1.25 }
+  .intro:lang(en){padding-block:8px 4px}
+  .intro:lang(en) h1{font-size:1.45rem;line-height:1.12}
+  .intro:lang(en) p{margin-block:4px;line-height:1.32}
+  .models:lang(en){margin-block:4px;padding-block:4px}
+  #nav-location:lang(en){margin-bottom:.3rem;row-gap:0}
+}
+@media (max-width:370px){
+  .mast nav:lang(en){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px;width:100%}
+  .mast nav:lang(en) button { text-align:left;line-height:1.25 }
+  .intro:lang(en){gap:4px}
+  .overview-toolbar:lang(en){margin-top:0}
+}
 </style>
 
 </head>
@@ -711,7 +741,7 @@ main > footer button, .plate-foot button, .mobile-index .quick-parts button,
 <div id="compact"></div><div class="plate-foot"><span id="coverage"></span><button data-act="division">查看自研与外购分工</button></div>
 </section>
 <aside class="side" aria-label="部件详情与同行"><section class="detail" id="detail"></section><section class="peerbox"><div class="sect-head"><h2>同行同一部件</h2><span id="peerpart"></span></div><div id="peers"></div></section></aside></div>
-<footer><button data-act="gaps">本机证据边界</button><button data-act="share">复制当前视图链接</button><span id="feedback" role="status"></span></footer>
+<footer><button aria-haspopup="dialog" data-act="gaps">本机证据边界</button><button data-act="share">复制当前视图链接</button><button data-act="preview" hidden>复制预览链接</button><span id="feedback" role="status"></span></footer>
 
 </main>
 <dialog id="dlg" aria-labelledby="dialog-title"><div class="dialog-in"><header><h2 id="dialog-title"></h2><div class="language-controls" role="group" aria-label="Language" data-no-l10n><span>Language</span><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">English</button></div><button class="close" aria-label="关闭" data-act="close">×</button></header><div id="dialog-body"></div></div></dialog>
@@ -15270,7 +15300,7 @@ const G1Cost = (() => {
     if(button.getAttribute('aria-selected')==='true')return;
     const [path,search]=location.hash.split('?');
     const params=new URLSearchParams(search);
-    params.delete('study');params.delete('costrow');params.delete('metric');params.delete('compare');
+    params.delete('study');params.delete('costrow');params.delete('metric');params.delete('compare');params.delete('compareMetric');
     const cost=button.dataset.g1Tab==='cost';
     const peer=new URLSearchParams(search).get('compare');
     const saved=history.state?.returnCompare;
@@ -18948,6 +18978,10 @@ const OverviewMetrics = (() => {
   function baseFacts(){
     return records('g1').map(r=>'<p tabindex="-1" id="metric-'+r.section+'"><strong>'+esc(r.label)+'</strong> · '+esc(r.value)+'</p>').join('')+sourceLinks(['G1']);
   }
+  function hasRow(m,peer,key){
+    return !!peer && Object.hasOwn(rows,peer) && peer!==m &&
+      [m,peer].some(id=>rows[id].some(([k])=>k===key));
+  }
   function comparison(m){
     const other=new URLSearchParams(location.hash.split('?')[1]).get('compare');
     const select='<label class="compare-picker">'+text('与另一机型对比','Compare with another model')+' <select id="compare-model"><option value="">'+text('选择对比机型','Choose a model')+'</option>'+Object.keys(model).filter(k=>k!==m).map(k=>'<option value="'+k+'"'+(k===other?' selected':'')+'>'+esc(model[k].name)+'</option>').join('')+'</select></label>';
@@ -18975,29 +19009,38 @@ const OverviewMetrics = (() => {
   }
   document.addEventListener('change',event=>{
     if(event.target.id!=='compare-jump'||!event.target.value)return;
-    const row=document.getElementById('compare-row-'+event.target.value);
+    const key=event.target.value;
     event.target.value='';
+    const params=navDialogParams();
+    if(!hasRow(current.m,params.get('compare'),key))return;
+    params.delete('metric');
+    params.set('compareMetric',key);
+    pushViewHash(hashFor(location.hash.split('?')[0],params),'#compare-jump','#compare-row-'+key);
+    revealRow(key);
+  });
+  function revealRow(key){
+    const row=key && document.getElementById('compare-row-'+key);
     if(!row)return;
     const head=row.closest('table').tHead;
     row.style.scrollMarginTop=(head.getBoundingClientRect().height+12)+'px';
     row.focus({preventScroll:true});
     row.scrollIntoView({block:'start',behavior:'instant'});
-  });
+  }
   function searchItems(m){
-    const item=(label,extra,section,aliases)=>({type:'metric',m,p:'',label,extra,aliases,href:'#/'+m+'/overview?tab=capabilities&metric='+section});
-    const items=records(m).map(r=>item(r.label,r.value,r.section,[r.english,labels[r.key][1],terms[r.key]||'']));
-    if(m!=='g1')ModelProfiles.specs(m).forEach(([zh,en],i)=>items.push(item(zh.split(/[。；]/)[0],text(zh,en),'spec-'+i,[en])));
+    const item=(label,extra,section,aliases,id)=>({type:'metric',resultId:m+':'+id,m,p:'',label,extra,aliases,href:'#/'+m+'/overview?tab=capabilities&metric='+section});
+    const items=records(m).map(r=>item(r.label,r.value,r.section,[r.english,labels[r.key][1],terms[r.key]||''],'metric:'+r.key));
+    if(m!=='g1')ModelProfiles.specs(m).forEach(([zh,en],i)=>items.push(item(zh.split(/[。；]/)[0],text(zh,en),'spec-'+i,[en],'spec:'+i)));
     return items;
   }
   document.addEventListener('change',event=>{
     if(event.target.id!=='compare-model')return;
     const [path,qs]=location.hash.split('?'),params=new URLSearchParams(qs);
-    params.delete('metric');
+    params.delete('metric');params.delete('compareMetric');
     const peer=event.target.value;
     if(peer)params.set('compare',peer);else params.delete('compare');
     if(pushViewHash(hashFor(path,params),'#compare-model','#compare-model'))route();
   });
-  return {baseFacts,comparison,searchItems};
+  return {baseFacts,comparison,searchItems,hasRow,revealRow};
 })();
 
 /* Evidence shared by the two candidate profiles. Edition labels are stable URL values. */
@@ -46156,7 +46199,7 @@ const DepthAtlas = (() => {
       const url=localLink(x);
       return '<a href="'+esc(url)+'"'+(editionFallback(url)?' title="查看全部证据"':'')+'>'+label+'</a>';
     }).join(' › ');
-    const modelLink='<a href="'+href(m,'overview')+'">'+esc(model[m].name)+'</a>';
+    const modelLink='<a data-overview-link href="'+href(m,'overview')+'">'+esc(model[m].name)+'</a>';
     const crumbs='<nav class="depth-crumb" aria-label="'+navLabel('部件层级','Component hierarchy')+'">'+modelLink+' › '+trail(true)+'</nav>';
     el('nav-location').innerHTML='<span>'+esc(model[m].family==='quad'?'四足机器人':'人形机器人')+'</span> / '+modelLink+' / '+trail(false);
     const returnToPart=parent && !numbered && requestedCfg && !acceptsViewConfig(m,parent.p,parent,requestedCfg);
@@ -46326,6 +46369,7 @@ const DepthAtlas = (() => {
     const targetHash=hashFor(path,params);
     if(targetHash===location.hash)return;
     const wasFocused=true;
+    retainOverview(targetHash);
     location.hash=targetHash;
     if(wasFocused)restoreControlFocus(targetHash,'#depth-config');
   });
@@ -46443,6 +46487,43 @@ const EvidenceReading = (() => {
     url.hash=hashFor(path,params);
     return url.protocol==='file:' ? url.search+url.hash : url.href;
   }
+  // A preview page encodes one model and one tab. Never silently drop detail state.
+  function previewURL(){
+    if(!current.directory || !/^https?:$/.test(location.protocol))return;
+    const params=navDialogParams();
+    if([...params.keys()].some(k=>k!=='tab' && !(k==='map' && params.get(k)==='heat')))return;
+    const relative='views/'+current.m+'/'+overviewTab()+'/index.html';
+    if(!document.querySelector('.public-views a[href="'+relative+'"]'))return;
+    const url=new URL(relative,location.href);
+    url.searchParams.set('lang',document.documentElement.lang==='en'?'en':'zh');
+    return url;
+  }
+  function updatePreview(){
+    const button=document.querySelector('[data-act="preview"]');
+    if(button)button.hidden=!previewURL();
+  }
+  async function copyPreview(){
+    const url=previewURL();
+    if(!url)return;
+    const feedback=el('feedback');
+    const address=location.href;
+    const target='../../../index.html#/'+current.m+'/overview'+(overviewTab()==='cost'?'':'?tab=capabilities');
+    try{
+      const response=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(5000)});
+      if(!response.ok || !(await response.text()).includes('href="'+target+'"'))throw Error('preview not deployed');
+    }catch{
+      if(address===location.href)feedback.textContent='预览页暂不可用，请复制当前视图链接。';
+      return;
+    }
+    if(address!==location.href)return;
+    try{
+      await navigator.clipboard.writeText(url.href);
+      feedback.textContent='预览链接已复制';
+    }catch{
+      modal('复制预览链接','<input type="text" readonly aria-label="复制预览链接" style="width:100%" value="'+esc(url.href)+'">');
+      const input=el('dialog-body').querySelector('input');input.focus();input.select();
+    }
+  }
   function refreshShare(){
     const input=el('dialog-body').querySelector('input[data-share-hash]');
     if(input)input.value=shareValue(input.dataset.shareHash);
@@ -46469,8 +46550,8 @@ const EvidenceReading = (() => {
     const button=e.target.closest('[data-copy-evidence]');
     if(button)share(button);
   });
-  function syncAddress(){if(view===identity())renderedHash=location.hash}
-  return {restore,syncAddress,share,refreshShare,save};
+  function syncAddress(){if(view===identity())renderedHash=location.hash;updatePreview()}
+  return {restore,syncAddress,share,refreshShare,save,updatePreview,copyPreview};
 })();
 
 // v1.15.6 audit. Display matches only. 0 = all evidence, 1..N = local variant order.
@@ -47359,6 +47440,8 @@ const ResearchReading = (() => {
 const db=window.ATLAS_DATA;
 // These labels also occur in composite DOM text. Register them before the translation index is built.
 Object.assign(window.ATLAS_EN,{
+ '复制预览链接':'Copy preview link','预览链接已复制':'Preview link copied',
+ '预览页暂不可用，请复制当前视图链接。':'Preview unavailable. Copy the current view link instead.',
  '机型概览链接':'Model overview links','站内搜索':'Site search','当前位置':'Current location','关键词':'Keyword','部件':'Component',
  '文献类型':'Source type','内容类型':'Content type','部件及公司':'Components & companies',
  '清空筛选':'Clear filters','应用筛选':'Apply filters','匹配：':'Matches: '
@@ -47454,6 +47537,14 @@ function sourceArticle(group){
 }
 
 let renderedRoute;
+let pendingOverview=null;
+// Forward the originating comparison only along a deliberate same-model drill-down.
+function retainOverview(hash){
+ const origin=current.directory?location.hash:history.state?.overviewOrigin;
+ if(!origin || !hash || hash===location.hash || !hash.startsWith('#/'+current.m+'/'))return;
+ const part=hash.split('?')[0].split('/')[2];
+ if(idsFor(current.m).includes(part))pendingOverview={hash,origin};
+}
 function hashFor(path, params) {
  const query=params.toString();
  return path+(query?'?'+query:'');
@@ -47487,6 +47578,14 @@ function acceptsViewConfig(m,p,node,cfg){
 // Only the dialog being left can request a return to its opener.
 let dialogOpener='', searchTimer;
 function route(){
+ const firstRender=renderedRoute===undefined;
+ const resumeNode=firstRender && history.state?.nodePosition?.hash===location.hash &&
+   performance.getEntriesByType('navigation')[0]?.type==='reload';
+ const incoming=pendingOverview;
+ pendingOverview=null;
+ if(incoming?.hash===location.hash && !history.state?.overviewOrigin){
+   history.replaceState({...history.state,overviewOrigin:incoming.origin},'');
+ }
  clearTimeout(searchTimer);
  const returningDialog=location.hash===navDialogUnderlying ? dialogOpener : '';
  dialogOpener='';
@@ -47519,7 +47618,7 @@ function route(){
  }
  if(params.has('tab') && (!directory || !['cost','capabilities'].includes(params.get('tab'))))
    discard('tab',navLabel('原链接的概览标签无效，已显示默认视图。','The overview tab in the original link is invalid. Showing the default view.'));
- if(params.has('dialog')&&!['sources','guide','search'].includes(params.get('dialog')))
+ if(params.has('dialog')&&(!navDialogActions.includes(params.get('dialog')) || (directory && params.get('dialog')==='proof')))
    discard('dialog',navLabel('原链接的弹窗不存在，已显示基础页面。','The dialog in the original link does not exist. Showing the underlying page.'));
  if(params.has('map') && (m!=='g1'||!['heat','location'].includes(params.get('map'))))
    discard('map',navLabel('原链接的地图模式无效，已显示默认视图。','The map mode in the original link is invalid. Showing the default view.'));
@@ -47527,6 +47626,9 @@ function route(){
    discard('compare',navLabel('对比机型无效，已显示当前视图。','Invalid comparison model. Showing the current view.'));
  if(params.has('metric') && (!directory || params.get('tab')!=='capabilities' || !OverviewMetrics.searchItems(m).some(x=>x.href.endsWith('&metric='+params.get('metric')))))
    discard('metric',navLabel('指标链接无效，已显示当前视图。','Invalid metric link. Showing the current view.'));
+ if(params.has('compareMetric') && !OverviewMetrics.hasRow(m,params.get('compare'),params.get('compareMetric')))
+   discard('compareMetric',navLabel('对比指标无效，已保留当前视图。','Invalid comparison metric. The current view is still available.'));
+ if(params.has('compareMetric') && params.has('metric')){params.delete('metric');changed=true;}
  const nodes=DepthAtlas.tree(m);
  const legacyEntry=params.get('entry');
  const legacyItem=db.records[m][p].items.find((item,i)=>item.redirect && (params.has('node')?
@@ -47664,6 +47766,8 @@ function route(){
  }
  decorateMapButtons(params.get('viewcfg'));
  SupplyStudy.route(params);
+ if(!directory)showOverviewReturn(m);
+ EvidenceReading.updatePreview();
  if(!params.has('dialog')&&!params.has('config')){
    const origin=returningDialog || history.state?.navigationDialogReturn;
    if(history.state?.navigationDialogReturn){
@@ -47674,26 +47778,89 @@ function route(){
      const opener=document.querySelector(origin);
      opener?.focus({preventScroll:true});
      opener?.scrollIntoView({block:'nearest',behavior:'instant'});
-   }else if(!restoringPart && (params.has('metric')||history.state?.fromSearch||history.state?.fromOverview) &&
-            !params.has('fact')&&!params.has('section')&&!history.state?.reading?.focus){
+   }else if(resumeNode){
+     const y=history.state.nodePosition.y;
+     const hash=location.hash;
+     requestAnimationFrame(()=>{if(location.hash===hash)scrollTo({top:y,behavior:'instant'});});
+   }else if(!firstRender && history.state?.peerReturn && restorePeer(history.state.peerReturn)){
+     return;
+   }else if(params.has('compareMetric') && !restoringPart && !history.state?.reading?.focus &&
+            !history.state?.navigationFocus?.startsWith('.overview-flow a')){
+     OverviewMetrics.revealRow(params.get('compareMetric'));
+   }else if(history.state?.overviewLanding && !restoringPart && !history.state?.navigationFocus){
+     const tab=document.querySelector('[role=tab][aria-selected=true]');
+     if(tab)focusInView(tab,'start');
+   }else if(!restoringPart && (params.has('metric')||history.state?.fromSearch||history.state?.fromOverview||
+             history.state?.enteredPart||(!directory && firstRender && params.has('node') &&
+             matchMedia('(max-width:780px)').matches && !history.state?.reading &&
+             !params.has('diagram') && !params.has('focusEntry') && !params.has('motion'))) &&
+            !params.has('fact')&&!params.has('section')&&!history.state?.reading?.focus&&
+            !history.state?.diagramReturn&&!history.state?.navigationFocus){
      const metric=params.get('metric');
      const target=(metric && el('metric-'+metric)) || (current.directory?document.querySelector('[role=tab][aria-selected=true]'):el('detail').querySelector('h2'));
      if(target){
        if(!target.matches('[role=tab]'))target.tabIndex=-1;
-       target.focus({preventScroll:true});
        // Closing a modal can interrupt smooth scrolling before the target becomes visible.
        const block=matchMedia('(max-width:780px)').matches?'start':'nearest';
-       const reveal=()=>target.scrollIntoView({block,behavior:'instant'});
-       reveal();
-       requestAnimationFrame(()=>{
-         if(document.activeElement!==target)return;
-         const r=target.getBoundingClientRect();
-         if(r.top<0||r.bottom>innerHeight)reveal();
-       });
+       focusInView(target,block);
      }
    }
  }
 }
+// Let history restore its own scroll before correcting a target that fell off screen.
+function focusInView(target,block){
+ target.focus({preventScroll:true});
+ const reveal=()=>target.scrollIntoView({block,behavior:'instant'});
+ reveal();
+ requestAnimationFrame(()=>{
+   if(!target.isConnected||document.activeElement!==target||el('dlg').open)return;
+   const r=target.getBoundingClientRect();
+   if(r.top<0||r.bottom>innerHeight||block==='start')reveal();
+ });
+}
+function showOverviewReturn(m){
+ const hash=history.state?.overviewOrigin;
+ if(!hash?.startsWith('#/'+m+'/overview?'))return;
+ const params=new URLSearchParams(hash.split('?')[1]);
+ if(params.has('dialog')||params.has('config'))return;
+ const peer=params.get('compare');
+ const zh=peer&&Object.hasOwn(model,peer)?model[m].name+' × '+model[peer].name:null;
+ const en=zh?navEnglish(model[m].name)+' × '+navEnglish(model[peer].name):null;
+ const label=zh?navLabel('返回 '+zh,'Back to '+en):
+   params.get('tab')==='capabilities'?navLabel('返回配置与能力','Back to configurations & capabilities'):
+   navLabel('返回成本拆解','Back to cost breakdown');
+ el('detail').querySelector('.depth-crumb')?.insertAdjacentHTML('afterend',
+   '<a class="overview-return" data-overview-link href="'+esc(hash)+'">'+esc(label)+'</a>');
+}
+function restorePeer(saved){
+ if(saved.hash!==location.hash)return false;
+ const peer=[...el('peers').querySelectorAll('a')].filter(a=>a.getAttribute('href')===saved.href)[saved.index];
+ if(!peer)return false;
+ for(let parent=peer.parentElement;parent;parent=parent.parentElement)if(parent.matches('details'))parent.open=true;
+ scrollTo({top:saved.y,behavior:'instant'});
+ focusInView(peer,'nearest');
+ return true;
+}
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#/"]');
+ if(!link || event.defaultPrevented || link.target || event.button!==0 ||
+    event.ctrlKey || event.shiftKey || event.altKey || event.metaKey)return;
+ retainOverview(link.hash);
+ if(!link.closest('#peers') && history.state?.peerReturn)
+   history.replaceState({...history.state,peerReturn:null},'');
+ if(link.closest('#peers')){
+   const href=link.getAttribute('href');
+   const index=[...el('peers').querySelectorAll('a')].filter(a=>a.getAttribute('href')===href).indexOf(link);
+   history.replaceState({...history.state,peerReturn:{hash:location.hash,href,index,y:scrollY}},'');
+ }else if(link.hasAttribute('data-overview-link')){
+   event.preventDefault();
+   if(link.hash!==location.hash){
+     EvidenceReading.save();
+     history.pushState({overviewLanding:true},'',link.hash);
+     route();
+   }else focusInView(document.querySelector('[role=tab][aria-selected=true]'),'start');
+ }
+});
 function decorateMapButtons(viewCfg){
  if(viewCfg)for(const button of document.querySelectorAll('#board button[data-part],#compact button[data-part]')){
    const m=current.m,target=button.dataset.part;
@@ -47721,7 +47888,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
  const link=e.target.closest('.overview-flow a[href^="#/"]');
  if(!current.directory||!link||link.target||e.defaultPrevented||e.button!==0||
-    e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||link.matches('[data-bom-part],[data-study-cost],.edu-full-cost,.research-link'))return;
+    e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||link.matches('[data-study-cost],.edu-full-cost,.research-link'))return;
  const [path,query]=link.hash.split('?'),[,m,p]=path.split('/');
  if(m!==current.m||!idsFor(m).includes(p))return;
  const params=new URLSearchParams(query);
@@ -47730,8 +47897,8 @@ document.addEventListener('click',e=>{
  const selector='.overview-flow a[href="'+CSS.escape(link.getAttribute('href'))+'"]';
  const links=[...document.querySelectorAll(selector)];
  EvidenceReading.save();
- history.replaceState({...history.state,bomReturn:null,navigationFocus:selector,navigationIndex:links.indexOf(link),navigationScroll:scrollY},'');
- history.pushState({fromOverview:true},'',link.hash);
+ if(!link.hasAttribute('data-bom-part'))history.replaceState({...history.state,bomReturn:null,navigationFocus:selector,navigationIndex:links.indexOf(link),navigationScroll:scrollY},'');
+ history.pushState({fromOverview:true,overviewOrigin:location.hash},'',link.hash);
  route();
 });
 function restoreControlFocus(hash,selector){
@@ -47758,7 +47925,7 @@ function partDestination(m,p,node,cfg,params=new URLSearchParams()){
 function editionFallback(href){return new URLSearchParams(href.split('?')[1]).has('allfrom')}
 function fallbackHint(href){return editionFallback(href)?' <small class="scope">查看全部证据</small>':''}
 function go(m,p,preserveEdition=false){if(!model[m])return; if(!idsFor(m).includes(p))p='01'; const hash=partDestination(m,p,null,preserveEdition?sameRobotParams(m).get('viewcfg'):null);
- if(location.hash!==hash){location.hash=hash}else{route()}}
+ if(location.hash!==hash){retainOverview(hash);location.hash=hash}else{route()}}
 function button(text,attrs,sel){return '<button '+attrs+' aria-pressed="'+!!sel+'" class="'+(sel?'on':'')+'">'+esc(text)+'</button>'}
 // Keep wire endpoints on the original image. Only the label-side bend moves
 // with the grid, including after font loading, a language switch or map zoom.
@@ -47816,12 +47983,12 @@ function draw(){
  el('coverage').textContent=idsFor(m).length+' 项均可查看';
 
 }
-function refButton(){return '<button class="action" data-act="proof">查看本机四问与依据</button>'}
+function refButton(){return '<button class="action" aria-haspopup="dialog" data-act="proof">查看本机四问与依据</button>'}
 function updateNavLocation(){
  const target=el('nav-location');if(!target)return;
  const family=model[current.m].family==='quad'?'四足机器人':'人形机器人';
  const label=current.directory?(overviewTab()==='capabilities'?navLabel('配置与能力','Configurations & capabilities'):navLabel('成本拆解','Cost breakdown')):partName(current.m,current.p);
- target.innerHTML='<span>'+esc(family)+'</span> / <a href="#/'+current.m+'/overview">'+esc(model[current.m].name)+'</a> / <span aria-current="page">'+esc(label)+'</span>';
+ target.innerHTML='<span>'+esc(family)+'</span> / <a data-overview-link href="#/'+current.m+'/overview">'+esc(model[current.m].name)+'</a> / <span aria-current="page">'+esc(label)+'</span>';
 }
 function render(){
  const {m,p,entry}=current,z=model[m],r=db.records[m][p],family=z.family;
@@ -47881,19 +48048,19 @@ function divisionMarkup(m,label){
 }
 document.addEventListener('change',e=>{if(e.target.id==='division-config'){const v=e.target.value;setDivisionConfig(v||standard[current.m]);el('dialog-body').innerHTML=divisionView(current.m,v);el('division-config').focus()}});
 function modal(title,body){lastTrigger=document.activeElement;el('dialog-title').textContent=title;el('dialog-body').innerHTML=body;el('dlg').showModal();el('dlg').scrollTop=0}
-const navDialogActions=['sources','guide','search'];
+const navDialogActions=['sources','guide','search','proof','gaps'];
 function navDialogParams(){return new URLSearchParams(location.hash.split('?')[1]);}
 let navDialogOpen='',navDialogUnderlying='';
 let ignoredDialogCloses=0;
 function setNavigationDialog(k,trigger){
  const params=navDialogParams(),path=location.hash.split('?')[0];
  if(params.get('dialog')===k && el('dlg').open)return;
- const region=trigger?.closest('.overview-flow')?'.overview-flow':trigger?.closest('#detail')?'#detail':'header';
+ const region=trigger?.closest('footer')?'main > footer':trigger?.closest('.overview-flow')?'.overview-flow':trigger?.closest('#detail')?'#detail':'header';
  const origin=region+' [data-act="'+k+'"]';
  EvidenceReading.save();
  params.set('dialog',k);params.delete('q');params.delete('filterModel');params.delete('filterPart');params.delete('filterType');params.delete('sourceType');
  const hash=hashFor(path,params);
- history.pushState({navigationDialogOrigin:origin},'',hash);
+ history.pushState({navigationDialogOrigin:origin,overviewOrigin:history.state?.overviewOrigin},'',hash);
  renderedRoute=location.hash;EvidenceReading.syncAddress();
  openNavigationDialog(k);
 }
@@ -47966,7 +48133,7 @@ function renderSearchResults(k){
  const list=!active?[]:filtered;
  el('nav-search-results').innerHTML=list.length?['model','metric','part','source'].map(t=>{
    const group=list.filter(x=>x.type===t);if(!group.length)return '';
-   return '<h3>'+'<span>'+esc(labels[t])+'</span> ('+group.length+')</h3>'+group.map(x=>'<article><a href="'+esc(x.href)+'"'+(x.type==='source'?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(x.label)+'</a><p class="proof">'+esc([x.m&&model[x.m].name,x.p&&x.p+' '+parts[x.p],x.extra].filter(Boolean).join(' · '))+'</p></article>').join('');
+   return '<h3>'+'<span>'+esc(labels[t])+'</span> ('+group.length+')</h3>'+group.map(x=>'<article><a data-result-id="'+esc(x.resultId||x.type+':'+(x.key||x.href))+'" href="'+esc(x.href)+'"'+(x.type==='source'?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(x.label)+'</a><p class="proof">'+esc([x.m&&model[x.m].name,x.p&&x.p+' '+parts[x.p],x.extra].filter(Boolean).join(' · '))+'</p></article>').join('');
  }).join(''):active?'<p>'+navLabel('没有匹配结果，请清空或调整筛选。','No matching results. Clear or adjust the filters.')+'</p>':'';
 }
 function markNavigation(action){
@@ -47979,7 +48146,7 @@ function markNavigation(action){
 function openNavigationDialog(k){
  navDialogOpen=k;
  dialogOpener=history.state?.navigationDialogOrigin || "";
- markNavigation(k);
+ markNavigation(['gaps','proof'].includes(k)?'browse':k);
  const params=navDialogParams();for(const key of ['dialog','q','filterModel','filterPart','filterType','sourceType'])params.delete(key);navDialogUnderlying=hashFor(location.hash.split('?')[0],params);
  const trigger=document.querySelector('header [data-act="'+k+'"]');
  if(k==='search')modal(navLabel('站内搜索','Site search'),searchForm(k));
@@ -47991,7 +48158,10 @@ function openNavigationDialog(k){
    }
    if(k==='sources'||k==='search'){renderSearchResults(k);
       const last=history.state?.searchReturn;
-      const result=last && [...el('nav-search-results').querySelectorAll('a')].find(a=>a.getAttribute('href')===last);
+      const links=[...el('nav-search-results').querySelectorAll('a')];
+      const id=history.state?.searchReturnId;
+      const result=last && (links.find(a=>a.dataset.resultId===id && a.getAttribute('href')===last)
+        || links.find(a=>a.getAttribute('href')===last));
       (result||el('nav-search').querySelector('input')).focus();}
    else el('dlg').querySelector('.close').focus();
 }
@@ -48001,7 +48171,7 @@ document.addEventListener('click',event=>{
  event.preventDefault();
  const hash=result.getAttribute('href');
  dialogOpener=""; // A result can point at the exact route that opened the dialog.
- history.replaceState({...history.state,searchReturn:hash},'');
+ history.replaceState({...history.state,searchReturn:hash,searchReturnId:result.dataset.resultId},'');
  history.pushState({fromSearch:true},'',hash);
  route();
 });
@@ -48015,7 +48185,7 @@ function updateSearchURL(form){
  const hash=hashFor(location.hash.split('?')[0],p);
  if(hash!==location.hash){
    // Filter refinements stay in the dialog entry, preserving Back to the content.
-   history.replaceState(history.state,'',hash);renderedRoute=location.hash;EvidenceReading.syncAddress();
+   history.replaceState({...history.state,searchReturn:null,searchReturnId:null},'',hash);renderedRoute=location.hash;EvidenceReading.syncAddress();
  }
  renderSearchResults(navDialogOpen);
 }
@@ -48073,7 +48243,14 @@ function act(k,trigger,fromRoute=false){
  if(k==='close'){el('dlg').close();return}
  if(k==='zoom'){setZoom(!el('board-frame').classList.contains('enlarged'));return}
  if(k==='map'){el('modelname').scrollIntoView({block:'start'});return}
+ if(k==='preview'){EvidenceReading.copyPreview();return}
  if(k==='comparison-top'){
+   const params=navDialogParams();
+   if(params.has('compareMetric')){
+     const key=params.get('compareMetric');
+     params.delete('compareMetric');
+     pushViewHash(hashFor(location.hash.split('?')[0],params),'#compare-row-'+key,'#compare-model');
+   }
    const picker=el('compare-model');
    picker.focus({preventScroll:true});
    picker.scrollIntoView({block:'center',behavior:'instant'});
@@ -48124,8 +48301,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
    const id=b.dataset.jump, m=current.m;
    const currentNode=DepthAtlas.selectedNode(m,current.p);
    const sameNumber=!current.directory && current.p===id && currentNode?.id==='p'+id;
-   el('dlg').close();
-   if(!sameNumber)go(m,id,true);
+   if(sameNumber){el('dlg').close();return;}
+   // Replace the gaps dialog entry. route() alone closes the dialog, so Back
+   // returns to its underlying view without an extra asynchronous history.back().
+   const hash=partDestination(m,id,null,sameRobotParams(m).get('viewcfg'));
+   const overviewOrigin=current.directory ? navDialogUnderlying : history.state?.overviewOrigin;
+   history.replaceState({enteredPart:true,overviewOrigin},'',hash);
+   route();
    return;
  }
  if(b.dataset.act){act(b.dataset.act,b);return}
@@ -48138,12 +48320,38 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  const deepId=selected?.id;
  if(m!==current.m&&deepId&&DepthAtlas.enabled(current.m)&&DepthAtlas.tree(current.m).has(deepId)&&!/^p(?:[0-9]+|Q[0-9]+)$/.test(deepId)){
    location.hash=DepthAtlas.compare(current.m,deepId,m);
- }else if(current.directory&&!b.dataset.part){const params=new URLSearchParams();if(overviewTab()==='capabilities')params.set('tab','capabilities');location.hash=hashFor('#/'+m+'/overview',params)}
+ }else if(current.directory&&!b.dataset.part){
+   const params=new URLSearchParams(),previous=navDialogParams();
+   if(overviewTab()==='capabilities'){
+     params.set('tab','capabilities');
+     const peer=previous.get('compare');
+     if(peer && Object.hasOwn(model,peer) && peer!==current.m){
+       const nextPeer=m===peer?current.m:peer;
+       params.set('compare',nextPeer);
+       const row=previous.get('compareMetric');
+       if(OverviewMetrics.hasRow(m,nextPeer,row))params.set('compareMetric',row);
+     }
+   }
+   location.hash=hashFor('#/'+m+'/overview',params);
+ }
  else if(m!==current.m&&!idsFor(m).includes(p)){location.hash='/'+m+'/overview?unmatched=1'}
+ else if(b.dataset.part && current.directory){
+   const hash=partDestination(m,p,null,null);
+   if(m!=='g1'){
+     const region=b.closest('#compact')?'#compact':'#board';
+     const selector=region+' [data-part="'+p+'"]';
+     const index=[...document.querySelectorAll(selector)].indexOf(b);
+     history.replaceState({...history.state,navigationFocus:selector,navigationIndex:index,navigationScroll:scrollY},'');
+   }
+   history.pushState({enteredPart:true,overviewOrigin:location.hash},'',hash);
+   route();
+   return;
+ }
  else go(m,p,Boolean(b.dataset.part));
- if(activeGroup && priorHash!==location.hash)restoreControlFocus(location.hash,'#'+activeGroup.id+' [aria-pressed="true"]');
+ if(activeGroup && priorHash!==location.hash && !navDialogParams().has('compareMetric'))restoreControlFocus(location.hash,'#'+activeGroup.id+' [aria-pressed="true"]');
  if(b.dataset.part&&priorHash!==location.hash){
    const targetHash=location.hash;
+   history.replaceState({...history.state,enteredPart:true},'');
    window.addEventListener('hashchange',()=>{
      if(location.hash!==targetHash||document.activeElement!==document.body)return;
      const heading=el('detail').querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});if(matchMedia('(max-width:780px)').matches)heading.scrollIntoView({block:'start'});}
@@ -48165,7 +48373,12 @@ el('dlg').addEventListener('close',()=>{
      renderedRoute=location.hash;EvidenceReading.syncAddress();
    }
    dialogOpener='';
-   if(location.hash===navDialogUnderlying)document.querySelector('header [data-act="'+k+'"]')?.focus({preventScroll:true});
+   if(location.hash===navDialogUnderlying){
+     const target=document.querySelector('header [data-act="'+k+'"],main [data-act="'+k+'"]')||el('modelname');
+     target.focus({preventScroll:true});
+     target.scrollIntoView({block:'nearest',behavior:'instant'});
+   }
+   EvidenceReading.updatePreview();
    return;
  }
  const {studyDialogOrigin,divisionOrigin,divisionReturn,...remaining}=history.state||{};
@@ -48198,6 +48411,14 @@ el('dlg').addEventListener('close',()=>{
  }
 });
 new ResizeObserver(()=>{if(el('board-frame').classList.contains('enlarged')&&!document.querySelector('[data-act=zoom]').offsetWidth)setZoom(false)}).observe(document.querySelector('.plate'));// A history entry whose language query changed may emit only popstate.
+// A fresh shared node opens at its heading. Reloading the same history entry
+// keeps the reader's current offset, including a deliberate scroll back to the figure.
+window.addEventListener('pagehide',()=>{
+ const params=navDialogParams();
+ if(current.directory || !params.has('node') || !matchMedia('(max-width:780px)').matches ||
+    ['dialog','config','section','diagram','fact','motion','focusEntry'].some(k=>params.has(k)))return;
+ history.replaceState({...history.state,nodePosition:{hash:location.hash,y:scrollY}},'');
+});
 function syncRoute(){if(renderedRoute!==location.hash)route()}
 window.addEventListener('popstate',syncRoute);
 window.addEventListener('hashchange',syncRoute);
