@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="1.15.5">
+<meta name="version" content="1.15.6">
 <meta name="author" content="Neil">
 <meta name="description" content="五款机器人整机、零部件、供应链与公开资料的交互研究图谱。">
 <meta property="og:title" content="Neil的机器人研究仓库">
@@ -466,6 +466,211 @@ html:not([lang="en"]) .source-original-titles { display: none; }
   .overview-toolbar{column-gap:.3rem}
   .overview-toolbar button[data-act="share-view"]{padding-inline:.2rem}
   main>footer{flex-wrap:wrap}
+}
+
+/* Reading and touch layout. The existing paper/ink palette is shared by both languages. */
+.bom-key dd[data-state="pending"], .detail .ticker[data-state="pending"] {
+  color:#854400;
+  background:#fff0dc;
+  border-inline-start:3px solid currentColor;
+  padding-inline:.4em;
+  font-weight:700;
+  max-inline-size:100%;
+  overflow-wrap:anywhere;
+}
+.bom-key > div { min-width:0; max-width:100% }
+.bom-switch strong small, .group-hint { font-size:.8125rem; line-height:1.5 }
+.bom-switch, .bom-switch > div, .legend { flex-wrap:wrap }
+.bom-table:has(a[data-bom-part]) thead th:nth-child(n+2) { text-align:end }
+#g1-editions th[scope="row"] { text-wrap:balance; word-break:normal }
+
+/* Give the link itself the full row height. Other models also use .bom-table. */
+.bom-table:has(a[data-bom-part]) tbody th { padding-block:0 }
+.bom-table tbody th a[data-bom-part] { display:flex; align-items:center; min-height:44px }
+.bom-table:has(a[data-bom-part]) tbody td { vertical-align:middle }
+.mast nav button, .mast .language-controls button, .overview-toolbar button,
+.bom-switch .bom-choice, .legend .zoom, .depth-config select, .quiet-link,
+.back-map, #report-loupe form button, #families button, #models button,
+main > footer button, .plate-foot button, .mobile-index .quick-parts button,
+.mobile-index > summary, .overview-flow summary, .public-views summary,
+.actionbar .action, .crossrefs button, .detail button.action {
+  min-width:44px;
+  min-height:44px;
+}
+.quiet-link, .refs a, .depth-figure figcaption a, .mobile-index .depth-group {
+  display:inline-flex;
+  align-items:center;
+  vertical-align:middle;
+  min-width:44px;
+  min-height:44px;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.refs a { text-underline-offset:.2em }
+.refs { align-items:center }
+.mast nav, .plate-foot, main > footer { flex-wrap:wrap }
+
+/* The center drawing retains its original aspect ratio and coordinates.
+   Row height is set by the longer label column, not the illustration. */
+#board {
+  display:grid;
+  grid-template-columns:25% 50% 25%;
+  align-items:center;
+  aspect-ratio:auto;
+  max-height:none;
+}
+#board .map-art {
+  position:relative;
+  grid-area:1 / 1 / 5 / 4;
+  width:100%;
+  aspect-ratio:760 / 565;
+  pointer-events:none;
+}
+#board .map-art .map-pin { pointer-events:auto }
+#board .map-art .wires { overflow:visible }
+#board .cluster {
+  position:relative;
+  inset:auto;
+  width:auto;
+  min-width:0;
+  max-width:none;
+  grid-column:1;
+  padding:6px 8px 6px 12px;
+  overflow-wrap:anywhere;
+}
+#board .cluster.right { grid-column:3; padding-inline:8px 12px }
+#board .cluster h3 { margin:0 }
+#board .cluster .depth-group, #board .cluster .group-row.live {
+  min-width:44px;
+  min-height:44px;
+  max-width:100%;
+  align-items:center;
+}
+#board .cluster .depth-group { display:inline-flex }
+#board .cluster .group-row.live {
+  margin:0;
+  width:100%;
+  line-height:1.35;
+  padding:3px 4px;
+}
+#board .group-row .num { flex-shrink:0 }
+#board .group-row:focus-visible { outline:2px solid var(--blue); outline-offset:-2px }
+#board-frame.enlarged #board .cluster .group-row.live { display:flex; min-height:44px }
+#board .cluster .group-hint { margin:0 0 4px }
+@container robot-plate (max-width:735px) {
+  #board-frame:not(.enlarged) #board .cluster { display:none }
+}
+
+/* Loupe and standalone vertical product photo (works with embedded data URIs). */
+#report-loupe form { flex-wrap:wrap; gap:8px }
+#report-loupe [data-native-size] {
+  border-color:var(--blue);
+  background:var(--tint);
+  font-weight:600;
+}
+#report-loupe [data-native-size][aria-pressed=true] { color:white; background:var(--blue) }
+@media (max-width:780px) {
+  #report-loupe { width:100vw; max-width:100vw; padding:6px }
+  #report-loupe form strong { flex:1 1 12rem; overflow-wrap:anywhere }
+}
+@media (max-width:520px) {
+  #report-loupe:lang(en) form strong { flex-basis:100% }
+  #report-loupe:lang(en) form button { flex:1 1 auto }
+}
+#depth-view .depth-figure[data-asset="ref-d4-reference"] > img.depth-photo {
+  height:clamp(300px,44svh,420px);
+  max-height:420px;
+  padding:8px;
+  object-fit:contain;
+}
+#detail .cap-detail h3 { font-size:1.125rem; line-height:1.4; margin:8px 0 }
+#detail .work b { font-size:1rem; line-height:1.5; color:var(--ink) }
+#detail .work p { margin:4px 0 12px }
+#detail .work p:last-child { margin-bottom:0 }
+@supports (text-autospace:ideograph-alpha ideograph-numeric) {
+  #detail:lang(zh) .work p { text-autospace:ideograph-alpha ideograph-numeric }
+}
+
+/* Scoped to numbered detail pages so the comparison header stays independent. */
+@media (min-height:680px) {
+  #detail:has(> .part-title) { overflow:clip }
+  #detail > .part-title {
+    position:sticky;
+    inset-block-start:0;
+    z-index:2;
+    padding-block:4px;
+    background:var(--paper);
+    border-bottom:1px solid var(--rule);
+  }
+  #detail :is(h3,a,button,summary,select,[tabindex]) { scroll-margin-block-start:5rem }
+}
+
+/* The dots in the torso are closer than 44px. Extend each invisible hit area
+   into a different quadrant; keep the focus ring centered on the SVG dot. */
+#board .map-pin {
+  --dx:0px; --dy:0px;
+  width:44px;
+  height:44px;
+  transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));
+  border-radius:0;
+  background:transparent;
+  outline:none;
+}
+#board .map-pin:is(:hover,:focus-visible)::after {
+  content:"";
+  position:absolute;
+  inset:12px;
+  transform:translate(calc(-1 * var(--dx)),calc(-1 * var(--dy)));
+  border-radius:50%;
+  outline:2px solid var(--blue);
+  background:#28577920;
+  pointer-events:none;
+}
+#board [data-zone="compute"] { --dx:-18px; --dy:-16px }
+#board [data-zone="motion"] { --dx:-14px; --dy:18px }
+#board [data-zone="power"] { --dx:16px; --dy:-14px }
+#board [data-layout="x2"] [data-zone="sensor"] { --dx:-15px; --dy:-14px }
+#board [data-layout="x2"] [data-zone="compute"] { --dx:-16px; --dy:15px }
+#board [data-layout="x2"] [data-zone="motion"] { --dx:16px; --dy:17px }
+#board [data-layout="x2"] [data-zone="power"] { --dx:15px; --dy:-17px }
+#board [data-layout="quad"] [data-zone="compute"] { --dx:-12px; --dy:-13px }
+#board [data-layout="quad"] [data-zone="motion"] { --dx:-11px; --dy:13px }
+#board [data-layout="quad"] [data-zone="power"] { --dx:6px; --dy:14px }
+#board [data-layout="quad"] [data-zone="body"] { --dx:12px; --dy:-10px }
+
+.mast .brand, .actionbar > button, .detail summary, .plate summary, .peerbox summary {
+  min-height:44px;
+}
+#nav-location, .depth-crumb { align-items:center }
+#nav-location a, .depth-crumb a, .actionbar > a, .crossrefs a.action,
+.depth-top .depth-back, .bom-by a, .bom-overview [role="tabpanel"] > a, #g1-motion a, .bom-part a.edu-full-cost {
+  display:inline-flex;
+  vertical-align:middle;
+  align-items:center;
+  min-width:44px;
+  min-height:44px;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.peerbox .cap-table .cap-peer {
+  display:inline-block;
+  min-height:44px;
+  min-width:44px;
+  max-width:100%;
+  vertical-align:middle;
+}
+.detail summary, .plate summary, .peerbox summary { align-content:center }
+
+/* Keep version prices together without constraining the expanded calculation rows. */
+#g1-editions tbody tr:not(.margin-math) > td { white-space:nowrap }
+#g1-editions thead th { text-wrap:balance }
+.g1-amount + p + a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  min-width:44px;
+  max-width:100%;
+  vertical-align:middle;
 }
 </style>
 
@@ -14955,7 +15160,7 @@ const G1Cost = (() => {
   const total=lines.reduce((s,row)=>s+row[3],0);
   const residual=amount('R1')+amount('R2')+amount('R3');
   const share=n=>(100*n/total).toFixed(2)+'%';
-  const levels=['#8BB59E','#B3C18B','#DFC18B','#DA9571','#BD6151'];
+  const levels=['#8BB59E','#B3C18B','#DFC18B','#DA9571','#D47D6A'];
   const color=p=>amount(p)?levels[[1,3,8,15].filter(limit=>100*amount(p)/total>=limit).length]:'#D4D6D2';
   const scope={'03':['已识别两项','Two priced items'],'10':['整包','Whole pack'],'14':['仅减速器','Gearing only'],'17':['驱动板','Drive board'],'18':['整机表两项','Two body items']};
   function basis(p){return scope[p]?t(...scope[p]):''}
@@ -14991,7 +15196,7 @@ const G1Cost = (() => {
   function table(){return '<table class="bom-table"><thead><tr><th>'+t('编号／部件','No. / component')+'</th><th>'+t('元/台','CNY/robot')+'</th><th>'+t('占比','Share')+'</th></tr></thead><tbody>'+idsFor('g1').map(p=>'<tr><th><a data-bom-part="'+p+'" href="#/g1/'+p+'"><b>'+p+'</b> '+esc(parts[p])+'</a></th><td>'+(amount(p)?money(amount(p))+(scope[p]?'<small>'+basis(p)+'</small>':''):status(p))+'</td><td>'+(amount(p)?share(amount(p)):'—')+'</td></tr>').join('')+'</tbody></table>'+detailList([['关节结构与辅材','Joint structure and consumables',amount('R1')],['主控板其他','Other mainboard items',amount('R2')],['整机其余','Other robot hardware',amount('R3')]])+note('按编号归类 35,774 元＋未细分 5,800 元＝41,574 元，差额 0 元。','Allocated CNY 35,774 + unallocated CNY 5,800 = CNY 41,574. Difference: zero.')+costSource('14')}
   const official='<a href="https://www.unitree.com/cn/g1/" target="_blank" rel="noopener noreferrer">'+ 'Unitree G1 ↗</a>';
   function lead(title,description,metrics,byline){
-    const values=metrics.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('');
+    const values=metrics.map(([label,value,state])=>'<div><dt>'+esc(label)+'</dt><dd'+(state==='pending'?' data-state="pending"':'')+'>'+esc(value)+'</dd></div>').join('');
     return '<div class="bom-lead"><h2>'+esc(title)+'</h2><p>'+esc(description)+'</p><dl class="bom-key">'+values+'</dl><p class="bom-by">'+esc(byline)+'</p></div>';
   }
   const editionRows = [
@@ -18841,7 +19046,7 @@ const industrial='工业版', education='EDU', bodyEdition='标准本体', acces
   "青春版历史预售起价",
   "Historical Youth Edition presale price, from",
   "¥98,000"
-],['主动自由度','Active DoF','29–31'],['型号毛利率','Model gross margin',pair('待核','Unverified')]],
+],['主动自由度','Active DoF','29–31'],['型号毛利率','Model gross margin',pair('待核','Unverified'),'pending']],
       by:[
   "9.8 万元为 2025 年 8 月青春版历史预售起价。主动自由度见 AimDK，按配置分列。",
   "CNY 98,000 was the August 2025 Youth Edition presale starting price. Active degrees of freedom are listed by edition in AimDK."
@@ -19244,7 +19449,7 @@ const industrial='工业版', education='EDU', bodyEdition='标准本体', acces
   function statements(rows){return rows.map(([zh,en,ids])=>'<p>'+esc(pair(zh,en))+'</p>'+refs(ids)).join('');}
   function overview(m){
     const profile=profiles[m];
-    const lead=G1Cost.lead(model[m].name,pair(...profile.lead),profile.keys.map(([z,e,v])=>[pair(z,e),v]),pair(...profile.by));
+    const lead=G1Cost.lead(model[m].name,pair(...profile.lead),profile.keys.map(([z,e,v,state])=>[pair(z,e),v,state]),pair(...profile.by));
     const links=profile.editions.map(label=>{
       const p=profile.entryPart||(m==='x2'?'03':'10');
       return '<a href="#/'+m+'/'+p+'?viewcfg='+encodeURIComponent(label)+'">'+esc(label)+'</a>';
@@ -45394,6 +45599,12 @@ Object.assign(window.ATLAS_EN, {
 
 /* Linked research views. Canonical part numbers and supplier-card links stay independent. */
 const DepthAtlas = (() => {
+  // Match only existing status values in the ticker field, before localization.
+  const pendingTickers = new Set(['独立上市代码未核实','上市主体待核','上市代码待核','独立上市代码待核']);
+  function tickerLabel(value){
+    const state = pendingTickers.has(value) ? ' data-state="pending"' : '';
+    return '<b class="ticker"'+state+'>'+esc(value)+'</b>';
+  }
   // D-120, batch 1. Keep the underlying evidence records for every standalone use.
   const reviewedDuplicateCards = new Set([
     'G1-01-01', 'G1-01-02', 'G1-02-01', 'G1-02-02', 'G1-03-03', 'G1-03-04',
@@ -45789,7 +46000,7 @@ const DepthAtlas = (() => {
         '<span class="item-top">'+(isNumber?'<b class="num">'+x.p+'</b>':'')+'<strong>'+esc(titleFor(x))+'</strong>'+fallbackHint(localLink(x))+
         (n?.id==='p13' && m==='go2' && x.id===PartLayout.d1?'<small class="scope">选配附件</small>':'')+
         (x.scope?'<small class="scope">'+esc(EditionResearch.scopeLabel(m,x.id)||x.scope)+'</small>':'')+'</span>'+
-        (x.preview?'<span class="firm">'+esc(x.preview)+'</span>':'')+(x.company?'<span class="firm">'+esc(x.company)+' <b class="ticker">'+esc(x.ticker)+'</b></span>':'')+CapabilityAtlas.short(m,x,outside(x)?'':cfg)+(outside(x)?'':G1Cost.rowPrice(m,x,cfg))+'</a>';
+        (x.preview?'<span class="firm">'+esc(x.preview)+'</span>':'')+(x.company?'<span class="firm">'+esc(x.company)+' ' + tickerLabel(x.ticker) + '</span>':'')+CapabilityAtlas.short(m,x,outside(x)?'':cfg)+(outside(x)?'':G1Cost.rowPrice(m,x,cfg))+'</a>';
     }
     function supportingNote(x){
       const note=x.supportingNote;
@@ -45996,7 +46207,7 @@ const DepthAtlas = (() => {
       detail.innerHTML=crumbs+'<div class="depth-top"><h2 tabindex="-1">'+esc(titleFor(n))+'</h2>'+back+'</div>'+
         (n.scope?'<small class="scope">'+esc(EditionResearch.scopeLabel(m,n.id)||n.scope)+'</small>':'')+
         (scope && (requestedCfg||n.editionEvidence||scope.label===PartLayout.collectionScope)?'<p class="depth-filter-note evidence-scope"><span>此条证据适用范围</span> · <strong>'+esc(scope.label)+'</strong></p>':'')+
-        (n.company?'<p class="firm">'+esc(n.company)+' <b class="ticker">'+esc(n.ticker)+'</b></p>':'')+
+        (n.company?'<p class="firm">'+esc(n.company)+' ' + tickerLabel(n.ticker) + '</p>':'')+
         reviewedEvidence(evidenceItem)+
         Object.values(db.records[m]).flatMap(part => part.items)
           .filter(item => item.redirect?.node === n.id && item.redirect.part === p)
@@ -46641,6 +46852,24 @@ function fallbackHint(href){return editionFallback(href)?' <small class="scope">
 function go(m,p,preserveEdition=false){if(!model[m])return; if(!idsFor(m).includes(p))p='01'; const hash=partDestination(m,p,null,preserveEdition?sameRobotParams(m).get('viewcfg'):null);
  if(location.hash!==hash){location.hash=hash}else{route()}}
 function button(text,attrs,sel){return '<button '+attrs+' aria-pressed="'+!!sel+'" class="'+(sel?'on':'')+'">'+esc(text)+'</button>'}
+// Keep wire endpoints on the original image. Only the label-side bend moves
+// with the grid, including after font loading, a language switch or map zoom.
+const mapLayout = new ResizeObserver(() => {
+ const board = el('board'), svg = board.querySelector('.wires');
+ if (!svg) return;
+ const box = svg.getBoundingClientRect();
+ if (!box.height) return;
+ const labels = board.querySelectorAll('.cluster h3');
+ for(const line of svg.querySelectorAll('path[data-group]')){
+   const heading = labels[line.dataset.group];
+   const link = heading.querySelector('a') || heading;
+   const r = link.getBoundingClientRect();
+   if(!r.height) continue;
+   const left = heading.parentElement.classList.contains('left');
+   const y = ((r.top + r.height/2 - box.top)*565/box.height).toFixed(2);
+   line.setAttribute('d','M'+(left?190:570)+' '+y+' H'+(left?206:554)+' L'+line.dataset.end);
+ }
+});
 function draw(){
  const {m,p}=current,z=model[m],human=z.family==='human';
  const rect=human?[208,12,346,536]:[181,103,401,332],view=human?[400,620]:[520,430];
@@ -46651,6 +46880,8 @@ function draw(){
  let gs=groups.map(g=>[...g]);
  if(!human){gs=gs.map(g=>g[4]==='hand'?[g[0],g[1],g[2],g[3],null]:g);gs[2][2]=57;gs.push(['足端','left',82,['Q01','Q02'],'foot'])}
  let wires='',labels='',pins='';
+ const rows={left:0,right:0};
+ let groupIndex=0;
  for(const [title,side,top,ids,key] of gs){const selected=ids.includes(active);
  const open=selected?active:(m==='s2'&&key==='sensor'?'02':ids[0]);
  let point=loc[key]; const known=key==='sensor';
@@ -46659,16 +46890,20 @@ function draw(){
  if(point){const [x,y]=pos(point),left=side==='left',sx=left?176:586,sy=top*5.65+9,bend=left?207:555;const shade=selected?'var(--blue)':'var(--wire)';
 
  wires+='<g class="'+(open?'wire-live':'wire-spare')+'">';
- if(open){pins+='<button class="map-pin '+(selected?'pin-active':'')+'" style="left:'+x/7.6+'%;top:'+y/5.65+'%" data-part="'+open+'" aria-label="图上位置：'+parts[open]+'" title="'+parts[open]+'"></button>'}
+ if(open){pins+='<button data-zone="'+key+'" class="map-pin '+(selected?'pin-active':'')+'" style="left:'+x/7.6+'%;top:'+y/5.65+'%" data-part="'+open+'" aria-label="图上位置：'+parts[open]+'" title="'+parts[open]+'"></button>'}
  if(m==='s2'&&open==='02'&&selected){const [cx,cy]=pos([201,269]);wires+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="white" stroke="'+shade+'" stroke-width="2"><title>腰前 RGB-D，体后相机位于背面</title></circle>'}
  if(m==='x30'&&open==='01'){const [lx,ly]=pos([79,161]);wires+='<circle cx="'+lx+'" cy="'+ly+'" r="3" stroke="'+shade+'" fill="white"/>'}
 
- wires+='<path d="M'+sx+' '+sy+' H'+bend+' L'+x+' '+y+'" fill="none" stroke="'+shade+'" stroke-width="'+(selected?1.9:1.2)+'" '+(!known?'stroke-dasharray="4 3"':'')+'/>';
+ wires+='<path data-group="'+groupIndex+'" data-end="'+x+' '+y+'" d="M'+sx+' '+sy+' H'+bend+' L'+x+' '+y+'" fill="none" stroke="'+shade+'" stroke-width="'+(selected?1.9:1.2)+'" '+(!known?'stroke-dasharray="4 3"':'')+'/>';
  if(selected)wires+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="'+shade+'" opacity=".6"/>';
  wires+='<circle cx="'+x+'" cy="'+y+'" r="'+(selected?4.5:3)+'" fill="'+shade+'"/></g>'}
- labels+='<div class="cluster '+side+(selected?' selected':!active&&key===position.system?' system-current':'')+'" style="top:'+top+'%"><h3>'+DepthAtlas.groupLink(m,key,title)+'</h3>'+ids.map(id=>'<button data-part="'+id+'" aria-label="'+id+' '+partName(m,id)+'" aria-pressed="'+(active===id)+'" class="group-row live '+(active===id?'hit':'')+'"><b class="num">'+id+'</b>'+(id==='13'&&!human?'手（标准机不适用）':parts[id])+'</button>').join('')+'</div>';
+ groupIndex++;
+ labels+='<div class="cluster '+side+(selected?' selected':!active&&key===position.system?' system-current':'')+'" style="grid-row:'+(++rows[side])+(human&&key==='joint'?' / span 2':'')+'"><h3>'+DepthAtlas.groupLink(m,key,title)+'</h3>'+ids.map(id=>'<button data-part="'+id+'" aria-label="'+id+' '+partName(m,id)+'" aria-pressed="'+(active===id)+'" class="group-row live '+(active===id?'hit':'')+'"><b class="num">'+id+'</b>'+(id==='13'&&!human?'手（标准机不适用）':parts[id])+'</button>').join('')+'</div>';
  }
- el('board').innerHTML='<img class="robot" alt="'+esc(z.name)+'原创整机线稿" src="'+((window.ATLAS_ART?.[m]||'assets/'+m+'.svg')+(active==='02'?'#optics':''))+'" style="left:'+rect[0]/7.6+'%;top:'+rect[1]/5.65+'%;width:'+rect[2]/7.6+'%;height:'+rect[3]/5.65+'%"><svg class="wires" viewBox="0 0 760 565" preserveAspectRatio="none" aria-hidden="true">'+wires+'</svg>'+pins+labels;
+ mapLayout.disconnect();
+ el('board').innerHTML='<div class="map-art" data-layout="'+(human?m:'quad')+'"><img class="robot" alt="'+esc(z.name)+'原创整机线稿" src="'+((window.ATLAS_ART?.[m]||'assets/'+m+'.svg')+(active==='02'?'#optics':''))+'" style="left:'+rect[0]/7.6+'%;top:'+rect[1]/5.65+'%;width:'+rect[2]/7.6+'%;height:'+rect[3]/5.65+'%"><svg class="wires" viewBox="0 0 760 565" preserveAspectRatio="none" aria-hidden="true">'+wires+'</svg>'+pins+'</div>'+labels;
+ mapLayout.observe(el('board'));
+ for(const item of el('board').querySelectorAll('.cluster,.cluster h3')) mapLayout.observe(item);
  el('compact').innerHTML='<details open class="mobile-index"><summary>按系统选部件</summary>'+gs.map(g=>'<section class="'+(!active&&g[4]===position.system?'system-current':'')+'"><h3>'+DepthAtlas.groupLink(m,g[4],g[0])+'</h3><div class="quick-parts">'+g[3].map(id=>button(id+' '+partName(m,id),'data-part="'+id+'"',active===id)).join('')+'</div></section>').join('')+'</details>';
  el('coverage').textContent=idsFor(m).length+' 项均可查看';
 
