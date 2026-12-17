@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="1.16.0">
+<meta name="version" content="1.16.1">
 <meta name="author" content="Neil">
 <meta name="description" content="十款机器人整机、零部件、供应链与公开资料的交互研究图谱。">
 <meta property="og:title" content="Neil的机器人研究仓库">
@@ -59370,7 +59370,7 @@ const OverviewMetrics = (() => {
   }
   function comparison(m){
     const other=new URLSearchParams(location.hash.split('?')[1]).get('compare');
-    const select='<label class="compare-picker">'+text('与另一机型对比','Compare with another model')+' <select id="compare-model"><option value="">'+text('选择对比机型','Choose a model')+'</option>'+Object.keys(model).filter(k=>k!==m).map(k=>'<option value="'+k+'"'+(k===other?' selected':'')+'>'+esc(model[k].name)+'</option>').join('')+'</select></label>';
+    const select='<label class="compare-picker"><span>'+text('与另一机型对比','Compare with another model')+'</span> <select id="compare-model"><option value="">'+text('选择对比机型','Choose a model')+'</option>'+Object.keys(model).filter(k=>k!==m).map(k=>'<option value="'+k+'"'+(k===other?' selected':'')+'>'+esc(model[k].name)+'</option>').join('')+'</select></label>';
     if(!other||m===other||!Object.hasOwn(model,other))return select;
     const byModel=[m,other].map(k=>new Map(records(k).map(r=>[r.key,r])));
     const keys=Object.keys(labels).filter(k=>byModel.some(a=>a.has(k)));
@@ -61112,7 +61112,7 @@ const SupplyStudy = (() => {
   }
   function overview() {
     const headings=[['作者的成本项目','Cost item'],['占比','Share'],['万元/台整机','CNY 10,000 per robot'],['估算范围','Scope of estimate']];
-    const rows=costs.map(r=>'<tr tabindex="-1" data-study-row="'+r.id+'"><th>'+label(...r.label)+'</th><td>'+r.share+'</td><td>'+r.amount+'</td><td>'+label(...r.scope)+'</td></tr>').join('');
+    const rows=costs.map(r=>'<tr tabindex="-1" data-study-row="'+r.id+'"><th data-study-label-en="'+esc(r.label[1])+'">'+esc(r.label[0])+'</th><td>'+r.share+'</td><td>'+r.amount+'</td><td style="white-space:normal;overflow-wrap:anywhere">'+label(...r.scope)+'</td></tr>').join('');
     const table='<table class="bom-table study-bom"><thead><tr>'+headings.map(h=>'<th>'+label(...h)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>';
     const note=para(['八项金额的下限相加为 28.5 万元，上限相加为 40 万元，占比合计 95%–100%。作者给出的整机区间为 30万–40万元，未说明伺服总成是否包含另外列出的传动件。','The eight estimates sum to CNY 285,000–400,000 and 95%–100%. The author estimates CNY 300,000–400,000 per robot and does not specify whether the servo system includes separately listed transmission parts.']);
     return '<section><h4>'+label('工业版 · 第三方部件成本估算','Industrial model · Third-party component cost estimate')+'</h4>'+para(['雪球作者“股市日记本上品”估算，Walker S2 工业版的整机硬件 BOM 约为每台 30万–40万元。作者未列明具体手型、交付批次或逐件采购单价。','Xueqiu author 股市日记本上品 estimates the Walker S2 industrial hardware BOM at CNY 300,000–400,000 per robot. The estimate does not specify the hand configuration, delivery batch or individual purchase prices.'])+refs('BOM')+summary(['展开八项估算','View the eight estimates'],table+note,'cost')+'</section>';
@@ -87861,6 +87861,404 @@ const ResearchReading = (() => {
 })();
 
 
+// Review D-001–D-034. Presentation only. Each change needs the matching
+// local context; an isolated card, comparison or source must stay self-contained.
+const ConciseCopy = (() => {
+  const text = el => el?.textContent.trim().replace(/\s+/g,' ') || '';
+  const children = (el,sel) => Array.from(el.querySelectorAll(sel));
+  const plain = el => el && !el.childElementCount && !el.closest('[hidden],details:not([open])');
+  // Scoped bilingual text, not a dictionary substitution. For example, two
+  // results both say “Figure 03” in Chinese but need different English source
+  // labels. Leave other instances of these same words completely alone.
+  const copies=new WeakMap();
+  const lang=()=>document.documentElement.lang==='en'?1:0;
+  function set(el,pair) {
+    copies.set(el,pair);
+    el.setAttribute('data-no-l10n','');
+    el.setAttribute('data-display-copy','');
+    el.textContent=pair[lang()];
+  }
+  new MutationObserver(()=>{
+    const i=lang();
+    for(const el of document.querySelectorAll('[data-display-copy]')){
+      const pair=copies.get(el);
+      if(pair && el.textContent!==pair[i])el.textContent=pair[i];
+    }
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  function name(el,pair) {
+    // Preserve the original accessible name and the disclosure state.
+    el.setAttribute('aria-label',navLabel(...pair));
+  }
+
+  // D-001–004. Keep the complete label whenever the two columns separate.
+  // Update just the copy so a map toggle or resize cannot tear down the
+  // focused buttons or the selected configuration.
+  const mapLabels = {
+    spec: [["23 自由度 · 分母 ¥41,574／台 · 中邮拆解估算","23 DoF · denominator CNY 41,574 per robot · China Post estimate"],
+           ["分母 ¥41,574／台 · 中邮拆解估算","Denominator CNY 41,574 per robot · China Post estimate"]],
+    legend: [['色块面积和出现次数不能用来累计成本。已归入 35,774 元（86.05%），尚未拆分 5,800 元。',
+              'Area and repetition do not represent additional cost. CNY 35,774 (86.05%) allocated; CNY 5,800 unallocated.'],
+             ['色块面积和出现次数不能用来累计成本。','Area and repetition do not represent additional cost.']],
+    cost: [["中邮证券估算。基础版热力图以这笔成本为分母。20 个编号已归入 35,774 元（86.05%），其余 5,800 元保留在三笔未拆项。","China Post estimate and denominator for the base-model heatmap. 20 items account for CNY 35,774 (86.05%); three unallocated entries account for CNY 5,800."],
+           ["中邮证券估算。20 个编号已归入 35,774 元（86.05%），其余 5,800 元保留在三笔未拆项。","China Post estimate. 20 items account for CNY 35,774 (86.05%). Three unallocated entries account for CNY 5,800."]]
+  };
+  function variant(el,versions,short) {
+    if(!el || el.childElementCount)return;
+    const original=text(el), target=versions[short?1:0];
+    if(!target.includes(original) && versions.some(pair=>pair.includes(original)))set(el,target);
+  }
+  function map(narrow) {
+    if(current.m!=='g1')return;
+    const heading=el('bom-tools').querySelector('.bom-switch > strong');
+    if(!heading)return;
+    const amount=el('g1-panel-cost')?.querySelector('.g1-amount + p');
+    const together=!narrow && current.directory && amount && !amount.closest('[hidden]');
+    const heat=!!el('bom-tools').querySelector('[data-map-mode="heat"][aria-pressed="true"]');
+    const label=heading.querySelector('small');
+    const hasDof=current.directory || (!el('g1-motion').hidden && el('detail').dataset.object==='p'+current.p);
+    const showAmounts=together && heat && label && mapLabels.spec.some(pair=>pair.includes(text(label)));
+    heading.hidden=!!together && !heat;
+    heading.nextElementSibling.style.marginInlineStart=heading.hidden?'auto':'';
+    variant(label,mapLabels.spec,!narrow && hasDof);
+    variant(el('bom-legend').querySelector('small > span:last-child'),mapLabels.legend,
+      showAmounts && mapLabels.cost.some(pair=>pair.includes(text(amount))));
+    variant(amount,mapLabels.cost,showAmounts);
+  }
+
+  // D-005, D-006. Other models show a parts drawing and a numbered ledger.
+  function overview(m) {
+    if(m==='g1')return;
+    const panel=el('g1-panel-cost');
+    if(!panel)return;
+    // Tab buttons can reveal this prebuilt panel without rerendering the route.
+    // Its own heading, explanation and ledger must be present together.
+    const cost=panel.querySelector(':scope > h3 + p');
+    if(cost && !cost.childElementCount && text(cost.previousElementSibling)==='单机硬件成本' &&
+       text(cost)==='单机硬件成本尚无可核分母。下表按现有编号列出成本证据，整机图显示部件位置。' && panel.querySelector('.candidate-ledger'))
+      set(cost,['尚无可核分母，整机图仅标示部件位置。','No verified denominator is available. The drawing shows part locations only.']);
+    const by=panel.querySelector('.bom-key + p.bom-by');
+    if(m==='x2' && by && !by.childElementCount && text(by)==='9.8 万元为 2025 年 8 月青春版历史预售起价。主动自由度见 AimDK，按配置分列。' &&
+       text(panel.querySelector('.bom-key dt'))==='青春版历史预售起价' && text(panel.querySelector('.bom-key dd'))==='¥98,000')
+      set(by,['预售时间为 2025 年 8 月。主动自由度见 AimDK，按配置分列。','Presale date: August 2025. Active degrees of freedom are listed by edition in AimDK.']);
+  }
+
+  // D-007. Only this link, never the independent charger specifications.
+  function charger(root) {
+    const a=root.querySelector('a[data-object-link="charger"]');
+    const pair=a?.querySelector('.cap-pair');
+    if(!pair || !a.getAttribute('href')?.startsWith('#/g1/10?node=charger') ||
+       text(a.querySelector('strong'))!=='54 V / 5 A 充电器' ||
+       text(a.querySelector('.scope'))!=='原厂配置' || text(pair)!=='产品页充电器 54 V / 5 A' ||
+       pair.querySelector('a,button,img') || a.querySelector('.fallback-hint'))return;
+    name(a,['54 V / 5 A 充电器 原厂配置 产品页充电器 54 V / 5 A ›',
+            '54 V / 5 A charger Manufacturer specification Product-page charger 54 V / 5 A ›']);
+    set(pair,['产品页所列','Listed on the product page']);
+  }
+  // D-008. Keep the statement about missing configuration evidence.
+  function guidance(root) {
+    const summary=root.querySelector(':scope > p.summary'), hint=summary?.nextElementSibling;
+    if(!plain(hint) || !hint.matches('p.depth-filter-note') || text(hint)!=='可在页首「查看配置」中选择「全部证据」，核对其他记录。' ||
+       text(summary)!=='现有资料尚未确认该配置的具体装机或部件参数。' || !root.querySelector('#depth-config option[value=""]'))return;
+    set(hint,['选「全部证据」查看其他记录。','Select All evidence for other records.']);
+  }
+
+  // D-009 / 010. Scope tags and full legal names are independent of the
+  // shortened object titles. Do not relabel any company-level process as a purchase.
+  const drawerLabels={
+    "g1/c01-124hvbv": [["雷达直供与代理 · 公司采购 公司采购 供应商 C、D、E（披露代号）","Direct and distributor lidar purchases Company purchasing record Suppliers C, D and E (filing aliases)"],["雷达直供与代理","Direct and distributor lidar purchases"]],
+    "g1/c03-1xnbrxl": [["核心板 · 公司采购渠道 公司采购 上海曜励电子科技有限公司 独立上市代码未核实","Compute board purchasing channel Company purchasing record Shanghai Yaoli Electronic Technology Separate listing unconfirmed"],["核心板渠道","Compute board purchasing channel"]],
+    "g1/c14-dt7rol": [["行星架 · 公司采购 · 宁波一创金属科技有限公司 公司采购 宁波一创金属科技有限公司 独立上市代码未核实","Planet carrier: company purchases · Ningbo Yichuang Metal Technology Company purchasing record Ningbo Yichuang Metal Technology Separate listing unconfirmed"],["行星架 · 宁波一创","Planet carrier · Ningbo Yichuang"]],
+    "g1/c14-16y98s1": [["行星架 · 公司采购 · 浙江天雕精密制造有限公司 公司采购 浙江天雕精密制造有限公司 独立上市代码未核实","Planet carrier: company purchases · Zhejiang Tiandiao Precision Manufacturing Company purchasing record Zhejiang Tiandiao Precision Manufacturing Separate listing unconfirmed"],["行星架 · 浙江天雕","Planet carrier · Zhejiang Tiandiao"]],
+    "g1/c14-z82kww": [["自润滑轴承 · 公司采购 公司采购 浙江长盛滑动轴承股份有限公司 深交所 300718","Self-lubricating bearing · company-level procurement Company purchasing record Zhejiang Changsheng Sliding Bearings Co., Ltd. Shenzhen Stock Exchange 300718"],["自润滑轴承","Self-lubricating bearing"]],
+    "go2/c03-1xnbrxl": [["核心板 · 公司采购渠道 公司采购 上海曜励电子科技有限公司 独立上市代码未核实","Compute board purchasing channel Company purchasing record Shanghai Yaoli Electronic Technology Separate listing unconfirmed"],["核心板渠道","Compute board purchasing channel"]],
+    "go2/c14-1m3hm3w": [["行星架 · 采购记录 · 宁波一创金属科技有限公司 公司采购 宁波一创金属科技有限公司 独立上市代码未核实","Planet carrier purchasing record · Ningbo Yichuang Metal Technology Company purchasing record Ningbo Yichuang Metal Technology Separate listing unconfirmed"],["行星架 · 宁波一创","Planet carrier · Ningbo Yichuang"]],
+    "go2/c14-gfeyyw": [["行星架 · 采购记录 · 浙江天雕精密制造有限公司 公司采购 浙江天雕精密制造有限公司 独立上市代码未核实","Planet carrier purchasing record · Zhejiang Tiandiao Precision Manufacturing Company purchasing record Zhejiang Tiandiao Precision Manufacturing Separate listing unconfirmed"],["行星架 · 浙江天雕","Planet carrier · Zhejiang Tiandiao"]],
+    "go2/c14-z82kww": [["自润滑轴承 · 公司采购 公司采购 浙江长盛滑动轴承股份有限公司 深交所 300718","Self-lubricating bearing · company-level procurement Company purchasing record Zhejiang Changsheng Sliding Bearings Co., Ltd. Shenzhen Stock Exchange 300718"],["自润滑轴承","Self-lubricating bearing"]],
+    "go2/c15-1pl5tst": [["绕线加工 · 公司采购 公司采购 广东宇川智能科技有限公司","Motor winding · company-level procurement Company purchasing record Guangdong Yuchuan Intelligent Technology (romanized name)"],["绕线加工","Motor winding"]],
+    "g1/c05-9zh5eb": [["风扇与均热板制造商 尚待确认 部件原厂尚待确认","Fan and vapor chamber manufacturers Unconfirmed Component manufacturer unconfirmed"],null],
+    "g1/c11-bxyq42": [["G1 电芯原厂 尚待确认 部件原厂尚待确认","G1 cell manufacturer Unconfirmed Component manufacturer unconfirmed"],null],
+    "g1/c19-1ywfez6": [["均热板与风扇原厂 尚待确认 部件原厂尚待确认","Heat spreader and fan manufacturers Unconfirmed Component manufacturer unconfirmed"],null],
+    "go2/c05-1fscrqs": [["热管与风扇制造商 尚待确认 部件原厂尚待确认","Heat pipe and fan manufacturers Unconfirmed Component manufacturer unconfirmed"],null],
+    "go2/c19-1vl6cwa": [["热管加工厂 尚待确认 部件原厂尚待确认","Heat pipe fabricator Unconfirmed Component manufacturer unconfirmed"],null]
+  };
+  function drawers(root,m) {
+    for(const d of children(root,'details.sup[data-evidence]')){
+      const rule=drawerLabels[m+'/'+d.dataset.evidence];
+      if(!rule)continue;
+      const [original,shortTitle]=rule;
+      const row=d.querySelector(':scope > summary');
+      if(!row || row.hasAttribute('aria-label') || row.querySelector('a,button') ||
+         Array.from(row.children,text).filter(Boolean).join(' ')!==original[0])continue;
+      const title=row.querySelector('strong'), firm=row.querySelector('.firm');
+      if(!title || !firm || title.childElementCount)continue;
+      if(shortTitle)set(title,shortTitle);
+      else if(text(firm)==='部件原厂尚待确认' && !firm.childElementCount)firm.remove();
+      else continue;
+      // Preserve the old accessible name, including its CSS disclosure sign.
+      const label=()=>name(row,original.map(v=>v+(d.open?' −':' +')));
+      label();
+      d.addEventListener('toggle',label);
+    }
+  }
+
+  // D-011, 012 and 034. Only the unfiltered numbered page has both passages.
+  function unfiltered(root,key,work,l3) {
+    if(key==='x2/20'){
+      const summary=root.querySelector(':scope > .summary'), tail=text(work[1]);
+      if(plain(summary) && plain(work[1]) && tail==="旧旗舰指南列 XT30UPB-F。艾迈斯目录第7页右上同号参数栏列镀金黄铜、PA；单台批次、采购渠道未核。" &&
+         text(summary)==="智元公布中空走线与外设插座号；艾迈斯同号件可定位原厂。六针 IMU 接口可定位 Molex 系列。整机线束的设计、压接、装配与采购厂未披露。永贵属合作框架。 旧旗舰指南列 XT30UPB-F。艾迈斯目录第7页右上同号参数栏列镀金黄铜、PA；单台批次、采购渠道未核。" && text(summary).endsWith(tail))
+        set(summary,[text(summary).slice(0,-tail.length).trim(),
+          "AGIBOT documents internal wiring through hollow joints and peripheral socket numbers; AMASS catalogue identifies the manufacturer for the same part number. Six-pin IMU connector identifiable to the Molex series. Robot harness designer, crimper, assembler and sourcing entity undisclosed. Yonggui: framework agreement."]);
+    }
+    if(key==='s2/01' && plain(work[0]) && text(work[0])==='独立激光雷达装机待核，设计方未披露，独立雷达装配方未披露。')
+      set(work[0],['独立激光雷达装机待核，设计方和装配方均未披露。','Installation of a separate lidar remains unverified. Its designer and assembler are undisclosed.']);
+    if(key==='go2/12' && plain(work[1]) && text(work[1])==="指定批次的上游供方待核，电源芯片晶圆／封测、磁芯材料和功率管工艺厂未与机型对应，时钟备电的单台拆机识别待证实，充电头网识别样机板上MS621FE为时钟备用电池，原厂材料表列锂锰复合氧化物正极和锂硅复合氧化物负极，电极材料供货方未披露，此物料不能用于识别10、11号动力电池。"
+       && text(l3).includes('原厂材料表列锂锰复合氧化物正极和锂硅复合氧化物负极。')
+       && root.querySelector('a[data-object-link="c12-1hcoel9"]'))
+      set(work[1],["指定批次的上游供方待核。电源芯片晶圆／封测、磁芯材料和功率管工艺厂未与机型对应。充电头网将一台样机板上的 MS621FE 识别为时钟备用电池，仍待证实。电极材料供货方未披露，不能据此识别 10、11 号动力电池。","Upstream suppliers for the specified batch remain unverified. Power chip wafer sources, packaging and test providers, magnetic core materials and power transistor fabrication plants have not been linked to this model. ChargerLAB identifies MS621FE on one sample board as the clock backup battery, pending confirmation. Electrode suppliers are undisclosed. This part does not identify the traction batteries in entries 10 and 11."]);
+  }
+
+  // D-013. These eight cost bases already describe the exact cost gap.
+  const basis={
+    "optimus/03": ["未见同版计算板成本拆分。","同版计算板成本待核，未见拆分。","Board cost for this version is unverified. No dated breakdown was found."],
+    "optimus/08": ["通信板与驱动板成本未分列。","通信板与驱动板成本未分列。","Bus and drive board costs are not itemised."],
+    "optimus/10": ["电池包无单独成本估算。","电池包无单独成本估算。","No stand-alone pack cost estimate is available."],
+    "kuavo4pro/04": ["外设线缆与通信模组未单列成本。","外设线缆与通信模组未单列成本。","Cabling and communications modules have no separate cost breakdown."],
+    "figure03/07": ["未给独立运控板成本。","未给独立运控板成本。","No motion-board cost was disclosed."],
+    "figure03/09": ["惯导未单列成本。","惯导未单列成本。","No separate inertial hardware cost is given."],
+    "figure03/14": ["没有可核的逐轴传动成本。","没有可核的逐轴传动成本。","No per-axis drivetrain cost is available."],
+    "spot/14": ["没有同一修订的分轴成本。","未核到同一硬件修订的分轴成本。","No matching cost by axis and hardware revision was found."]
+  };
+  function cost(root,key) {
+    if(!basis[key])return;
+    const [status,note]=children(root,':scope > .candidate-cost > p');
+    const [before,zh,en]=basis[key];
+    if(plain(status)&&plain(note)&&status.nextElementSibling===note &&
+       text(status)==='单项成本待核' && text(note)===before){
+      set(note,[zh,en]);
+      status.remove();
+    }
+  }
+
+  // D-014. Never apply to a mixed or partial L3 statement. Keep the full text
+  // in the visible work block, and the existing level, roles and citations below.
+  const levelPairs=new Set(["g1/01","g1/03","g1/16","g1/08","s2/01","s2/05","s2/08","s2/12","s2/19","go2/01","go2/19","x30/01","x30/14","x30/Q01"]);
+  function upstream(root,key,work,l3) {
+    if(!levelPairs.has(key) || !l3 || l3.childElementCount || !plain(work[1]))return;
+    const content=text(work[1]), second=text(l3);
+    if(text(work[1].previousElementSibling)!=='证据到哪一步' ||
+       !second.startsWith('L3 未披露。') || !text(l3.previousElementSibling).startsWith('L3 ·'))return;
+    if(content.replace(/^L3 未披露，/,'L3 未披露。')===second)
+      set(l3,['未披露，详见上方「证据到哪一步」。','Undisclosed. See “What the evidence establishes” above.']);
+  }
+
+  // D-015 and D-016. Operate on the note after the specifications table,
+  // never on the review, its references, the table or the second source group.
+  function specs(root,key) {
+    const spot=key==='spot/sp-ssdcam', scan=key==='anymal/am-scan';
+    if(!spot && !scan)return;
+    const review=root.querySelector(':scope > [data-review-card="'+(spot?'SP-06-SSDCAM':'AM-01-SCAN')+'"] > p');
+    const note=root.querySelector(':scope > .cap-detail > .cap-sheet > dl + p');
+    if(!plain(review) || !plain(note) || !note.nextElementSibling?.matches('.cap-refs'))return;
+    if(spot && text(review)==='按相机规格列示。' && text(review)===text(note))note.remove();
+    if(scan && text(review)==="满周扫描 10 Hz，每秒 30 万点，标称测距 0.4–100 m，典型精度 3 cm，水平视场 360°，垂直 ±15°。由此不能认定低反射目标可测到 100 m。"
+       && text(note)==="原厂口径 0.4–100 m、16 线、10 Hz，未注明反射率。")
+      set(note,['原厂列 16 线，未注明标称量程对应的反射率。',
+                'The maker lists 16 channels and does not specify the reflectivity for the stated range.']);
+  }
+
+  // D-017 and D-018. Result IDs distinguish identical target URLs. The
+  // index, search aliases, visible link text, headings and hrefs stay intact.
+  // Pin the reviewed text, since a new sentence can change what must remain.
+  const searchSpecs={
+    "x2:spec:0":["智元灵犀 X2 · 智元于 2026 年 9 月 29 日披露，100 台灵犀 X2 入驻爱仕达全国 100 家门店，用于零售服务。",
+      "AgiBot Lingxi X2"],
+    "x2:spec:1":["智元灵犀 X2 · Ultra 旗舰版约 39 kg，30 个主动自由度；旗舰焕新版约 39 kg，31 个。两款均有胸前 E1R、前向 Gemini 335 和内置 PC2。",
+      "AgiBot Lingxi X2 · Ultra (New Version) weighs about 39 kg and has 31 active DoF. Both list a chest E1R, a front Gemini 335 and onboard PC2."],
+    "x2:spec:2":["智元灵犀 X2 · EDU 在 AimDK 中约 33 kg、29 个主动自由度，原配 PC1。2026 年 10 月产品册列含假头高 130 cm、重 35 kg。两份资料的交付批次待核。网页三种配置沿用 AimDK 的命名。2026 年 10 月产品册另列青春焕新版及具身版，参数按各自列头读取。",
+      "AgiBot Lingxi X2 · The October 2026 brochure lists 130 cm with dummy head and 35 kg. Delivery revisions are unconfirmed. The three editions shown here follow AimDK. The October 2026 brochure also lists the refreshed Youth Edition and the Embodied Edition. Read each specification under its own column heading."],
+    "x2:spec:3":["智元灵犀 X2 · 手册列特定姿态最大负载 3 kg，全空间不超过 1 kg，均不含末端。旗舰焕新版与 EDU 的电池在 AimDK 中约 421 Wh，在后续产品册中为 500 Wh。",
+      "AgiBot Lingxi X2 · AimDK lists the battery packs for Ultra (New Version) and EDU at about 421 Wh. The later brochure lists 500 Wh."],
+    "s2:spec:0":["优必选 Walker S2 · 工业版在 0–1.8 m 作业高度双臂搬运 15 kg，头部双目使用 RGB 图像估深。双包供电支持自主换电。优必选 2025 年报介绍的 Walker S2 有 52 个自由度。开发手册描述的三代手配置全身为 42 个自由度，其中每只手 6 个。两份资料均未给出覆盖所有订单的配置对应表。",
+      "UBTECH Walker S2 · The dual-pack system supports autonomous swapping. UBTECH's 2025 annual report describes a Walker S2 with 52 degrees of freedom. The development manual describes a configuration with third-generation hands and 42 whole-body degrees of freedom, including six per hand. Neither document maps all customer orders to a configuration."],
+    "s2:spec:1":["优必选 Walker S2 · EDU 身高 176 cm，不含灵巧手重 70 kg，计算平台为 x86 与 Jetson Orin。锂电系统为 48 V，综合续航 2.5 小时。关节和手指能力按对应开发配置列示。",
+      "UBTECH Walker S2 · The 48 V battery system provides 2.5 h of combined runtime. Joint and finger figures follow the documented configuration."],
+    "go2:spec:0":["宇树 Go2 · 整机含电池约 15 kg。AIR、PRO、X、EDU 的常规载荷分别约 7、8、8、8 kg，极限约 10、10、12、12 kg；爬坡角分别为 30°、40°、40°、40°。宇树官网列最大攀爬落差约为 AIR 15 cm，PRO、X、EDU 各 16 cm。2026 年 8 月招股书的 Go2 型号介绍另列约 20 cm，未按配置说明测试条件。",
+      "Unitree Go2 · AIR, PRO, X and EDU list regular payloads of about 7, 8, 8 and 8 kg; limits are about 10, 10, 12 and 12 kg. Climbing angles are 30°, 40°, 40° and 40°. Unitree lists maximum climbable drops of about 15 cm for AIR and 16 cm each for PRO, X and EDU. Its August 2026 prospectus separately lists about 20 cm for Go2 without edition-specific test conditions."],
+    "go2:spec:1":["宇树 Go2 · AIR、PRO、X 的标准包为 8 Ah，EDU 标配 15 Ah。长续航包约 2–4 h；足端力传感器在配置表中仅 EDU 勾选。轮足 Go2-W 单列。",
+      "Unitree Go2 · About 2–4 h refers to the long-life pack. Only EDU is marked for foot-force sensors. Go2-W is a separate wheeled model."],
+    "x30:spec:0":["绝影 X30 · 云深处披露，绝影 X30 电力巡检方案于 2024 年 12 月落地新加坡能源集团地下管廊项目，2025 年完成第二阶段首批交付。",
+      "DEEP Robotics X30"],
+    "x30:spec:1":["绝影 X30 · 标准机约 56 kg，有效载荷 20 kg，有效载荷下续航约 2.5 小时。IP67，工作温度 −20 至 55°C。85 kg 属极限测试载荷。",
+      "DEEP Robotics X30 · IP67 at −20 to 55°C. The 85 kg figure is an extreme test load."],
+    "x30:spec:2":["绝影 X30 · 标准机的运控与感知主机均为 RK3588，智能控制器另有导航主机。宾大 Pro 的感知板为 Firefly AIO-3588Q，导航主机为 x86-64，四颗雷达均标为 MID-360。",
+      "DEEP Robotics X30 · The smart controller is optional. Penn identifies a Firefly AIO-3588Q perception board, x86-64 navigation and four MID-360 units on its Pro."],
+    "optimus:spec:0":["Tesla Optimus · Gen 2 的颈部有 2 个主动自由度，手部 11 自由度。演示标出全部手指具有触觉，足部可感知力与力矩。",
+      "Tesla Optimus · Tesla shows tactile sensing on every finger and foot force/torque sensing."],
+    "optimus:spec:1":["Tesla Optimus · Tesla 表述为减重 10 kg、步行速度提升 30%。这两个变化量不能给出本机绝对重量或行走速度。",
+      "Tesla Optimus · These deltas do not establish total mass or absolute speed."],
+    "optimus:spec:2":["Tesla Optimus · 2022 年架构图列 28 个身体执行器，另列手部。2024 年 11 月另一次手部展示则为手部 22 自由度，腕部与前臂另有 3 个。",
+      "Tesla Optimus · A November 2024 update describes 22 hand DoF plus three at the wrist and forearm."],
+    "optimus:spec:3":["Tesla Optimus · Tesla 在 2025 年第四季度更新中把 Gen 3 列作面向量产的设计。2026 年第三季度披露 Fremont 已开始生产，未据此给产线产品套用 Gen 2 物料。",
+      "Tesla Optimus · Tesla reported that production had begun in Fremont by Q3 2026. This does not assign Gen 2 parts to those units."],
+    "kuavo4pro:spec:0":["乐聚夸父 4 Pro · 各版高 1.66 m、重 55 kg，单臂长 0.79 m。标称行走 0.4 m/s，跑步 5 km/h。",
+      "Leju KUAVO 4 Pro · These specifications cover all variants. Rated speeds are 0.4 m/s walking and 5 km/h running."],
+    "kuavo4pro:spec:1":["乐聚夸父 4 Pro · 不含末端，标准版两臂各 5 轴、每腿 6 轴，共 22 轴。其余五版各增加头部 2 轴和两腕各 2 轴，共 28 轴。",
+      "Leju KUAVO 4 Pro · The five other variants add two head axes and two more at each wrist for 28."],
+    "kuavo4pro:spec:2":["乐聚夸父 4 Pro · 分版手册写行走 1 小时，电池 60 V、6 Ah。申报稿另写单块电池至少 2 小时，未说明运动状态。",
+      "Leju KUAVO 4 Pro · The filing separately reports at least 2 h per battery without specifying activity."],
+    "kuavo4pro:spec:3":["乐聚夸父 4 Pro · 申报稿的 Kuavo4pro 条目列 40 自由度、单臂最大负载 5 kg、全身最大负载 15 kg。具体手型、姿态和轴数口径未分列。",
+      "Leju KUAVO 4 Pro · Hand type, pose and counting basis are unspecified."],
+    "kuavo4pro:spec:4":["乐聚夸父 4 Pro · 2026 年 5 月 Kuavo 赛项把 22 轴 4Pro 的单臂额定负载列为 2.5 kg。额定负载与申报稿中的最大值不能互换。",
+      "Leju KUAVO 4 Pro · The competition handbook gives the rated load. Rated and maximum loads are distinct."],
+    "kuavo4pro:spec:5":["乐聚夸父 4 Pro · 进阶版列二指爪。展厅版、展厅算力版和 Max A 列灵巧手。Max B 明列触觉灵巧手。两个 Max 版本还列两台 D405 腕部相机。",
+      "Leju KUAVO 4 Pro · Showroom, Showroom Compute and Max A list dexterous hands. Max B names tactile hands. Both Max variants also list two D405 wrist cameras."],
+    "figure03:spec:0":["Figure 03 · 官网列高 5 英尺 8 英寸、重 61 kg、速度 1.2 m/s。与 Figure 02 相比，厂方称重量减少 9%。",
+      "Figure 03 · The figures come from the product page. Figure reports a 9% mass reduction versus Figure 02."],
+    "figure03:spec:1":["Figure 03 · 20 kg 是官网整机载荷栏的数值，未给伸臂距离或单臂、双臂分配。",
+      "Figure 03 · Listed on the product page."],
+    "figure03:spec:2":["Figure 03 · 厂方给出电池 2.3 kWh、运行 5 小时、感应充电 2 kW，未提供同一物流任务下的实测循环。",
+      "Figure 03 · Figure’s stated specifications."],
+    "figure03:spec:3":["Figure 03 · 2026 年在 BMW Spartanburg 展示零件排序与拉车。2025 年参与超过 3 万辆 X3 生产的钣金上料项目属于 Figure 02。",
+      "Figure 03 · The 2025 sheet-metal project supporting more than 30,000 X3s used Figure 02."],
+    "spot:spec:0":["Boston Dynamics Spot · 在产规格表列机长 1,100 mm、宽 500 mm，含电池 33.8 kg。默认行走高度 610 mm，可在 520–700 mm 范围内变化。四腿共 12 个自由度。",
+      "Boston Dynamics Spot · Walking height defaults to 610 mm within a 520–700 mm range. The legs have 12 DoF in total."],
+    "spot:spec:1":["Boston Dynamics Spot · 在产表把背部所有载荷合计的建议上限列为 20.43 kg，要求考虑重心分布。SDK 5.2.0 中 Gamma 表和载荷开发指南均列 14 kg。具体机器人应核对硬件版本。",
+      "Boston Dynamics Spot · The recommendation comes from the current sheet. The SDK 5.2.0 Gamma table and payload guide each state 14 kg. Hardware revision matters."],
+    "spot:spec:2":["Boston Dynamics Spot · 选装 Spot Arm 连夹爪重 8 kg，增加六个臂轴和一个夹爪轴。22°C 下最多举升 11 kg，伸出 500 mm 时可持续举升 5 kg。",
+      "Boston Dynamics Spot · At 22°C it can lift up to 11 kg, or 5 kg continuously at 500 mm extension."],
+    "spot:spec:3":["Boston Dynamics Spot · 在产表列 564 Wh，本体典型运行约 90 分钟，向载荷供电时约 60 分钟。Gamma 表列 605 Wh、32.5 kg，不能把两版的电池和重量互换。",
+      "Boston Dynamics Spot · The figures are from the current sheet. The Gamma sheet lists 605 Wh and 32.5 kg. The records refer to different specifications."],
+    "spot:spec:4":["Boston Dynamics Spot · Spot EAP 2 把激光雷达与 Core I/O 配在一起。Spot Cam 2 则带变焦和热成像，可与机械臂共用平台。各条为单独证据视图。",
+      "Boston Dynamics Spot · Spot Cam 2 provides zoom and thermal imaging and can share the platform with the arm. Each view isolates one set of evidence."],
+    "anymal:spec:0":["ANYbotics ANYmal · 默认行走姿态长 930 mm、宽 530 mm、高 890 mm，卧倒高度 470 mm。D 代本体重 50 kg，装上 5.7 kg 巡检载荷后为 55.7 kg。",
+      "ANYbotics ANYmal · Generation D weighs 50 kg or 55.7 kg with its 5.7 kg inspection payload."],
+    "anymal:spec:1":["ANYbotics ANYmal · 每条腿有两个髋轴和一个膝轴，四腿共 12 轴。巡检云台另有水平旋转与俯仰两轴。防爆型 ANYmal X 另有认证，未并入 D。",
+      "ANYbotics ANYmal · Inspection pan and tilt add two axes. Hazardous-area certification for ANYmal X is separate."],
+    "anymal:spec:2":["ANYbotics ANYmal · 定制载荷通常上限为 10 kg。可至 15 kg，但速度和工作时间等性能会下降。原厂另列最高步速 1.3 m/s，地形会影响速度。",
+      "ANYbotics ANYmal · Up to 15 kg is possible with reduced performance such as speed and runtime. The separate maximum walking speed of 1.3 m/s depends on terrain."],
+    "anymal:spec:3":["ANYbotics ANYmal · 满电运行 90–120 分钟，标称满电里程 4 km。典型巡检任务可达 2 km，取决于载荷重量和巡检点数。",
+      "ANYbotics ANYmal · A typical inspection mission covers up to 2 km depending on payload and inspection points."]
+  };
+  function search(list) {
+    for(const a of list.querySelectorAll('article a[data-result-id*=":spec:"]')){
+      const rule=searchSpecs[a.dataset.resultId], note=a.nextElementSibling;
+      if(!rule || !note?.matches('p.proof') || note.childElementCount || text(note)!==rule[0])continue;
+      const headline=text(a), at=rule[0].indexOf(' · ');
+      const body=rule[0].slice(at+3);
+      if(!headline || at<1 || !body.startsWith(headline) || !/[。；]/.test(body.charAt(headline.length)))continue;
+      const remainder=body.slice(headline.length+1).trim();
+      const short=rule[0].slice(0,at)+(remainder?' · '+remainder:'');
+      set(note,[short,rule[1]]);
+    }
+  }
+
+  // D-019. Only if this specific lab-unit label comes BEFORE its sentence.
+  const labNotes={
+    "g1/01": ["DyCo-AI · EDU Ultimate B 实验机","DyCo-AI 的 G1 EDU Ultimate B 装有览沃 MID-360 激光雷达。",
+      "这台 G1 装有览沃 MID-360 激光雷达。","DyCo-AI lists a Livox MID-360 lidar on this G1."],
+    "g1/02": ["DyCo-AI · EDU Ultimate B 实验机","DyCo-AI 的 G1 EDU Ultimate B 配有 RealSense D435i。实验室默认诊断读取彩色画面，深度数据流默认关闭。",
+      "这台 G1 配有 RealSense D435i。实验室默认诊断读取彩色画面，深度数据流默认关闭。","DyCo-AI lists a RealSense D435i on this G1. The default diagnostic reads the colour image with the depth stream disabled."],
+    "go2/03": ["DyCo-AI · Go2 EDU-U7 实验机","DyCo-AI 的 Go2 EDU-U7 配有机载 Jetson 开发电脑，设备表未注明模组型号。",
+      "这台样机配有机载 Jetson 开发电脑，设备表未注明模组型号。","The inventory lists an onboard Jetson development computer without identifying the module model."],
+    "go2/13": ["DyCo-AI · Go2 EDU-U7 实验机","DyCo-AI 的 Go2 EDU-U7 交付时随附 D1 机械臂，实验室尚未完成装臂后的系统集成验证。",
+      "这台样机交付时随附 D1 机械臂，实验室尚未完成装臂后的系统集成验证。","A D1 arm came with this unit. The lab has yet to validate system integration with the arm installed."]
+  };
+  function lab(root,key) {
+    const rule=labNotes[key];
+    if(!rule)return;
+    for(const note of children(root,':scope > [data-install-group] > small.scope + p')){
+      if(plain(note) && text(note.previousElementSibling)===rule[0] && text(note)===rule[1])
+        set(note,[rule[2],rule[3]]);
+    }
+  }
+
+  // D-020–033. The same local ID can occur on two robots. Check the model,
+  // node and complete review ID, then require the actual echo in this view.
+  // Preserve all additional claims and both groups of links, in place.
+  const reviewIds={
+    "x2/c03-pzqjkc": "X2-03-02" /* D-020 */,
+    "x2/c14-1z0moxh": "X2-14-03" /* D-021 */,
+    "x2/c15-ntgnb8": "X2-15-01" /* D-022 */,
+    "x2/c15-1pn8oe3": "X2-15-02" /* D-023 */,
+    "x2/c18-1wt6mc0": "X2-18-02" /* D-024 */,
+    "s2/c15-1pq5m6q": "S2-15-01" /* D-025 */,
+    "s2/c13-1ikgwmq": "S2-13-02" /* D-026 */,
+    "go2/wifi": "GO2-04-06" /* D-027 */,
+    "go2/c15-sdbex": "GO2-15-01" /* D-028 */,
+    "x30/c01-js9cjw": "X30-01-02" /* D-029 */,
+    "x30/c15-av123k": "X30-15-02" /* D-030 */,
+    "x30/c17-18gppco": "X30-17-02" /* D-031 */,
+    "x30/c10-2iv5to": "X30-10-02" /* D-032 */,
+    "x30/c18-1cf2l2q": "X30-18-02" /* D-033 */
+  };
+  const extraNotes={
+    "X2-03-02": ["AimDK 的 Ultra 旗舰版和旗舰焕新版均列 RK3588S 与 RK3588，EDU 列 RK3588。2026 年 10 月产品册另在青春焕新版一列将 RK3588 标为运控、RK3588S 标为交互。",
+      "AimDK 的 Ultra 旗舰版和旗舰焕新版均列 RK3588S 与 RK3588，EDU 列 RK3588。青春焕新版的运控和交互分工见 2026 年 10 月产品册。",
+      "AimDK lists RK3588S and RK3588 for both Ultra and Ultra (New Version), and RK3588 for EDU. The roles for the refreshed Youth Edition above come from the October 2026 brochure."],
+    "S2-13-02": ["优必选第五代灵巧手有 19 个主动旋转自由度，集成触觉与视觉感知。年报未按客户或批次列出 Walker S2 配用第五代手的情况。",
+      "年报未按客户或批次列出 Walker S2 配用第五代手的情况。",
+      "The annual report does not identify Walker S2 customers or delivery batches fitted with this hand."]
+  };
+  function review(root,key) {
+    const id=reviewIds[key];
+    if(!id)return;
+    const a=root.querySelector(':scope > section[data-review-card="'+id+'"] > p');
+    if(!plain(a) || !text(a))return;
+    const candidates=children(root,':scope > p:not([class])').filter(p=>
+      (a.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      !p.attributes.length && p.childElementCount===1 && !p.firstElementChild.attributes.length &&
+      !p.firstElementChild.childElementCount && text(p).includes(text(a)));
+    if(candidates.length!==1)return;
+    const b=candidates[0], more=b.firstElementChild;
+    if(id==='X2-15-01'){
+      if(more.matches('strong') && text(b)==='旗舰焕新版电机资料 · '+text(a)){
+        set(more,['上述电机资料对应旗舰焕新版。','The motor specifications above refer to Ultra (New Version).']);
+        b.replaceChildren(more);
+      }
+      return;
+    }
+    if(!more.matches('span') || !text(more) || b.childNodes.length!==2 ||
+       b.firstChild.nodeType!==Node.TEXT_NODE || text(b.firstChild)!==text(a))return;
+    const extra=extraNotes[id];
+    if(extra){
+      if(text(more)!==extra[0])return;
+      set(more,[extra[1],extra[2]]);
+    }
+    b.firstChild.remove(); // Keep the distinct supplement and its own reference group.
+  }
+
+  function panel(m,p,params,isOverview) {
+    if(isOverview){overview(m);return}
+    const root=el('detail'), id=root.dataset.object, cfg=params.get('viewcfg');
+    if(id==='p'+p){
+      const key=m+'/'+p;
+      if(cfg)guidance(root);
+      if(m==='g1'||m==='go2'){drawers(root,m);lab(root,key)}
+      cost(root,key);
+      if(!cfg && (levelPairs.has(key) || ['x2/20','s2/01','go2/12'].includes(key))){
+        const work=children(root,':scope > .work > p');
+        const l3=root.querySelector(':scope > .upstream-evidence > dl > dd:nth-of-type(3)');
+        unfiltered(root,key,work,l3);
+        upstream(root,key,work,l3);
+      }
+    }else{
+      if(!id)return;
+      const key=m+'/'+id;
+      if(key==='g1/accessories')charger(root);
+      // Peer links can focus a capabilities sheet below the review.
+      // Keep the scanner's full range, frequency and caveat at that anchor.
+      const standalone=key==='anymal/am-scan' && (params.has('fact') || params.get('section')==='capabilities');
+      if(!standalone)specs(root,key);
+      review(root,key);
+    }
+  }
+  const narrow=matchMedia('(max-width:780px)');
+  const refreshMap=()=>map(narrow.matches);
+  narrow.addEventListener('change',refreshMap);
+  return {panel,search,refreshMap};
+})();
+
 'use strict';
 const db=window.ATLAS_DATA;
 // These labels also occur in composite DOM text. Register them before the translation index is built.
@@ -87989,6 +88387,8 @@ function pushViewHash(hash,previousFocus,nextFocus,extra={}){
 }
 function overviewTab(){return new URLSearchParams(location.hash.split('?')[1]).get('tab')==='capabilities'?'capabilities':'cost'}
 function updateOverviewTitle(){
+ // Tabs also change in place, without a full route render.
+ ConciseCopy.refreshMap();
  const zh=overviewTab()==='capabilities'?'配置与能力':'成本拆解';
  const en=overviewTab()==='capabilities'?'Configurations & capabilities':'Cost breakdown';
  const peer=navDialogParams().get('compare');
@@ -88135,7 +88535,11 @@ function route(){
  if(el('dlg').open){ignoredDialogCloses++;el('dlg').close();}
  navDialogOpen='';
  markNavigation('browse');
- render();DepthAtlas.paint();if(!directory)ResearchReading.paint(m,p,params);G1Cost.mount();if(directory)updateOverviewTitle();EvidenceReading.restore();CapabilityAtlas.revealFact(params);
+ render();DepthAtlas.paint();if(!directory)ResearchReading.paint(m,p,params);
+ G1Cost.mount();
+ // Resolve the active overview only after the mobile lead has moved.
+ ConciseCopy.panel(m,p,params,directory);
+ if(directory)updateOverviewTitle();EvidenceReading.restore();CapabilityAtlas.revealFact(params);
  const restoringPart=directory && history.state?.bomReturn && !returningDialog && !params.has('dialog') && !params.has('config');
  if(restoringPart || !directory)G1Cost.restoreFocus();
  if(!restoringPart&&!returningDialog&&history.state?.navigationFocus&&!params.has('dialog')&&!params.has('fact')&&!params.has('section')){
@@ -88361,6 +88765,7 @@ document.addEventListener('click',event=>{
  }
 });
 function decorateMapButtons(viewCfg){
+ ConciseCopy.refreshMap();
  if(viewCfg)for(const button of document.querySelectorAll('#board button[data-part],#compact button[data-part]')){
    const m=current.m,target=button.dataset.part;
    if(!db.records[m][target])continue;
@@ -88637,6 +89042,7 @@ function renderSearchResults(k){
    const group=list.filter(x=>x.type===t);if(!group.length)return '';
    return '<h3>'+'<span>'+esc(labels[t])+'</span> ('+group.length+')</h3>'+group.map(x=>'<article><a data-result-id="'+esc(x.resultId||x.type+':'+(x.key||x.href))+'" href="'+esc(x.href)+'"'+(x.type==='source'?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(x.label)+'</a><p class="proof">'+esc([x.m&&model[x.m].name,x.p&&x.p+' '+parts[x.p],x.extra].filter(Boolean).join(' · '))+'</p></article>').join('');
  }).join(''):active?'<p>'+navLabel('没有匹配结果，请清空或调整筛选。','No matching results. Clear or adjust the filters.')+'</p>':'';
+ if(k==='search')ConciseCopy.search(el('nav-search-results'));
 }
 function markNavigation(action){
  for(const button of document.querySelectorAll('.mast nav [data-act]')){
@@ -91757,7 +92163,8 @@ route();
     const pair=saved?.get(key);
     const original=pair&&value===pair.en?pair.zh:value;
     if(language!=='en'&&!pair)return;
-    const en=pair&&pair.zh===original?pair.en:translate(original);
+    const studyLabel=key==='text' && node.parentElement?.dataset.studyLabelEn;
+    const en=studyLabel || (pair&&pair.zh===original?pair.en:translate(original));
     if(en!==original){
       const map=saved||new Map();
       map.set(key,{zh:original,en});originals.set(node,map);
