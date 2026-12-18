@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="1.16.1">
+<meta name="version" content="1.16.2">
 <meta name="author" content="Neil">
 <meta name="description" content="十款机器人整机、零部件、供应链与公开资料的交互研究图谱。">
 <meta property="og:title" content="Neil的机器人研究仓库">
@@ -12488,6 +12488,15 @@ X16.sources = {
   "type": "企业披露",
   "date": "2025-06",
   "checked": "2026-12-15"
+ },
+ "KV_I71260P": {
+  "url": "https://www.intel.com/content/www/us/en/products/sku/226254/intel-core-i71260p-processor-18m-cache-up-to-4-70-ghz/specifications.html",
+  "title": "Intel Core i7-1260P · CPU 规格",
+  "publisher": "Intel",
+  "type": "器件规格",
+  "date": "",
+  "locator": "CPU 规格，核心数、总线程数及最大睿频",
+  "checked": "2026-12-18"
  }
 };
 
@@ -18272,25 +18281,27 @@ X16.data.kuavo4pro = {
      "refs": [
       "KV_HALL",
       "KV_I7",
-      "KV_CAT"
+      "KV_CAT",
+      "KV_I71260P"
      ],
-     "detail": "手册在同一台主机下列 Core i7-12700K 与 Iris Xe。Intel 对这颗 CPU 列的是 UHD 770。Intel 目录的近似订货号为 RNUC12WSKi70000，首字母不同，列 i7-1260P。仅凭近似编号无法替换手册里的处理器。",
+     "detail": "乐聚展厅版手册列 SWNUC12WSKI70000，CPU 为 Core i7-12700K，GPU 栏写 Iris Xe。手册的 12 核、20 线程和最高 5.0 GHz 与 Intel 的 i7-12700K 规格相符，但这颗处理器内置 UHD 770。Intel 目录中近似的 RNUC12WSKi70000 配 i7-1260P，规格为 12 核、16 线程、最高 4.70 GHz。两项订货标记不同，展厅版实机的主机型号、CPU 和图形配置仍待核。",
      "evidenceReview": {
       "card": "KV-03-NUC",
       "revisedBody": true,
       "status": "展厅版 · 型号待核",
       "claimGroups": [
        {
-        "text": "手册在同一台主机下列 Core i7-12700K 与 Iris Xe。Intel 对这颗 CPU 列的是 UHD 770。",
+        "text": "乐聚展厅版手册列 SWNUC12WSKI70000，CPU 为 Core i7-12700K，GPU 栏写 Iris Xe。手册的 12 核、20 线程和最高 5.0 GHz 与 Intel 的 i7-12700K 规格相符，但这颗处理器内置 UHD 770。",
         "refs": [
          "KV_HALL",
          "KV_I7"
         ]
        },
        {
-        "text": "Intel 目录的近似订货号为 RNUC12WSKi70000，首字母不同，列 i7-1260P。仅凭近似编号无法替换手册里的处理器。",
+        "text": "Intel 目录中近似的 RNUC12WSKi70000 配 i7-1260P，规格为 12 核、16 线程、最高 4.70 GHz。两项订货标记不同，展厅版实机的主机型号、CPU 和图形配置仍待核。",
         "refs": [
-         "KV_CAT"
+         "KV_CAT",
+         "KV_I71260P"
         ]
        }
       ]
@@ -49463,7 +49474,12 @@ for(const [cn,english] of Object.entries({
  "BrainCo · 参考手册 · 未证装机": "BrainCo · reference manual · installation unconfirmed",
  "SL · Spot 整腿总成订单": "SL · Spot full leg assembly order",
  "2024 年接单 · 装机批次待核": "2024 order · installation batches unverified",
- "SL Corporation 在 2024 年业务回顾中披露，已取得 Boston Dynamics 旗下 Spot 的整腿总成订单。该页未列硬件版本、数量和单价，不能据此确认交付批次或腿内电机与传动件的供应商。": "In its review of 2024, SL Corporation reported an order for the full leg assembly of Boston Dynamics’ Spot. The page gives no hardware revision, quantity or unit price. It does not identify delivered batches or the suppliers of the leg motors and transmission parts."
+ "SL Corporation 在 2024 年业务回顾中披露，已取得 Boston Dynamics 旗下 Spot 的整腿总成订单。该页未列硬件版本、数量和单价，不能据此确认交付批次或腿内电机与传动件的供应商。": "In its review of 2024, SL Corporation reported an order for the full leg assembly of Boston Dynamics’ Spot. The page gives no hardware revision, quantity or unit price. It does not identify delivered batches or the suppliers of the leg motors and transmission parts.",
+ "乐聚展厅版手册列 SWNUC12WSKI70000，CPU 为 Core i7-12700K，GPU 栏写 Iris Xe。手册的 12 核、20 线程和最高 5.0 GHz 与 Intel 的 i7-12700K 规格相符，但这颗处理器内置 UHD 770。": "Leju lists SWNUC12WSKI70000, a Core i7-12700K and Iris Xe for the showroom version. The 12 cores, 20 threads and maximum turbo frequency of 5.0 GHz match Intel’s i7-12700K specifications, but its integrated GPU is UHD Graphics 770.",
+ "Intel 目录中近似的 RNUC12WSKi70000 配 i7-1260P，规格为 12 核、16 线程、最高 4.70 GHz。两项订货标记不同，展厅版实机的主机型号、CPU 和图形配置仍待核。": "Intel’s similarly named RNUC12WSKi70000 kit uses an i7-1260P with 12 cores, 16 threads and a maximum turbo frequency of 4.70 GHz. The identifiers differ. The computer, CPU and graphics configuration of the delivered unit remain unverified.",
+ "乐聚展厅版手册列 SWNUC12WSKI70000，CPU 为 Core i7-12700K，GPU 栏写 Iris Xe。手册的 12 核、20 线程和最高 5.0 GHz 与 Intel 的 i7-12700K 规格相符，但这颗处理器内置 UHD 770。Intel 目录中近似的 RNUC12WSKi70000 配 i7-1260P，规格为 12 核、16 线程、最高 4.70 GHz。两项订货标记不同，展厅版实机的主机型号、CPU 和图形配置仍待核。": "Leju lists SWNUC12WSKI70000, a Core i7-12700K and Iris Xe for the showroom version. The 12 cores, 20 threads and maximum turbo frequency of 5.0 GHz match Intel’s i7-12700K specifications, but its integrated GPU is UHD Graphics 770. Intel’s similarly named RNUC12WSKi70000 kit uses an i7-1260P with 12 cores, 16 threads and a maximum turbo frequency of 4.70 GHz. The identifiers differ. The computer, CPU and graphics configuration of the delivered unit remain unverified.",
+ "Intel Core i7-1260P · CPU 规格": "Intel Core i7-1260P · CPU specifications",
+ "CPU 规格，核心数、总线程数及最大睿频": "CPU Specifications, total cores, total threads and max turbo frequency"
 }))if(!Object.hasOwn(window.ATLAS_EN,cn))window.ATLAS_EN[cn]=english;
 
 // The expansion remains outside the v1.15.8 supply ledger until legacy overrides finish.
@@ -86067,6 +86083,396 @@ for(const id of X16.ids){
   X16.add(auditedPartEvidence,id,audit);
 }
 
+// v1.16.2. Apply the approved bilingual research after the historical ledgers,
+// before constructing the trees and search index. Never mutate data on navigation.
+const ResearchSupplement = (()=>{
+  'use strict';
+  const {sources,records}=window.ATLAS_DATA, en=window.ATLAS_EN;
+  const edu='EDU', fresh='旗舰焕新版', old='Ultra 旗舰版';
+  function bi(zh,english){
+    if(zh!==english && !Object.hasOwn(en,zh))en[zh]=english;
+    return zh;
+  }
+  const refs={
+   "X2_NEW_GUIDE": {
+    "url": "https://agirobot.feishu.cn/wiki/VXqcwkwN4ib3tKkNxg9ckNPWnnc",
+    "title": "智元 X2 旗舰焕新版 · 使用指南 §2.8",
+    "publisher": "智元机器人",
+    "type": "机型手册",
+    "date": "",
+    "locator": "V1.1.0 §2.8，旗舰焕新版列，重量、电池能量及连续行走条件",
+    "checked": "2026-12-18"
+   },
+   "X2_BATTERY_NOTE": {
+    "url": "https://www.agibot.com.cn/products/X2",
+    "title": "智元 X2 焕新版 · 电池与充电及注 11",
+    "publisher": "智元机器人",
+    "type": "整机厂资料",
+    "date": "",
+    "locator": "电池与充电及注 11，按两款焕新版的交付批次和订单核对",
+    "checked": "2026-12-18"
+   },
+   "X2_EDU_SPEC": {
+    "url": "https://agirobot.feishu.cn/wiki/XqtNwMhlfiIZHckkB7VcP7NHnZf",
+    "title": "智元 X2 EDU 使用指南 · 整机规格 §3.4",
+    "publisher": "智元机器人",
+    "type": "机型手册",
+    "date": "",
+    "locator": "§3.4，整机重量、电池能量及行走条件",
+    "checked": "2026-12-18"
+   },
+   "X2_EDU_PACK": {
+    "url": "https://agirobot.feishu.cn/wiki/XqtNwMhlfiIZHckkB7VcP7NHnZf",
+    "title": "智元 X2 EDU 使用指南 · 电池包 §2.1、§2.5.4 第 26 行",
+    "publisher": "智元机器人",
+    "type": "机型手册",
+    "date": "",
+    "locator": "§2.1 装箱清单、§2.5.4 腰胯与配件表第 26 行，独立电池包",
+    "checked": "2026-12-18"
+   },
+   "X2_EDU_KNEE": {
+    "url": "https://agirobot.feishu.cn/wiki/XqtNwMhlfiIZHckkB7VcP7NHnZf",
+    "title": "智元 X2 EDU 使用指南 · 双膝 §2.5.2 各第 34 行",
+    "publisher": "智元机器人",
+    "type": "机型手册",
+    "date": "",
+    "locator": "§2.5.2 左右腿各第 34 行、§2.4 双腿爆炸图、§3.2 Knee、§2.6 腿部作业书第 2、9 页",
+    "checked": "2026-12-18"
+   },
+   "X2_EDU_JOINTS": {
+    "url": "https://agirobot.feishu.cn/wiki/XqtNwMhlfiIZHckkB7VcP7NHnZf",
+    "title": "智元 X2 EDU 使用指南 · 关节清单 §2.5.1、§2.5.2、§2.5.4",
+    "publisher": "智元机器人",
+    "type": "机型手册",
+    "date": "",
+    "locator": "§2.5.1 双臂、§2.5.2 双腿、§2.5.4 腰胯，分别按清单用量合计",
+    "checked": "2026-12-18"
+   },
+   "NS_REG_150": {
+    "url": "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-11-15/468b69ff3a1ae3da2b2cdf4b435da7f0.pdf#page=150",
+    "title": "纽氏达特注册稿 · 150 页直销客户",
+    "publisher": "纽氏达特",
+    "type": "监管披露",
+    "date": "2026-11-15",
+    "locator": "2026 年 11 月注册稿 PDF 第 150 页，主要直销客户名单中的智元",
+    "checked": "2026-12-18"
+   },
+   "NS_REG_162": {
+    "url": "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-11-15/468b69ff3a1ae3da2b2cdf4b435da7f0.pdf#page=162",
+    "title": "纽氏达特注册稿 · 162 页智元交易",
+    "publisher": "纽氏达特",
+    "type": "监管披露",
+    "date": "2026-11-15",
+    "locator": "2026 年 11 月注册稿 PDF 第 162 页，与智元的销售和反向采购按方向分列",
+    "checked": "2026-12-18"
+   },
+   "NS_REG_155": {
+    "url": "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-11-15/468b69ff3a1ae3da2b2cdf4b435da7f0.pdf#page=155",
+    "title": "纽氏达特注册稿 · 155 页前五大客户",
+    "publisher": "纽氏达特",
+    "type": "监管披露",
+    "date": "2026-11-15",
+    "locator": "2026 年 11 月注册稿 PDF 第 155 页，2025 年及 2026 年上半年的主要客户销售额与主营收入占比",
+    "checked": "2026-12-18"
+   },
+   "NS_REG_156": {
+    "url": "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-11-15/468b69ff3a1ae3da2b2cdf4b435da7f0.pdf#page=156",
+    "title": "纽氏达特注册稿 · 156 页优必选客户组注 1",
+    "publisher": "纽氏达特",
+    "type": "监管披露",
+    "date": "2026-11-15",
+    "locator": "2026 年 11 月注册稿 PDF 第 156 页，注 1，深圳市优必选与无锡优奇智能科技合并列示",
+    "checked": "2026-12-18"
+   },
+   "NS_REG_309": {
+    "url": "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-11-15/468b69ff3a1ae3da2b2cdf4b435da7f0.pdf#page=309",
+    "title": "纽氏达特注册稿 · 309 页框架及订单",
+    "publisher": "纽氏达特",
+    "type": "监管披露",
+    "date": "2026-11-15",
+    "locator": "2026 年 11 月注册稿 PDF 第 309 页，销售合同说明，标的以订单为准",
+    "checked": "2026-12-18"
+   },
+   "NS_REG_310": {
+    "url": "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-11-15/468b69ff3a1ae3da2b2cdf4b435da7f0.pdf#page=310",
+    "title": "纽氏达特注册稿 · 310 页签约方",
+    "publisher": "纽氏达特",
+    "type": "监管披露",
+    "date": "2026-11-15",
+    "locator": "2026 年 11 月注册稿 PDF 第 310 页，销售合同表第 3 行，2025 年 1 月 1 日签约方",
+    "checked": "2026-12-18"
+   }
+  };
+  for(const [k,v] of Object.entries(refs)){
+    if(Object.hasOwn(sources,k))throw Error('Duplicate citation '+k);
+    sources[k]=v;
+  }
+  for(const [z,e] of Object.entries({
+   "智元机器人": "AgiBot",
+   "机型手册": "Model manual",
+   "智元 X2 旗舰焕新版 · 使用指南 §2.8": "AgiBot X2 Ultra (New Version) · user guide §2.8",
+   "V1.1.0 §2.8，旗舰焕新版列，重量、电池能量及连续行走条件": "V1.1.0 §2.8, Ultra (New Version) column, weight, battery energy and walking conditions",
+   "整机厂资料": "Manufacturer documentation",
+   "智元 X2 焕新版 · 电池与充电及注 11": "AgiBot X2 new versions · Battery and charging, note 11",
+   "电池与充电及注 11，按两款焕新版的交付批次和订单核对": "Battery and charging, note 11. Check the batch and order for the two new versions.",
+   "智元 X2 EDU 使用指南 · 整机规格 §3.4": "AgiBot X2 EDU user guide · robot specifications §3.4",
+   "§3.4，整机重量、电池能量及行走条件": "§3.4, robot weight, battery energy and walking conditions",
+   "智元 X2 EDU 使用指南 · 电池包 §2.1、§2.5.4 第 26 行": "AgiBot X2 EDU user guide · battery pack §§2.1, 2.5.4 row 26",
+   "§2.1 装箱清单、§2.5.4 腰胯与配件表第 26 行，独立电池包": "§2.1 packing list and §2.5.4 waist, hip and accessories table, row 26, separate battery pack",
+   "智元 X2 EDU 使用指南 · 双膝 §2.5.2 各第 34 行": "AgiBot X2 EDU user guide · knees §2.5.2, row 34 on each side",
+   "§2.5.2 左右腿各第 34 行、§2.4 双腿爆炸图、§3.2 Knee、§2.6 腿部作业书第 2、9 页": "§2.5.2, row 34 for each leg. See also §2.4 leg diagrams, §3.2 Knee and §2.6 leg assembly guide pp. 2 and 9.",
+   "智元 X2 EDU 使用指南 · 关节清单 §2.5.1、§2.5.2、§2.5.4": "AgiBot X2 EDU user guide · joint BOM §§2.5.1, 2.5.2, 2.5.4",
+   "§2.5.1 双臂、§2.5.2 双腿、§2.5.4 腰胯，分别按清单用量合计": "Totals from kit quantities in §2.5.1 arms, §2.5.2 legs and §2.5.4 waist and hips",
+   "纽氏达特": "Newstart",
+   "监管披露": "Regulatory filing",
+   "纽氏达特注册稿 · 150 页直销客户": "Newstart registration draft · p. 150, direct customers",
+   "2026 年 11 月注册稿 PDF 第 150 页，主要直销客户名单中的智元": "November 2026 registration draft, PDF p. 150. AgiBot in the list of main direct customers",
+   "纽氏达特注册稿 · 162 页智元交易": "Newstart registration draft · p. 162, AgiBot transactions",
+   "2026 年 11 月注册稿 PDF 第 162 页，与智元的销售和反向采购按方向分列": "November 2026 registration draft, PDF p. 162. Sales to and purchases from AgiBot reported separately",
+   "纽氏达特注册稿 · 155 页前五大客户": "Newstart registration draft · p. 155, top five customers",
+   "2026 年 11 月注册稿 PDF 第 155 页，2025 年及 2026 年上半年的主要客户销售额与主营收入占比": "November 2026 registration draft, PDF p. 155. Main customer sales and shares of main business revenue for 2025 and H1 2026",
+   "纽氏达特注册稿 · 156 页优必选客户组注 1": "Newstart registration draft · p. 156, UBTECH group, note 1",
+   "2026 年 11 月注册稿 PDF 第 156 页，注 1，深圳市优必选与无锡优奇智能科技合并列示": "November 2026 registration draft, PDF p. 156. Note 1 groups UBTECH ROBOTICS CORP LTD with Wuxi Uqi Intelligent Technology Co., Ltd.",
+   "纽氏达特注册稿 · 309 页框架及订单": "Newstart registration draft · p. 309, framework and orders",
+   "2026 年 11 月注册稿 PDF 第 309 页，销售合同说明，标的以订单为准": "November 2026 registration draft, PDF p. 309. Sales contract terms. Orders determine the items supplied.",
+   "纽氏达特注册稿 · 310 页签约方": "Newstart registration draft · p. 310, contracting customer",
+   "2026 年 11 月注册稿 PDF 第 310 页，销售合同表第 3 行，2025 年 1 月 1 日签约方": "November 2026 registration draft, PDF p. 310. Sales contract table, row 3, party to the 1 January 2025 agreement"
+  }))bi(z,e);
+  const wording={
+   "A1": [
+    "旗舰焕新版约重 39 kg。智元使用指南和 AimDK 列电池能量约 421 Wh，产品册列 500 Wh。官网标注约 500 Wh，具体以交付批次和订单为准。使用指南列 0.5 m/s 连续行走约 2 h。",
+    "The X2 Ultra (New Version) weighs about 39 kg. The user guide and AimDK list about 421 Wh, while the brochure lists 500 Wh. AgiBot’s product page specifies about 500 Wh, subject to the delivery batch and order. The guide lists about 2 h of continuous walking at 0.5 m/s."
+   ],
+   "A2": [
+    "EDU 使用指南和 AimDK 列整机约 33 kg、电池约 421 Wh，按 0.5 m/s 连续行走约 2 h。产品册列 35 kg、500 Wh 和约 2 h，未注明行走速度。",
+    "The EDU user guide and AimDK list about 33 kg, about 421 Wh and about 2 h of continuous walking at 0.5 m/s. The brochure lists 35 kg, 500 Wh and about 2 h without specifying a walking speed."
+   ],
+   "A2pack": [
+    "智元 X2 EDU 散件清单列 1 块电池包，物料编码 6WU18Y。该行没有标注额定能量，具体交付批次与电芯型号待核。",
+    "The X2 EDU kit BOM lists one battery pack under item code 6WU18Y. This row gives no rated energy. The applicable delivery batches and cell model remain unverified."
+   ],
+   "A3pack": [
+    "PMU 可报告电池电量和温度，以及 BMS 厂家、序列号和硬件版本。BMS 通信异常时，部分读数保留上次有效值，需结合诊断码判断。交付批次和组包厂待核。",
+    "The PMU reports battery charge and temperature, plus the BMS manufacturer, serial number and hardware version. Some readings retain their last valid values if BMS communication fails. Check the diagnostic codes. The delivery batch and pack assembler remain unverified."
+   ],
+   "A3cell": [
+    "bms_manufacturer 和 bms_serial_number 分别标识 BMS 厂家和 BMS 序列号。电芯厂和电芯型号仍需同一电池包内的标记或物料清单确认。",
+    "bms_manufacturer and bms_serial_number identify the BMS manufacturer and BMS serial number. Identifying the cell maker and model still requires markings or a parts list for the same pack."
+   ],
+   "C1": [
+    "智元 X2 EDU 散件清单中，两腿的膝关节（各侧 J4）各列 1 件 PFP96 组件，物料编码 6WU15G。清单未标明组件内的减速器和轴承由谁生产。",
+    "The X2 EDU kit BOM lists one PFP96 assembly for each knee (leg J4), item code 6WU15G. It does not identify the manufacturers of the reducer or bearings inside the assembly."
+   ],
+   "C2": [
+    "按智元 X2 EDU 物料清单合计，PFP96 有 9 件、PFP74 有 6 件、PFP59 有 10 件、PFP41-49.5 有 4 件。这里统计的是套件中的关节组件和模组，未拆到内部减速器型号。",
+    "The X2 EDU kit BOM lists 9 PFP96, 6 PFP74, 10 PFP59 and 4 PFP41-49.5 joint assemblies or modules in total. These counts do not identify the reducers inside them."
+   ],
+   "C3": [
+    "纽氏达特将智元列为直销客户。2024 年和 2025 年对智元销售精密行星减速器的收入分别为 529.22 万元和 3,702.15 万元。2025 年智元是其第一大客户，占纽氏达特主营收入的 7.46%。2026 年上半年销售额为 1,742.83 万元，占同期主营收入的 5.77%。",
+    "Newstart lists AgiBot as a direct customer. Sales of precision planetary reducers to AgiBot totaled CNY 5.2922 million in 2024 and CNY 37.0215 million in 2025. AgiBot was its largest customer in 2025, accounting for 7.46% of Newstart’s main business revenue. Sales in the first half of 2026 were CNY 17.4283 million, or 5.77% of that period’s main business revenue."
+   ],
+   "D1": [
+    "2025 年，纽氏达特向深圳市优必选科技股份有限公司和无锡优奇智能科技有限公司合计销售 2,448.23 万元，主要为精密行星减速器，占纽氏达特当年主营收入的 4.93%。原表未分列两家金额，也未对应到 Walker S2 或具体轴位。",
+    "In 2025, Newstart reported combined sales of CNY 24.4823 million to UBTECH ROBOTICS CORP LTD and Wuxi Uqi Intelligent Technology Co., Ltd. The sales mainly involved precision planetary reducers and accounted for 4.93% of Newstart’s main business revenue. The table gives no split by entity and identifies no Walker S2 model or joint position."
+   ],
+   "D1contract": [
+    "纽氏达特披露的 2025 年 1 月 1 日销售框架协议列深圳市优必选为签约客户，具体供货项目由订单确定。",
+    "Newstart’s sales framework agreement dated 1 January 2025 names UBTECH ROBOTICS CORP LTD as the contracting customer. Individual orders specify the items supplied."
+   ]
+  };
+  const t=Object.fromEntries(Object.entries(wording).map(([k,v])=>[k,bi(...v)]));
+  const row=(p,label)=>records.x2[p].variants.find(v=>v.label===label);
+  function card(m,p,id){
+    const items=records[m][p].items.filter(i=>i.evidenceReview?.card===id);
+    if(items.length!==1)throw Error('Not a unique research card '+id);
+    return items[0];
+  }
+  const power=card('x2','10','X2-10-01');
+  const drive=card('x2','14','X2-14-01');
+  const customer=card('x2','14','X2-14-03');
+  const group=card('s2','14','S2-14-03');
+  const union=(...a)=>[...new Set(a.flat())];
+  const guide=['X2_NEW_GUIDE','XT','X2_BROCHURE','X2_BATTERY_NOTE'];
+  const eduGuide=['X2_EDU_SPEC','XT','X2_BROCHURE'];
+  const equipment=['X2_EDU_PACK'],knee=['X2_EDU_KNEE'],joint=['X2_EDU_JOINTS'];
+  const direct=['NS_REG_150','NS_REG_162','NS_REG_155'];
+  const sales=['NS_REG_155','NS_REG_156'],contract=['NS_REG_309','NS_REG_310'];
+  const earlier=['REV_10','REV_11'];
+  const map={
+    'x2/10':union(guide,eduGuide,equipment),
+    'x2/14':union(knee,joint,direct,earlier),
+    'x2/15':joint,
+    's2/14':union(sales,contract,earlier)
+  };
+  const sourceIds=(m,p)=>map[m+'/'+p]||[];
+
+  // A1–A2. Factory series specs, release graphic and kit rows are distinct.
+  const ref=row('10',fresh), school=row('10',edu);
+  const chemistry=ref.summary.slice(ref.summary.indexOf('智元发布资料'));
+  if(!chemistry.startsWith('智元发布资料'))throw Error('Missing X2 release statement');
+  ref.summary=bi(t.A1+' '+chemistry,wording.A1[1]+' AgiBot’s launch materials list quick-release ternary lithium packs for the new Youth and Ultra versions. The cell maker, exact formulation, series and parallel layout and pack number remain unverified.');
+  ref.workRefs=[...ref.refs];ref.refs=union(guide,ref.refs);
+  school.workRefs=[...school.refs];school.summary=t.A2;school.refs=eduGuide;
+  const eduGap=bi('实机电池包的额定能量与交付批次仍待铭牌或订单确认。','The delivered pack’s rated energy and batch still require a nameplate or order.');
+  school.gap=eduGap;
+  const packClose=bi('实机包号、制造方与交付批次仍待铭牌或订单确认。','A nameplate or order is still needed to verify the installed pack number, manufacturer and delivery batch.');
+  const oldPack=power.editionEvidence.find(r=>r.edition===old);
+  power.editionEvidence=[oldPack,{edition:edu,claims:[[t.A2,eduGuide]],kit:[t.A2pack,equipment]},{edition:fresh,claims:[[t.A1,guide]]}];
+  // The three original claims keep separate anchors. Store the guide, brochure
+  // and product-page conditions once, then cite the two release records individually.
+  const [term,press,poster]=power.evidenceReview.claimGroups;
+  if(term.refs[0]!=='XT'||press.refs[1]!=='X2_NEWS6'||poster.refs[0]!=='X2_RELEASE')throw Error('X2 release anchors changed');
+  term.text=t.A1;term.refs=guide;
+  press.text=bi('11 月 6 日的发布报道记约 500 Wh。','The 6 November launch report lists about 500 Wh.');
+  press.refs=['X2_NEWS6'];
+  power.refs=union(guide,power.refs);
+  const launchTail=bi(press.text+poster.text,'The 6 November launch report lists about 500 Wh. On 9 November, AgiBot’s launch graphic listed a quick-release ternary lithium battery and at least 2 h of continuous walking at 0.5 m/s.');
+  power.detail=bi(t.A1+launchTail,wording.A1[1]+' '+en[launchTail]);
+  const metrics=capabilityParts['10'].models.x2;
+  const spec=metrics.find(c=>c.config===edu);
+  spec.sources=union(eduGuide,spec.sources);
+  spec.notes[0]=t.A2;
+  spec.values[0]=bi('约 2 h，0.5 m/s 连续行走（指南与 AimDK）','About 2 h walking continuously at 0.5 m/s (guide and AimDK)');
+  spec.values[1]=bi('约 421 Wh（指南与 AimDK）／500 Wh（2026.10 产品册）','About 421 Wh (guide and AimDK) / 500 Wh (Oct 2026 brochure)');
+  const flag=metrics.find(c=>c.config===fresh);
+  flag.sources=union(guide,flag.sources);
+  flag.values[1]=bi('约 421 Wh（指南与 AimDK）／500 Wh（产品册）¹','About 421 Wh (guide and AimDK) / 500 Wh (brochure)¹');
+  flag.notes[0]=bi('连续行走。¹ 官网列约 500 Wh，具体以交付批次和订单为准。包号尚未对应。² 开发手册配 54.6 V／10 A 充电器。',
+    'Continuous walking. ¹ AgiBot’s product page lists about 500 Wh, subject to the delivery batch and order. The pack number remains unverified. ² The developer guide lists a 54.6 V / 10 A charger.');
+  // A3. Preserve the v0.8.0 claim. The PMU fields refer to a BMS only.
+  for(const [p,id,k,lead] of [
+    ['10','X2-10-02','A3pack','The v0.8.0 release notes document access to battery BMS and power-supply status monitoring.'],
+    ['11','X2-11-02','A3cell','v0.8.0 made BMS status monitoring available.']]){
+    const item=card('x2',p,id), [first,second]=item.evidenceReview.claimGroups;
+    if(first.refs[0]!=='X2LOG08'||second.refs[0]!=='X2_PMU')throw Error('Unexpected PMU source');
+    second.text=t[k];
+    const pending=k==='A3pack'?['实际字段取值待核。',' Actual field values remain unverified.']:['',''];
+    item.detail=bi(first.text+t[k]+pending[0],lead+' '+wording[k][1]+pending[1]);
+  }
+  // C1. The BOM is evidence about a knee assembly, not the reducer inside.
+  const leg=row('14',edu);
+  leg.summary=t.C1;leg.refs=union(knee,leg.refs);
+  const legTitle=bi('EDU 关节模组与电机资料','EDU joint modules and motor documentation');
+  const kitLabel=bi('EDU · 散件清单','EDU · kit BOM');
+  const legHeading=bi('关联 15 号电机 · EDU 关节模组','Related · 15 Motors · EDU joint modules');
+  const wholeScope=bi('旗舰焕新版与 EDU · 分配置列示','Ultra (New Version) and EDU · separate records');
+  const driveGap=bi('齿轮、减速器料号和轴承生产商待核。','Gear and reducer part numbers and the bearing manufacturer remain unverified.');
+  const workEDU=bi('产品册只确认 EDU 的 PowerFlow 关节电机可拆装，未逐项对应散件清单中的模组。',
+    'The brochure identifies removable PowerFlow joint motors on EDU without matching individual modules in the kit BOM.');
+  const unrelated=bi('其他配置资料 · 旗舰焕新版和 EDU','Other configurations · Ultra (New Version) and EDU');
+  const oldScope=bi('历史 Ultra · T2.5 V0.8.1','Original Ultra · T2.5 V0.8.1');
+  const newScope=bi('旗舰焕新版 · 电池资料','Ultra (New Version) · battery documentation');
+  const eduScope=bi('EDU · 整机规格与套件清单','EDU · robot specifications and kit BOM');
+  const clientScope=bi('公司采购 · 未对应到 Walker S2 或轴位','Company purchases · no Walker S2 or joint identified');
+  const powerTitle=bi('可更换电池包 · 历史 Ultra','Removable battery pack · original Ultra');
+
+  // C3 and D1 have the same local node ID. Resolve by source item identity.
+  const rel=bi('2025 年金额和占比见第 151 页。第 152 页注 1 说明优必选客户组。','See p. 151 for 2025 sales and share. Note 1 on p. 152 covers the UBTECH customer group.');
+  const oldRef=bi('2026 年 10 月申报稿','October 2026 filing');
+  const intake=bi('公司交易 · 直销与各期销售额','Company transactions · direct sales by period');
+  const agreement=bi('公司交易 · 框架协议与订单','Company transactions · framework agreement and orders');
+  const transactionKey='c14-1z0moxh';
+  const filing='公司按创业板申报主体列示，交易代码留空。';
+  if(!group.detail.endsWith(filing) || group.ticker)throw Error('Unexpected UBTECH filing scope');
+  group.detail=bi(t.D1+filing,wording.D1[1]+' The filing is a ChiNext application and supplies no trading code here.');
+  const g=group.evidenceReview.claimGroups[0];
+  // The 6 November hearing draft p. 71 concerns the company, not customer allocation.
+  // Keep it with the earlier filings, apart from the two pages supporting D1.
+  g.text=group.detail;g.refs=sales;
+  // The diagram uses the first historical reference as its caption credit.
+  // Put new pages on the claim and keep that credit in its existing slot.
+  group.refs=union(group.refs,earlier,sales);
+  const oldNote=reviewedNodeNotes.x2[transactionKey];
+  oldNote.text=wording.C3;oldNote.refs=union(direct,earlier);
+  const contractNote=reviewedNodeNotes.s2[transactionKey];
+  contractNote.text=wording.D1contract;contractNote.refs=contract;
+
+  // Only derive local copies for a named configuration. No view writes back
+  // to the tree. A bare route gathers named evidence with explicit headings.
+  function viewNode(m,n,cfg){
+    if(!n)return n;
+    if(m==='s2' && n.p==='14' && n.id===transactionKey)
+      return {...n,scope:clientScope};
+    if(m!=='x2')return n;
+    if(n.id==='c10-67tg93' && n.p==='10' && cfg){
+      const label=cfg===edu?eduScope:cfg===fresh?newScope:oldScope;
+      return {...n,title:cfg===old?powerTitle:n.title,scope:cfg===old?oldScope:n.scope,
+        editionScope:{editions:[cfg],label},contextRefs:cfg===fresh?n.contextRefs:['X2_PMU']};
+    }
+    if(n.id!=='c14-o6do5'||n.recordPart!=='14'||n.p!=='15')return n;
+    if(cfg===edu)return {...n,title:legTitle,scope:kitLabel,editionScope:{editions:[edu],label:kitLabel},
+      work:workEDU,refs:['X2_BROCHURE']};
+    if(cfg===fresh)return {...n,scope:fresh,editionScope:{editions:[fresh],label:fresh},
+      refs:['X2_RELEASE','XJ','XT']};
+    if(cfg===old)return {...n,scope:unrelated,editionScope:{editions:[],label:unrelated}};
+    return {...n,scope:wholeScope,editionScope:{editions:[fresh,edu],label:wholeScope}};
+  }
+  const isJoint=(m,id)=>m==='x2'&&id==='c14-o6do5';
+  const isPower=(m,id)=>m==='x2'&&id==='c10-67tg93';
+  const isCustomer=(m,id)=>['x2','s2'].includes(m)&&id===transactionKey;
+  function claimItem(item,cfg){
+    if(!cfg)return item;
+    if(item===drive && [edu,fresh].includes(cfg)){
+      const i=cfg===edu?0:1,a=item.evidenceReview.claimGroups[i];
+      const detail=bi(a.text+driveGap,(cfg===edu?'Page 26 of the brochure names PowerFlow joint motors among EDU’s removable components.':'AgiBot’s launch graphic lists industrial-grade crossed roller output bearings for the refreshed Youth and Ultra versions.')+' '+en[driveGap]);
+      return {...item,detail,refs:a.refs,evidenceReview:{...item.evidenceReview,claimGroups:[a]}};
+    }
+    if(item===power && (cfg===old||cfg===edu)){
+      const [text,keys]=power.editionEvidence.find(r=>r.edition===cfg).claims[0],ids=[].concat(keys);
+      return {...item,detail:text,refs:ids,evidenceReview:{...item.evidenceReview,claimGroups:[{text,refs:ids}]}};
+    }
+    return item;
+  }
+  const cite=ids=>'<div class="refs">'+sourceLinks([].concat(ids))+'</div>';
+  const block=(label,txt,ids,k)=>'<section class="edition-evidence" data-research="'+k+'"><strong>'+esc(label)+'</strong><p>'+esc(txt)+'</p>'+cite(ids)+'</section>';
+  function battery(x,cfg,inDetail){
+    const rows=x.editionEvidence.filter(r=>!cfg||r.edition===cfg);
+    return rows.map(r=>{
+      const already=cfg===old||cfg===edu;
+      // The X2 drawer already contains the summary. It needs the two
+      // independent release facts and a link to the scoped card, not a second BOM.
+      const headline=r.edition===fresh?(inDetail?'':'<p>'+esc(cfg?launchTail:power.detail)+'</p>'+cite(union(guide,press.refs,poster.refs))):
+        already?(inDetail?'':('<p>'+esc(r.claims[0][0])+'</p>'+cite(r.claims[0][1]))):
+        r.claims.map(([text,ref])=>block(r.edition,text,ref,r.edition===edu?'A2':r.edition===fresh?'A1':'prior')).join('');
+      const kit=inDetail&&r.kit?block(kitLabel,r.kit[0],r.kit[1],'A2pack'):'';
+      return headline+kit;
+    }).join('')+'<p>'+esc(packClose)+'</p>';
+  }
+  function extra(m,n,cfg,inDetail){
+    if(isJoint(m,n.id)){
+      if(inDetail && (!cfg||cfg===edu))return block(kitLabel,t.C2,joint,'C2');
+      if(!inDetail && (cfg===edu||cfg===fresh)){
+        const item=claimItem(drive,cfg);
+        return '<p>'+esc(item.detail)+'</p>'+cite(item.refs);
+      }
+      return inDetail?'':null;
+    }
+    if(!isCustomer(m,n.id)||n.p!=='14')return null;
+    const x=m==='x2',item=x?customer:group,note=reviewedNodeNotes[m][n.id];
+    const label=x?intake:agreement;
+    const paragraph='<p>'+esc(note.text[0])+'</p>'+cite(x?direct:contract);
+    const archive='<div class="refs"><strong>'+esc(oldRef)+'</strong>'+(x?'<p>'+esc(rel)+'</p>':'')+sourceLinks(earlier)+'</div>';
+    const more='<details class="cap-more" data-research="'+(x?'C3':'D1contract')+'"><summary>'+esc(label)+'</summary>'+paragraph+(x?archive:'')+'</details>';
+    return (inDetail?'':'<p>'+esc(item.detail)+'</p>'+cite(item.refs))+more;
+  }
+  const xtCaption=bi('AimDK X2 §1.2 · 电池与续航','AimDK X2 §1.2 · battery and runtime');
+  const xtNote=bi('§1.2，逐配置的重量、电池能量和行走工况','§1.2, weight, battery energy and walking conditions by configuration');
+  const pamphlet=bi('智元产品册 · X2 各配置第 26 页','AgiBot brochure · X2 configurations, p. 26');
+  function citation(s,ids){
+    // Contextual captions only. Retain the original IDs, URLs and catalogue
+    // entries when the same specification is used for a motor, camera or PC.
+    const has=id=>ids?.includes(id);
+    if(!has('X2_NEW_GUIDE')&&!has('X2_EDU_SPEC'))return s;
+    if(s===sources.XT)return {...s,title:xtCaption,locator:xtNote};
+    if(s===sources.X2_BROCHURE)return {...s,title:pamphlet};
+    return s;
+  }
+  function standalone(m,n,cfg){
+    return (m==='x2' && cfg && (n.id==='c14-o6do5'||n.id==='c10-67tg93'))|| (m==='s2'&&n.id===transactionKey&&n.p==='14');
+  }
+  return {citation,standalone,sourceIds,claimItem,viewNode,legHeading,extra,battery,isPower};
+})();
+
 /* Linked research views. Canonical part numbers and supplier-card links stay independent. */
 const DepthAtlas = (() => {
   // Match only existing status values in the ticker field, before localization.
@@ -86423,7 +86829,7 @@ const DepthAtlas = (() => {
     const params=new URLSearchParams(location.hash.split('?')[1]);
     const detail=el('detail'), board=el('board');
     const requestedCfg=params.get('viewcfg');
-    const forEdition=x=>PartLayout.editionNode(m,x,requestedCfg);
+    const forEdition=x=>ResearchSupplement.viewNode(m,PartLayout.editionNode(m,x,requestedCfg),requestedCfg);
     const n=forEdition(selectedNode(m,p));
     const titleFor=x=>ModelProfiles.title(m,x,requestedCfg);
     const scope=PartLayout.evidenceScope(m,n,nodes);
@@ -86485,6 +86891,7 @@ const DepthAtlas = (() => {
     }
     function reviewedEvidence(item) {
       if(item&&X16.has(m))return X16.review(m,item,cfg);
+      item=ResearchSupplement.claimItem(item,requestedCfg);
       const review = item?.evidenceReview;
       if (!review) return '';
       const heading = '证据核验';
@@ -86510,7 +86917,8 @@ const DepthAtlas = (() => {
         '<small class="scope">' + heading + ' · ' + esc(review.card) + ' · ' + esc(review.status) + '</small>' +
         text + note + references + '</section>';
     }
-    function editionEvidence(x){
+    function editionEvidence(x,inDetail=false){
+      if(ResearchSupplement.isPower(m,x.id))return ResearchSupplement.battery(x,requestedCfg,inDetail);
       const rows=x.editionEvidence.filter(row=>!requestedCfg || row.edition===requestedCfg);
       if(!rows.length)return '<p>当前配置缺少可对应的容量资料。</p>';
       return rows.map(row=>'<section class="edition-evidence"><strong>'+esc(row.edition)+'</strong>'+row.claims.map(([text,ref])=>
@@ -86529,7 +86937,7 @@ const DepthAtlas = (() => {
         const addition=kind==='procurement'&&numbered?SupplyStudy.procurement(m,p,requestedCfg):'';
         if(!entries.length&&!addition)return '';
         return '<section class="research-evidence"><h3>'+title+'</h3>'+entries.map(k=>
-          '<details class="sup" data-entry="'+(k.entry??'')+'" data-evidence="'+esc(k.id)+'"><summary><strong>'+esc(k.title)+'</strong> <small class="scope">'+esc(EditionResearch.scopeLabel(m,k.id)||((outside(k)||k.editionEvidence)?PartLayout.evidenceScope(m,k,nodes).label:k.scope))+'</small><span class="firm">'+esc(k.company)+' '+esc(k.ticker)+'</span></summary>'+reviewedEvidence(db.records[m][k.recordPart||k.p]?.items[k.entry])+(k.editionEvidence?editionEvidence(k):ModelProfiles.evidenceText(m,k,requestedCfg,k.refs))+supportingNote(k)+(m==='g1'&&k.id==='c13-yeot61'&&(!cfg||cfg===handConfig.revo2)?'<a class="action" href="'+localLink(nodes.get('revo2'))+'">强脑 Revo 2 五指手</a>':'')+((k.openEvidence||ModelProfiles.has(m)||hasExtraEvidence(k))?'<a class="action" data-object-link="'+esc(k.id)+'" href="'+localLink(k)+'">'+(hasExtraEvidence(k)?'查看本条证据详情':'查看本条资料')+'</a> ':'')+'<button type="button" class="copy-evidence" data-copy-evidence="'+esc(localLink(k))+'">复制本条证据链接</button> <small role="status"></small></details>'+(ReportGallery.platesFor(m,k,cfg).length?'<a class="evidence-photo-link" data-object-link="'+esc(k.id)+'" href="'+localLink(k)+'">'+esc(k.title)+' · 查看组件照片</a>':'')
+          '<details class="sup" data-entry="'+(k.entry??'')+'" data-evidence="'+esc(k.id)+'"><summary><strong>'+esc(k.title)+'</strong> <small class="scope">'+esc(EditionResearch.scopeLabel(m,k.id)||((outside(k)||k.editionEvidence)?PartLayout.evidenceScope(m,k,nodes).label:k.scope))+'</small><span class="firm">'+esc(k.company)+' '+esc(k.ticker)+'</span></summary>'+reviewedEvidence(db.records[m][k.recordPart||k.p]?.items[k.entry])+(k.editionEvidence?editionEvidence(k):ResearchSupplement.extra(m,k,requestedCfg,false)??ModelProfiles.evidenceText(m,k,requestedCfg,k.refs))+supportingNote(k)+(m==='g1'&&k.id==='c13-yeot61'&&(!cfg||cfg===handConfig.revo2)?'<a class="action" href="'+localLink(nodes.get('revo2'))+'">强脑 Revo 2 五指手</a>':'')+((k.openEvidence||ModelProfiles.has(m)||hasExtraEvidence(k))?'<a class="action" data-object-link="'+esc(k.id)+'" href="'+localLink(k)+'">'+(hasExtraEvidence(k)?'查看本条证据详情':'查看本条资料')+'</a> ':'')+'<button type="button" class="copy-evidence" data-copy-evidence="'+esc(localLink(k))+'">复制本条证据链接</button> <small role="status"></small></details>'+(ReportGallery.platesFor(m,k,cfg).length?'<a class="evidence-photo-link" data-object-link="'+esc(k.id)+'" href="'+localLink(k)+'">'+esc(k.title)+' · 查看组件照片</a>':'')
         ).join('')+addition+'</section>';
       };
       const previews={s2:{'c02-12o8agw':'c02-sq68s1'},g1:{mid360:'mid-imu',d435i:'d4'},go2:{ec20:'baseband'},x2:{gemini335:'mx6800'}};
@@ -86544,7 +86952,7 @@ const DepthAtlas = (() => {
       const rows=renderRows(objects.filter(k=>!cfg||!outside(k)))+(otherObjects.length?'':reports);
       const other=otherObjects.length?renderRows(otherObjects)+reports:'';
       const cross=other?'<section class="research-cross"><h3>其他配置与样机资料</h3><div class="research-list">'+other+'</div></section>':'';
-      const refs=PartLayout.related(m,x.id).map(id=>nodes.get(id));
+      const refs=PartLayout.related(m,x.id).map(id=>forEdition(nodes.get(id)));
       const linked=X16.has(m)?X16.related(m,x.id,cfg,nodes,localLink):'';
       const sample=x.sampleId?all.filter(k=>k.sampleId===x.sampleId).sort((a,b)=>a.p.localeCompare(b.p)):[];
       const sampleNav=sample.length>1?'<nav class="sample-nav" aria-label="同一拆解样本"><h3>同一拆解样本</h3>'+sample.map(k=>{
@@ -86557,7 +86965,7 @@ const DepthAtlas = (() => {
       if(m==='g1' && ['finger-drive','finger-link'].includes(x.id))heading='相关手型资料';
       if(m==='g1' && x.id==='dex3')heading='手部相关采购线索（具体手型待核）';
       if(m==='x2' && x.id==='p02')heading='同在机头 · 触摸芯片';
-      if(m==='x2' && x.id==='p14')heading='关联 15 号电机 · PowerFlow 膝关节输出与编码反馈';
+      if(m==='x2' && x.id==='p14')heading=requestedCfg==='EDU'?ResearchSupplement.legHeading:'关联 15 号电机 · PowerFlow 膝关节输出与编码反馈';
       if(m==='s2' && x.id==='p14')heading='关联 15 号电机 · 优必选客户披露';
       const related=refs.length?'<section class="component-evidence"><h3>'+heading+'</h3>'+refs.map(k=>(outside(k)?'<small class="scope">'+esc(PartLayout.evidenceScope(m,k,nodes).label)+'</small>':'')+link(k)).join('')+'</section>':'';
       return (rows?'<div class="research-list">'+rows+'</div>':'')+cross+sampleNav+related+linked+evidenceBlock('procurement','公司采购线索')+evidenceBlock('evidence','证据到哪一步')+evidenceBlock('evidence-scope','供应商和证据范围')+(numbered?SupplyStudy.companyLink(m,p,requestedCfg):'');
@@ -86659,7 +87067,7 @@ const DepthAtlas = (() => {
       detail.querySelector('.actionbar').insertAdjacentHTML('beforeend',aux);
     }else{
       let work='';
-      let tailRefs=X16.has(m)||n.companyReport || n.editionEvidence || (cfg && editionWork.length)?[]:n.refs||[];
+      let tailRefs=X16.has(m)||ResearchSupplement.standalone(m,n,requestedCfg)||n.companyReport || n.editionEvidence || (cfg && editionWork.length)?[]:n.refs||[];
       function workSources(ids){
         const common=ids.filter(id=>tailRefs.includes(id));
         if(!common.length)return claimRefs(ids);
@@ -86681,7 +87089,7 @@ const DepthAtlas = (() => {
         }
       }
       detail.innerHTML=crumbs+'<div class="depth-top"><h2 tabindex="-1">'+esc(titleFor(n))+'</h2>'+back+'</div>'+
-        (n.scope&&(!X16.has(m)||!requestedCfg)?'<small class="scope">'+esc(EditionResearch.scopeLabel(m,n.id)||n.scope)+'</small>':'')+
+        (n.scope&&(!X16.has(m)||!requestedCfg)&&!(requestedCfg && m==='x2' && ['c14-o6do5','c10-67tg93'].includes(n.id) && n.scope===scope?.label)?'<small class="scope">'+esc(EditionResearch.scopeLabel(m,n.id)||n.scope)+'</small>':'')+
         (scope && (requestedCfg||n.editionEvidence||scope.label===PartLayout.collectionScope)?'<p class="depth-filter-note evidence-scope"><span>此条证据适用范围</span> · <strong>'+esc(scope.label)+'</strong>'+(X16.has(m)&&cfg&&cfg!==scope.label?' · '+esc(cfg):'')+'</p>':'')+
         (n.company?'<p class="firm">'+esc(n.company)+' ' + tickerLabel(n.ticker) + '</p>':'')+
         reviewedEvidence(evidenceItem)+
@@ -86689,7 +87097,7 @@ const DepthAtlas = (() => {
           .filter(item => item.redirect?.node === n.id && item.redirect.part === p)
           .map(reviewedEvidence).join('')+
         claimRefs(evidenceItem?.companyRefs)+
-        (n.editionEvidence?editionEvidence(n):ModelProfiles.evidenceText(m,n,requestedCfg,n.editionScope?n.refs:evidenceItem?.summaryRefs))+supportingNote(n)+InstalledEvidence.render(m,n,requestedCfg)+ModelProfiles.research(m,n,cfg)+G1Cost.part(m,n,cfg)+ResearchUpdate.eduLink(m,n,requestedCfg)+options(n)+CapabilityAtlas.detail(m,n,cfg)+version+PartLayout.comparison(m,n)+
+        (n.editionEvidence?editionEvidence(n,true):ResearchSupplement.extra(m,n,requestedCfg,true)??ModelProfiles.evidenceText(m,n,requestedCfg,n.editionScope?n.refs:evidenceItem?.summaryRefs))+supportingNote(n)+InstalledEvidence.render(m,n,requestedCfg)+ModelProfiles.research(m,n,cfg)+G1Cost.part(m,n,cfg)+ResearchUpdate.eduLink(m,n,requestedCfg)+options(n)+CapabilityAtlas.detail(m,n,cfg)+version+PartLayout.comparison(m,n)+
         work+(n.contextRefs?'<details class="cap-more"><summary>机型与电源接口背景资料</summary><p>以下来源说明整机及电源接口。容量依据见上方各版本的规格资料。</p>'+claimRefs(n.contextRefs)+'</details>':'')+(m==='x2'&&n.id==='c02-1sim8nm'?'<p class="cap-gap">同行机型的机头触摸器件尚待核实。</p>':'')+
         (tailRefs.length?'<div class="refs"><strong>本条资料出处</strong> '+sourceLinks(tailRefs)+'</div>':'')+
         '<div class="actionbar"><a class="action" '+(directoryTarget?'data-directory-link':'data-locate-robot')+' href="'+home+'">'+esc(locateLabel)+'</a>'+aux+'</div>';
@@ -88338,7 +88746,8 @@ function supplementaryLinks(group){
   return [...links].map(([url,labels])=>' '+sourceAnchor(url,[...labels].join(' · '))).join('');
 }
 function sourceLinks(ids){
-  return sourceGroups(ids).map(group=>{
+  return sourceGroups(ids).map(original=>{
+    const group=original.map(s=>ResearchSupplement.citation(s,ids));
     const first=group[0];
     const locators=[...new Set(group.map(s=>s.locator || s.title))];
     const hint=[first.publisher,...locators].filter(Boolean).join(' · ');
@@ -88991,7 +89400,7 @@ function searchIndex(){
      const refs=x=>[...(x.refs||[]),...(x.workRefs||[])];
      const comparisons=CapabilityAtlas.comparisons(m,p).flatMap(({row})=>row.sources||[]);
      const keys=new Set([...refs(row),...(row.items||[]).flatMap(refs),...(row.variants||[]).flatMap(refs),
-       ...InstalledEvidence.sourceIdsFor(m,p),...comparisons,...(X16.has(m)?X16.contextRefs(m,p):[])]);
+       ...InstalledEvidence.sourceIdsFor(m,p),...ResearchSupplement.sourceIds(m,p),...comparisons,...(X16.has(m)?X16.contextRefs(m,p):[])]);
      for(const key of keys){
        if(!sourceContext.has(key))sourceContext.set(key,[]);
        sourceContext.get(key).push({m,p});
